@@ -111,7 +111,7 @@ public class CommentAdapter extends RecyclerView.Adapter<CommentAdapter.CommentV
         List<Comment> replies = cmt.getReplies();
         if (replies != null && !replies.isEmpty()) {
             holder.btnToggleReplies.setVisibility(View.VISIBLE);
-            holder.btnToggleReplies.setText("Xem " + replies.size() + " câu trả lời");
+            UiText.set(holder.btnToggleReplies, R.string.ui_xem_1_s_cau_tra_loi, replies.size());
             holder.btnToggleReplies.setCompoundDrawablesWithIntrinsicBounds(R.drawable.ic_chevron_down, 0, 0, 0);
 
             holder.btnToggleReplies.setOnClickListener(v -> {
@@ -179,11 +179,11 @@ public class CommentAdapter extends RecyclerView.Adapter<CommentAdapter.CommentV
                         holder.layoutSubReplies.addView(replyView);
                     }
 
-                    holder.btnToggleReplies.setText("Ẩn câu trả lời");
+                    holder.btnToggleReplies.setText(R.string.ui_an_cau_tra_loi);
                     holder.btnToggleReplies.setCompoundDrawablesWithIntrinsicBounds(R.drawable.ic_chevron_up, 0, 0, 0);
                 } else {
                     holder.layoutSubReplies.setVisibility(View.GONE);
-                    holder.btnToggleReplies.setText("Xem " + replies.size() + " câu trả lời");
+                    UiText.set(holder.btnToggleReplies, R.string.ui_xem_1_s_cau_tra_loi, replies.size());
                     holder.btnToggleReplies.setCompoundDrawablesWithIntrinsicBounds(R.drawable.ic_chevron_down, 0, 0, 0);
                 }
             });
@@ -201,7 +201,7 @@ public class CommentAdapter extends RecyclerView.Adapter<CommentAdapter.CommentV
     // 2. BỔ SUNG HÀM HIỂN THỊ DIALOG MENU TƯƠNG TÁC BÌNH LUẬN
     private void showCommentOptionsMenu(Comment comment) {
         BottomSheetDialog dialog = new BottomSheetDialog(context);
-        View view = LayoutInflater.from(context).inflate(R.layout.dialog_comment_options, null);
+        View view = LayoutInflater.from(context).inflate(R.layout.dialog_comment_options, new android.widget.FrameLayout(context), false);
         dialog.setContentView(view);
         dialog.setCanceledOnTouchOutside(true); // Cho phép chạm ra ngoài vùng trắng hoặc trượt xuống để tắt tab
 

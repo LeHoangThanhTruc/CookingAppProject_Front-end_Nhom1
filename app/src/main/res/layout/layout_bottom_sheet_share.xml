@@ -1,156 +1,30 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:background="@drawable/bg_pill_white"
-    android:orientation="vertical"
-    android:padding="16dp">
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/bg_pill_white" android:orientation="vertical" android:padding="16dp">
 
     <!-- Thanh gạch ngang nhỏ kéo trượt ở trên -->
-    <View
-        android:layout_width="40dp"
-        android:layout_height="4dp"
-        android:layout_gravity="center_horizontal"
-        android:layout_marginBottom="12dp"
-        android:background="#D1D5DB" />
+    <View android:layout_width="40dp" android:layout_height="4dp" android:layout_gravity="center_horizontal" android:layout_marginBottom="12dp" android:background="#D1D5DB"/>
 
     <!-- 1. CHIA SẺ VỀ BẢNG FEED CÁ NHÂN -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        android:orientation="horizontal">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:baselineAligned="false">
 
-        <com.google.android.material.imageview.ShapeableImageView
-            android:id="@+id/imgMyAvatar"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:scaleType="centerCrop"
-            android:src="@drawable/bxs_user"
-            app:shapeAppearanceOverlay="@style/CircularImageView" />
+        <com.google.android.material.imageview.ShapeableImageView android:id="@+id/imgMyAvatar" android:layout_width="40dp" android:layout_height="40dp" android:scaleType="centerCrop" android:src="@drawable/bxs_user" app:shapeAppearanceOverlay="@style/CircularImageView"/>
 
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="10dp"
-            android:layout_weight="1"
-            android:orientation="vertical">
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:layout_weight="1" android:orientation="vertical">
 
-            <TextView
-                android:id="@+id/tvMyName"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Tên của bạn"
-                android:textColor="#193B1C"
-                android:textSize="15sp"
-                android:textStyle="bold" />
+            <TextView android:id="@+id/tvMyName" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ui_ten_cua_ban" android:textColor="#193B1C" android:textSize="15sp" android:textStyle="bold"/>
 
-            <LinearLayout
-                android:id="@+id/btnSelectPrivacy"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:background="@drawable/bg_recipe_badge"
-                android:clickable="true"
-                android:focusable="true"
-                android:gravity="center_vertical"
-                android:paddingHorizontal="8dp"
-                android:paddingVertical="2dp">
+            <LinearLayout android:id="@+id/btnSelectPrivacy" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:background="@drawable/bg_recipe_badge" android:clickable="true" android:focusable="true" android:gravity="center_vertical" android:paddingHorizontal="8dp" android:paddingVertical="2dp">
 
-                <ImageView
-                    android:id="@+id/imgPrivacyIcon"
-                    android:layout_width="12dp"
-                    android:layout_height="12dp"
-                    android:src="@drawable/ic_lock" />
+                <ImageView android:id="@+id/imgPrivacyIcon" android:layout_width="12dp" android:layout_height="12dp" android:src="@drawable/ic_lock" android:contentDescription="@null" android:importantForAccessibility="no"/>
 
-                <TextView
-                    android:id="@+id/tvPrivacyText"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="4dp"
-                    android:text="Chỉ mình tôi"
-                    android:textColor="@color/panda_green"
-                    android:textSize="12sp" />
+                <TextView android:id="@+id/tvPrivacyText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:text="@string/ui_chi_minh_toi_2" android:textColor="@color/panda_green" android:textSize="12sp"/>
             </LinearLayout>
         </LinearLayout>
     </LinearLayout>
 
     <!-- Ô nhập Caption chia sẻ Feed -->
-    <EditText
-        android:id="@+id/etShareCaption"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:background="@null"
-        android:hint="Bạn nói gì đi..."
-        android:minLines="2"
-        android:textColor="#2D3748"
-        android:textColorHint="#A0AEC0"
-        android:textSize="14sp" />
+    <EditText android:id="@+id/etShareCaption" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:background="@null" android:hint="@string/ui_ban_noi_gi_di" android:minLines="2" android:textColor="#2D3748" android:textColorHint="#A0AEC0" android:textSize="14sp" android:inputType="textMultiLine" android:importantForAutofill="no"/>
 
     <!-- Nút Chia sẻ ngay lên Feed -->
-    <Button
-        android:id="@+id/btnShareNow"
-        android:layout_width="match_parent"
-        android:layout_height="44dp"
-        android:layout_marginTop="12dp"
-        android:backgroundTint="@color/panda_green"
-        android:text="Chia sẻ ngay"
-        android:textColor="@android:color/white"
-        android:textStyle="bold" />
+    <Button android:id="@+id/btnShareNow" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginTop="12dp" android:backgroundTint="@color/panda_green" android:text="@string/ui_chia_se_ngay" android:textColor="@android:color/white" android:textStyle="bold"/>
 
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:layout_marginVertical="16dp"
-        android:background="#E2E8F0" />
-
-    <!-- 2. CHIA SẺ RIÊNG CHO BẠN BÈ -->
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Gửi qua tin nhắn riêng"
-        android:textColor="#4A5568"
-        android:textSize="13sp"
-        android:textStyle="bold" />
-
-    <!-- RECYCLERVIEW HIỂN THỊ DANH SÁCH AVATAR BẠN BÈ HÌNH TRÒN CUỘN NGANG -->
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/rvFriendsList"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
-        android:orientation="horizontal"
-        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
-
-    <!-- Ô SOẠN TIN NHẮN RIÊNG & NÚT GỬI (Hiện ra khi click vào 1 người bạn) -->
-    <LinearLayout
-        android:id="@+id/layoutPrivateMessage"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
-        android:orientation="vertical"
-        android:visibility="gone">
-
-        <EditText
-            android:id="@+id/etPrivateMessage"
-            android:layout_width="match_parent"
-            android:layout_height="40dp"
-            android:background="@drawable/bg_recipe_input"
-            android:hint="Soạn tin nhắn..."
-            android:paddingHorizontal="12dp"
-            android:textSize="13sp" />
-
-        <Button
-            android:id="@+id/btnSendMessage"
-            android:layout_width="wrap_content"
-            android:layout_height="36dp"
-            android:layout_gravity="end"
-            android:layout_marginTop="8dp"
-            android:backgroundTint="#0084FF"
-            android:text="Gửi"
-            android:textColor="@android:color/white"
-            android:textSize="13sp" />
-    </LinearLayout>
 </LinearLayout>

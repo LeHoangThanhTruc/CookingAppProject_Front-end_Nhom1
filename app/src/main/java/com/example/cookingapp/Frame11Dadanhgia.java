@@ -53,16 +53,12 @@ public class Frame11Dadanhgia extends Activity {
     private void setupEvents() {
         // Nút Back -> Quay về giao diện activity_myactivity.xml (Frame10Myactivity)
         if (btnBack != null) {
-            btnBack.setOnClickListener(v -> {
-                Intent intent = new Intent(Frame11Dadanhgia.this, Frame10Myactivity.class);
-                startActivity(intent);
-                finish();
-            });
+            btnBack.setOnClickListener(v -> finish());
         }
 
         // Nút Profile
         if (btnProfileHeader != null) {
-            btnProfileHeader.setOnClickListener(v -> startActivity(new Intent(this, Frame25MyProfileActivity.class)));
+            btnProfileHeader.setOnClickListener(v -> startActivity(Frame25MyProfileActivity.createIntent(this)));
         }
 
         // Filter Chips

@@ -7,7 +7,6 @@ import android.view.View;
 import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.ImageView;
-import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.activity.result.ActivityResultLauncher;
@@ -26,8 +25,8 @@ public class Frame15ProfileDetails extends AppCompatActivity {
     private ImageView ivEditGmail;
     private ImageView ivEditPhone;
     private ImageView ivEyePassword;
-    private LinearLayout btnChangePasswordRow;
     private ProfileRepository profileRepository;
+    private int profileRequest;
 
     private final ActivityResultLauncher<String> avatarPicker = registerForActivityResult(
             new ActivityResultContracts.GetContent(),
@@ -51,9 +50,9 @@ public class Frame15ProfileDetails extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        if (profileRepository != null && SessionManager.hasAccessToken(this)) {
-            loadProfile();
-        }
+        if (profileRepository == null) return;
+        clearProfile();
+        if (SessionManager.requireAuthenticated(this)) loadProfile();
     }
 
     private void initViews() {
@@ -68,13 +67,15 @@ public class Frame15ProfileDetails extends AppCompatActivity {
         ivEditGmail = findViewById(R.id.ivEditGmail);
         ivEditPhone = findViewById(R.id.ivEditPhone);
         ivEyePassword = findViewById(R.id.ivEyePassword);
-        btnChangePasswordRow = findViewById(R.id.btnChangePasswordRow);
 
         etUsername.setFocusable(false);
         etGmail.setFocusable(false);
         etPhone.setFocusable(false);
         etPassword.setFocusable(false);
-        etPassword.setText("••••••••");
+        etPassword.setText(R.string.ui_label_19);
+        etUsername.setText("");
+        etGmail.setText("");
+        etPhone.setText("");
 
         ivEditUsername.setVisibility(View.VISIBLE);
         ivEditGmail.setVisibility(View.VISIBLE);
@@ -83,12 +84,7 @@ public class Frame15ProfileDetails extends AppCompatActivity {
     }
 
     private void setupEvents() {
-        btnBack.setOnClickListener(v -> {
-            Intent intent = new Intent(this, Frame7SettingActivity.class);
-            intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-            startActivity(intent);
-            finish();
-        });
+        btnBack.setOnClickListener(v -> finish());
 
         btnChangeAvatar.setOnClickListener(v -> avatarPicker.launch("image/*"));
         ivEditUsername.setOnClickListener(v ->
@@ -98,22 +94,27 @@ public class Frame15ProfileDetails extends AppCompatActivity {
                 startActivity(new Intent(this, Frame17ChangeGmailAddress.class))
         );
         ivEditPhone.setOnClickListener(v ->
-                startActivity(new Intent(this, Frame26BioActivity.class))
+                startActivity(new Intent(this, Frame19ChangePhoneNumber.class))
         );
-        btnChangePasswordRow.setOnClickListener(v -> {
-            startActivity(new Intent(this, Frame23EnterCurrentPassword.class));
-        });
+
+    }
+
+    private void clearProfile() {
+        etUsername.setText(""); etGmail.setText(""); etPhone.setText("");
+        ProfileImageLoader.load(ivAvatar, null);
     }
 
     private void loadProfile() {
+        int request = ++profileRequest;
+        String token = SessionManager.getAccessToken(this);
         profileRepository.getProfile(new ProfileRepository.ApiCallback<Profile>() {
             @Override
             public void onSuccess(Profile profile) {
-                if (isFinishing() || isDestroyed()) {
+                if (isFinishing() || isDestroyed() || request != profileRequest || !java.util.Objects.equals(token, SessionManager.getAccessToken(Frame15ProfileDetails.this))) {
                     return;
                 }
                 etUsername.setText(ProfileActivitySupport.valueOrFallback(
-                        profile.getUsername(),
+                        profile.getFullName(),
                         "Chưa cập nhật"
                 ));
                 etGmail.setText(profile.getEmail());
@@ -126,6 +127,7 @@ public class Frame15ProfileDetails extends AppCompatActivity {
 
             @Override
             public void onError(ProfileRepository.ApiError error) {
+                if (request != profileRequest || !java.util.Objects.equals(token, SessionManager.getAccessToken(Frame15ProfileDetails.this))) return;
                 ProfileActivitySupport.handleError(Frame15ProfileDetails.this, error);
             }
         });

@@ -137,6 +137,7 @@ public interface ApiService {
 
     static class RecipeRequest {
         String title; String caption; String cover_image_url; String difficulty; String privacy;
+        public String category;
         int servings; int cooking_time;
         List<IngredientInput> ingredients; List<StepInput> steps;
 
@@ -161,25 +162,25 @@ public interface ApiService {
         public int id; public String title; public String caption; public String privacy;
         public int servings; public int cooking_time; public String difficulty; public String cover_image_url;
         public int user_id; public FeedAuthor author;
+        public String category; public Double average_rating; public int review_count;
+        public boolean is_quick; public boolean available;
         public List<IngredientInput> ingredients; public List<StepInput> steps;
-    }
-
-    static class MessageRequest {
-        int receiver_id; String text; Integer shared_post_id;
-        MessageRequest(int receiverId, String text) { this(receiverId, text, null); }
-        MessageRequest(int receiverId, String text, Integer sharedPostId) { this.receiver_id = receiverId; this.text = text; this.shared_post_id = sharedPostId; }
-    }
-
-    static class MessageResponse {
-        public int id; public int sender_id; public int receiver_id; public String text; public String created_at; public Integer shared_post_id;
     }
 
     static class ToggleResponse { public boolean active; public boolean following; public String status; public String message; }
     static class FriendItem { public int id; public String username; public String full_name; public String avatar_url; }
-    static class ScheduleItem { public int id; public int recipe_id; public String title; public String scheduled_for; public String note; }
+    static class ScheduleItem {
+        public int id, user_id, recipe_id;
+        public String title, scheduled_for, ends_at, meal, note, cover_image_url;
+        public boolean available, needs_time_update;
+    }
     static class ScheduleRequest {
-        int recipe_id; String scheduled_for; String note;
-        ScheduleRequest(int recipeId, String scheduledFor, String note) { this.recipe_id=recipeId; this.scheduled_for=scheduledFor; this.note=note; }
+        public final int recipe_id;
+        public final String scheduled_for, ends_at, meal, note;
+        public boolean allow_overlap;
+        public ScheduleRequest(int recipe, String start, String end, String meal, String note) {
+            recipe_id = recipe; scheduled_for = start; ends_at = end; this.meal = meal; this.note = note;
+        }
     }
     static class ReviewRequest { int rating; String content; String media_url; ReviewRequest(int rating, String content, String mediaUrl){this.rating=rating;this.content=content;this.media_url=mediaUrl;} }
     static class ReviewItem { public int id; public int user_id; public int recipe_id; public String username; public String title; public int rating; public String content; public String media_url; public String created_at; }
@@ -190,8 +191,7 @@ public interface ApiService {
     static class ReactionResponse { public int comment_id; public String my_reaction; public int like_count; public int dislike_count; }
     static class FriendRequestBody { int friend_id; FriendRequestBody(int friendId){friend_id=friendId;} }
     static class FriendRequestItem { public int id; public int user_id; public int friend_id; public String username; public String full_name; public String avatar_url; public String status; }
-    static class ConversationItem { public int user_id; public String username; public String full_name; public String avatar_url; public String last_message; public String created_at; public Integer shared_post_id; }
-    static class NotificationItem { public int id; public int actor_id; public String type; public String message; public Integer reference_id; public int is_read; public String created_at; }
+
     static class ChangePasswordRequest { String current_password; String new_password; ChangePasswordRequest(String currentPassword,String newPassword){current_password=currentPassword;new_password=newPassword;} }
     static class ChangeEmailRequest { String current_password; String new_email; ChangeEmailRequest(String password,String email){current_password=password;new_email=email;} }
     static class PostDetailResponse { public String status; public FeedPost post; }
@@ -200,18 +200,21 @@ public interface ApiService {
     static class UserPost { public int id; public String post_type; public String caption; public String privacy; public String created_at; public String recipe_title; public String cover_image_url; }
 
     static class ShareToFeedRequest {
-        int user_id; String caption; String privacy;
-        public ShareToFeedRequest(int userId, String caption, String privacy) {
-            this.user_id = userId; this.caption = caption; this.privacy = privacy;
+        String caption; String privacy;
+        public ShareToFeedRequest(String caption, String privacy) { this.caption = caption; this.privacy = privacy;
         }
     }
 
-    static class ShareToMessageRequest {
-        int sender_id; List<Integer> receiver_ids; String message_text;
-        public ShareToMessageRequest(int senderId, List<Integer> receiverIds, String messageText) {
-            this.sender_id = senderId; this.receiver_ids = receiverIds; this.message_text = messageText;
-        }
-    }
+    @POST("api/auth/email-change")
+    Call<EmailChangeModels.Flow> startEmailChange();
+    @POST("api/auth/email-change/{flow}/new-email")
+    Call<EmailChangeModels.Flow> requestNewEmail(@Path("flow") String flow, @Body EmailChangeModels.NewEmail body);
+    @POST("api/auth/email-change/{flow}/verify")
+    Call<EmailChangeModels.Flow> verifyEmailChange(@Path("flow") String flow, @Body EmailChangeModels.Code body);
+    @POST("api/auth/email-change/{flow}/resend")
+    Call<EmailChangeModels.Flow> resendEmailChange(@Path("flow") String flow);
+    @DELETE("api/auth/email-change/{flow}")
+    Call<Void> cancelEmailChange(@Path("flow") String flow);
 
     // API Declarations
     @POST("api/auth/register")
@@ -276,9 +279,13 @@ public interface ApiService {
 
     @GET("api/recipes/favorites/me")
     Call<List<RecipeResponse>> getFavoriteRecipes();
+    @GET("api/recipes/favorites/me")
+    Call<List<RecipeResponse>> getFavoriteRecipes(@Query("q") String name, @Query("category") String category, @Query("quick") boolean quick);
 
     @GET("api/recipes/saved/me")
     Call<List<RecipeResponse>> getSavedRecipes();
+    @GET("api/recipes/saved/me")
+    Call<List<RecipeResponse>> getSavedRecipes(@Query("q") String name, @Query("category") String category, @Query("quick") boolean quick);
 
     @POST("api/recipes/{recipeId}/favorite")
     Call<ToggleResponse> toggleFavorite(@Path("recipeId") int recipeId);
@@ -297,6 +304,12 @@ public interface ApiService {
 
     @GET("api/schedules")
     Call<List<ScheduleItem>> getSchedules();
+    @GET("api/schedules")
+    Call<List<ScheduleItem>> getSchedules(@Query("date_from") String from, @Query("date_to") String to);
+    @GET("api/schedules/{scheduleId}")
+    Call<ScheduleItem> getSchedule(@Path("scheduleId") int scheduleId);
+    @PUT("api/schedules/{scheduleId}")
+    Call<ScheduleItem> updateSchedule(@Path("scheduleId") int scheduleId, @Body ScheduleRequest request);
 
     @POST("api/schedules")
     Call<ScheduleItem> createSchedule(@Body ScheduleRequest request);
@@ -330,30 +343,6 @@ public interface ApiService {
 
     @DELETE("api/social/friends/{friendId}")
     Call<Void> removeFriend(@Path("friendId") int friendId);
-
-    @GET("api/social/following")
-    Call<List<FriendItem>> getFollowing();
-
-    @POST("api/social/follow/{userId}")
-    Call<ToggleResponse> toggleFollow(@Path("userId") int userId);
-
-    @POST("api/messages")
-    Call<MessageResponse> sendMessage(@Body MessageRequest request);
-
-    @GET("api/messages/{otherUserId}")
-    Call<List<MessageResponse>> getConversation(@Path("otherUserId") int otherUserId);
-
-    @GET("api/messages")
-    Call<List<ConversationItem>> getConversations();
-
-    @GET("api/notifications")
-    Call<List<NotificationItem>> getNotifications();
-
-    @POST("api/notifications/{notificationId}/read")
-    Call<NotificationItem> markNotificationRead(@Path("notificationId") int notificationId);
-
-    @DELETE("api/notifications/{notificationId}")
-    Call<Void> deleteNotification(@Path("notificationId") int notificationId);
 
     @POST("api/auth/change-password")
     Call<ApiResponse> changePassword(@Body ChangePasswordRequest request);
@@ -436,12 +425,7 @@ public interface ApiService {
     @GET("api/posts/{post_id}")
     Call<com.example.cookingapp.PostDetailResponse> getPostDetail(@Path("post_id") int postId, @Query("current_user_id") int currentUserId);
 
-    @GET("api/posts/users/{user_id}/friends")
-    Call<FriendResponse> getUserFriends(@Path("user_id") int userId);
-
     @POST("api/posts/{post_id}/share-to-feed")
     Call<Void> sharePostToFeed(@Path("post_id") int postId, @Body ShareToFeedRequest body);
 
-    @POST("api/posts/{post_id}/share-to-message")
-    Call<Void> sharePostToMessage(@Path("post_id") int postId, @Body ShareToMessageRequest body);
 }

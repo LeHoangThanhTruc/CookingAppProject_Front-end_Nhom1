@@ -51,8 +51,8 @@ public final class AuthModels {
     }
 
     public static class OAuthBody {
-        public String provider; // "GOOGLE" hoặc "FACEBOOK"
-        public String token;    // Google: ID token; Facebook: access token
+        public String provider; // "GOOGLE"
+        public String token;    // Google ID token
 
         public OAuthBody(String provider, String token) {
             this.provider = provider;
@@ -146,6 +146,23 @@ public final class AuthModels {
                 Object detail = json.opt("detail");
                 if (detail instanceof String) {
                     return (String) detail;
+                }
+                if (detail instanceof JSONObject) {
+                    String message = ((JSONObject) detail).optString("message", "");
+                    if (!message.isEmpty()) return message;
+                }
+                if (detail instanceof org.json.JSONArray) {
+                    org.json.JSONArray errors = (org.json.JSONArray) detail;
+                    StringBuilder message = new StringBuilder();
+                    for (int i = 0; i < errors.length(); i++) {
+                        JSONObject error = errors.optJSONObject(i);
+                        String text = error == null ? "" : error.optString("msg", "");
+                        if (!text.isEmpty()) {
+                            if (message.length() > 0) message.append("\n");
+                            message.append(text);
+                        }
+                    }
+                    if (message.length() > 0) return message.toString();
                 }
             }
         } catch (Exception ignored) {

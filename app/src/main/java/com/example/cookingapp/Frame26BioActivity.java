@@ -1,6 +1,5 @@
 package com.example.cookingapp;
 
-import android.content.Intent;
 import android.os.Bundle;
 import android.widget.EditText;
 import android.widget.ImageView;
@@ -70,7 +69,7 @@ public class Frame26BioActivity extends AppCompatActivity {
 
     private void submitProfile() {
         String fullName = edtFullName.getText().toString().trim();
-        String phone = edtPhone.getText().toString().trim();
+        String phone = edtPhone.getText().toString().replaceAll("[\\s.()\\-]", "").trim();
         String bio = edtBio.getText().toString().trim();
 
         if (fullName.isEmpty()) {
@@ -78,8 +77,8 @@ public class Frame26BioActivity extends AppCompatActivity {
             edtFullName.requestFocus();
             return;
         }
-        if (fullName.length() > 100) {
-            edtFullName.setError("Họ và tên không được vượt quá 100 ký tự");
+        if (fullName.codePointCount(0, fullName.length()) < 3 || fullName.codePointCount(0, fullName.length()) > 30) {
+            edtFullName.setError("Tên hiển thị phải từ 3 đến 30 ký tự");
             edtFullName.requestFocus();
             return;
         }
@@ -127,9 +126,6 @@ public class Frame26BioActivity extends AppCompatActivity {
     }
 
     private void navigateToMyProfile() {
-        Intent intent = new Intent(this, Frame25MyProfileActivity.class);
-        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-        startActivity(intent);
         finish();
     }
 }

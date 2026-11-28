@@ -203,7 +203,7 @@ public class PostAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             if (hasMedia) {
                 List<Post.Media> mediaList = post.getMediaList();
                 Post.Media firstMedia = mediaList.get(0);
-                String mediaType = firstMedia.getMediaType() != null ? firstMedia.getMediaType().toUpperCase() : "IMAGE";
+                String mediaType = firstMedia.getMediaType() != null ? firstMedia.getMediaType().toUpperCase(java.util.Locale.ROOT) : "IMAGE";
 
                 if (!mediaType.contains("IMAGE") && !mediaType.contains("VIDEO")) {
                     if (gridMedia != null) gridMedia.setVisibility(View.GONE);
@@ -238,7 +238,7 @@ public class PostAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                     if (layoutMediaOverlay != null) layoutMediaOverlay.setVisibility(View.VISIBLE);
                     if (total > 4 && tvMoreMediaCount != null) {
                         tvMoreMediaCount.setVisibility(View.VISIBLE);
-                        tvMoreMediaCount.setText("+" + (total - 3));
+                        UiText.set(tvMoreMediaCount, R.string.ui_1_s_2, (total - 3));
                     }
                     if (layoutMediaOverlay != null) {
                         layoutMediaOverlay.setOnClickListener(v -> handleMediaClick(context, mediaList.get(3), post, launcher));
@@ -258,8 +258,8 @@ public class PostAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                     .placeholder(R.drawable.public_globe)
                     .into(imageView);
 
-            String type = media.getMediaType() != null ? media.getMediaType().toUpperCase() : "";
-            if (type.contains("VIDEO") || media.getUrl().toLowerCase().endsWith(".mp4")) {
+            String type = media.getMediaType() != null ? media.getMediaType().toUpperCase(java.util.Locale.ROOT) : "";
+            if (type.contains("VIDEO") || media.getUrl().toLowerCase(java.util.Locale.ROOT).endsWith(".mp4")) {
                 android.graphics.drawable.Drawable playIcon = androidx.core.content.ContextCompat.getDrawable(context, android.R.drawable.ic_media_play);
                 if (playIcon != null) {
                     android.graphics.drawable.LayerDrawable layerDrawable = new android.graphics.drawable.LayerDrawable(new android.graphics.drawable.Drawable[]{playIcon});
@@ -279,12 +279,12 @@ public class PostAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             if (context == null || media == null || media.getUrl() == null) return;
 
             String url = media.getUrl();
-            String type = media.getMediaType() != null ? media.getMediaType().toUpperCase() : "";
+            String type = media.getMediaType() != null ? media.getMediaType().toUpperCase(java.util.Locale.ROOT) : "";
 
-            if (type.contains("VIDEO") || url.toLowerCase().endsWith(".mp4") || url.contains("xlsx")) {
+            if (type.contains("VIDEO") || url.toLowerCase(java.util.Locale.ROOT).endsWith(".mp4") || url.contains("xlsx")) {
                 try {
                     Intent intent = new Intent(Intent.ACTION_VIEW);
-                    intent.setDataAndType(Uri.parse(url), url.toLowerCase().endsWith(".mp4") ? "video/*" : "*/*");
+                    intent.setDataAndType(Uri.parse(url), url.toLowerCase(java.util.Locale.ROOT).endsWith(".mp4") ? "video/*" : "*/*");
                     context.startActivity(intent);
                 } catch (Exception e) {
                     Intent browserIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
@@ -346,10 +346,10 @@ public class PostAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                     btnToggleCaption.setOnClickListener(v -> {
                         if (tvCaption.getMaxLines() == 3) {
                             tvCaption.setMaxLines(Integer.MAX_VALUE);
-                            btnToggleCaption.setText("Thu gọn");
+                            btnToggleCaption.setText(R.string.ui_thu_gon);
                         } else {
                             tvCaption.setMaxLines(3);
-                            btnToggleCaption.setText("Xem thêm");
+                            btnToggleCaption.setText(R.string.ui_xem_them);
                         }
                     });
                 }
@@ -499,17 +499,17 @@ public class PostAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
                 if (tvCookingTime != null) {
                     String timeUnit = rec.getCookingTimeUnit() != null ? rec.getCookingTimeUnit() : "phút";
-                    tvCookingTime.setText("⏱ " + rec.getCookingTime() + " " + timeUnit);
+                    UiText.set(tvCookingTime, R.string.ui_1_s_2_s_4, rec.getCookingTime(), timeUnit);
                 }
 
                 if (tvServings != null) {
                     String servStr = rec.getServingsTo() > 0 ? rec.getServings() + " - " + rec.getServingsTo() : String.valueOf(rec.getServings());
-                    tvServings.setText("👥 " + servStr + " người");
+                    UiText.set(tvServings, R.string.ui_1_s_nguoi, servStr);
                 }
 
                 if (tvDifficulty != null) {
                     String diff = rec.getDifficulty() != null ? rec.getDifficulty() : "Dễ";
-                    tvDifficulty.setText("🔥 " + diff);
+                    UiText.set(tvDifficulty, R.string.ui_1_s_3, diff);
                 }
 
                 if (tvIngredientsList != null && rec.getIngredients() != null) {
@@ -524,7 +524,7 @@ public class PostAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                     layoutStepsContainer.removeAllViews();
                     for (Post.Step step : rec.getSteps()) {
                         TextView tvStep = new TextView(context);
-                        tvStep.setText("Bước " + step.getStepNumber() + ": " + step.getInstruction());
+                        UiText.set(tvStep, R.string.ui_buoc_1_s_2_s, step.getStepNumber(), step.getInstruction());
                         tvStep.setTextColor(android.graphics.Color.parseColor("#2D3748"));
                         tvStep.setTextSize(14);
                         tvStep.setTypeface(null, android.graphics.Typeface.BOLD);
@@ -544,8 +544,8 @@ public class PostAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                                     .placeholder(R.drawable.public_globe)
                                     .into(imgStepMedia);
 
-                            String mediaType = step.getMediaType() != null ? step.getMediaType().toUpperCase() : "";
-                            boolean isVideo = mediaType.contains("VIDEO") || step.getMediaUrl().toLowerCase().endsWith(".mp4");
+                            String mediaType = step.getMediaType() != null ? step.getMediaType().toUpperCase(java.util.Locale.ROOT) : "";
+                            boolean isVideo = mediaType.contains("VIDEO") || step.getMediaUrl().toLowerCase(java.util.Locale.ROOT).endsWith(".mp4");
 
                             if (isVideo) {
                                 android.graphics.drawable.Drawable playIcon = androidx.core.content.ContextCompat.getDrawable(context, android.R.drawable.ic_media_play);
@@ -605,11 +605,11 @@ public class PostAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                 btnToggleRecipe.setOnClickListener(v -> {
                     if (layoutRecipeDetails.getVisibility() == View.GONE) {
                         layoutRecipeDetails.setVisibility(View.VISIBLE);
-                        if (tvToggleRecipeText != null) tvToggleRecipeText.setText("Thu gọn công thức");
+                        if (tvToggleRecipeText != null) tvToggleRecipeText.setText(R.string.ui_thu_gon_cong_thuc);
                         if (imgToggleRecipeIcon != null) imgToggleRecipeIcon.setImageResource(R.drawable.ic_chevron_up);
                     } else {
                         layoutRecipeDetails.setVisibility(View.GONE);
-                        if (tvToggleRecipeText != null) tvToggleRecipeText.setText("Xem chi tiết công thức");
+                        if (tvToggleRecipeText != null) tvToggleRecipeText.setText(R.string.ui_xem_chi_tiet_cong_thuc);
                         if (imgToggleRecipeIcon != null) imgToggleRecipeIcon.setImageResource(R.drawable.ic_chevron_down);
                     }
                 });

@@ -9,8 +9,7 @@ import retrofit2.Retrofit;
 import retrofit2.converter.gson.GsonConverterFactory;
 
 public final class ApiClient {
-    //public static final String BASE_URL = BuildConfig.API_BASE_URL;
-    public static final String BASE_URL = "http://192.168.71.162:8000/";
+    public static final String BASE_URL = BuildConfig.API_BASE_URL;
     private static volatile Retrofit publicRetrofit;
 
     private ApiClient() {
@@ -50,7 +49,7 @@ public final class ApiClient {
 
                     Response response = chain.proceed(request);
                     if (response.code() == 401) {
-                        SessionManager.clear(appContext);
+                        SessionManager.onUnauthorized(appContext, token);
                     }
                     return response;
                 })

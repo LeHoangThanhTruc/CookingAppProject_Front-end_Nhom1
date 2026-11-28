@@ -1,6 +1,7 @@
 package com.example.cookingapp;
 
 import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.assertFalse;
 
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -11,18 +12,15 @@ import org.junit.Test;
 
 public class ManifestCoverageTest {
     private static final String[] ACTIVITIES = {
-            "SplashActivity", "LoginActivity", "RegisterActivity", "ForgotPasswordActivity",
+            "WelcomeActivity", "LoginActivity", "RegisterActivity", "ForgotPasswordActivity",
             "ResetPasswordActivity", "ManHinhChinhActivity", "SearchActivity", "RecipeDetailActivity",
             "ReviewActivity", "MainActivity", "PlaceholderActivity", "Frame7SettingActivity",
-            "Frame8Language", "Frame9Contactus", "Frame10Myactivity", "Frame11Dadanhgia",
+            "Frame10Myactivity", "Frame11Dadanhgia",
             "Frame12FavoritesList", "Frame13CookingSchedule", "Frame14SavedList", "Frame15ProfileDetails",
             "Frame16ChangeAccountName", "Frame17ChangeGmailAddress", "Frame18EnterGmailOTP",
-            "Frame19ChangePhoneNumber", "Frame20SelectAMethod", "Frame21OTPZalo", "Frame22OTPSDT",
-            "Frame23EnterCurrentPassword", "Frame24OtherProfileActivity", "Frame25MyProfileActivity",
-            "Frame26BioActivity", "Frame27FriendsActivity", "Frame28FollowingActivity",
-            "Frame29MessagesActivity", "Frame30ChatDetailActivity", "Frame31CreateRecipeActivity",
-            "Frame32PrivacyActivity", "Frame33NotificationsActivity", "Frame34OtherBioActivity"
-    };
+            "Frame19ChangePhoneNumber", "Frame23EnterCurrentPassword", "Frame25MyProfileActivity",
+            "Frame26BioActivity", "Frame27FriendsActivity", "Frame31CreateRecipeActivity",
+            "Frame32PrivacyActivity", };
 
     @Test
     public void everyActivityExistsAndIsDeclared() throws Exception {
@@ -37,5 +35,30 @@ public class ManifestCoverageTest {
             assertTrue(activity + " is missing from AndroidManifest.xml",
                     xml.contains("android:name=\"." + activity + "\""));
         }
+    }
+    @Test
+    public void retiredActivitiesAreAbsentFromManifestAndSource() throws Exception {
+        Path main = Paths.get("src/main");
+        if (!Files.exists(main)) main = Paths.get("app/src/main");
+        String manifest = new String(Files.readAllBytes(main.resolve("AndroidManifest.xml")), StandardCharsets.UTF_8);
+        for (String activity : new String[]{"Frame8Language","Frame9Contactus","Frame20SelectAMethod","Frame21OTPZalo","Frame22OTPSDT","Frame24OtherProfileActivity","Frame28FollowingActivity","Frame29MessagesActivity","Frame30ChatDetailActivity","Frame33NotificationsActivity","Frame34OtherBioActivity"}) {
+            assertFalse(activity, manifest.contains("android:name=\"." + activity + "\""));
+            assertFalse(activity, Files.exists(main.resolve("java/com/example/cookingapp/" + activity + ".java")));
+        }
+    }
+    @Test
+    public void removedIntegrationsHaveNoFrontendEntryPoints() throws Exception {
+        Path main = Paths.get("src/main");
+        if (!Files.exists(main)) main = Paths.get("app/src/main");
+        String manifest = new String(Files.readAllBytes(main.resolve("AndroidManifest.xml")), StandardCharsets.UTF_8);
+        assertFalse(manifest.contains("com.facebook"));
+        for (java.lang.reflect.Method method : ApiService.class.getDeclaredMethods()) {
+            assertFalse("Retired API remains: " + method.getName(), java.util.Arrays.asList(
+                    "sendMessage", "getConversation", "getConversations", "sharePostToMessage",
+                    "getFollowing", "toggleFollow", "getNotifications", "markNotificationRead", "deleteNotification")
+                    .contains(method.getName()));
+        }
+        assertFalse(Files.exists(main.resolve("java/com/example/cookingapp/FriendAdapter.java")));
+        assertFalse(Files.exists(main.resolve("res/layout/item_friend_share.xml")));
     }
 }

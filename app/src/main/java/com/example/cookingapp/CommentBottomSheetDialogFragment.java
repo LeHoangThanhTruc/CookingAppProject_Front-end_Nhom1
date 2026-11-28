@@ -340,7 +340,7 @@ public class CommentBottomSheetDialogFragment extends BottomSheetDialogFragment 
         this.isEditMode = true;
 
         if (layoutReplyingState != null && tvReplyingTo != null) {
-            tvReplyingTo.setText("Đang chỉnh sửa bình luận");
+            tvReplyingTo.setText(R.string.ui_dang_chinh_sua_binh_luan);
             layoutReplyingState.setVisibility(View.VISIBLE);
         }
 
@@ -355,7 +355,7 @@ public class CommentBottomSheetDialogFragment extends BottomSheetDialogFragment 
         this.currentReplyParentId = parentCommentId;
         this.isEditMode = false;
 
-        tvReplyingTo.setText("Đang phản hồi " + authorName);
+        UiText.set(tvReplyingTo, R.string.ui_dang_phan_hoi_1_s, authorName);
         layoutReplyingState.setVisibility(View.VISIBLE);
 
         String tag = authorName + " ";

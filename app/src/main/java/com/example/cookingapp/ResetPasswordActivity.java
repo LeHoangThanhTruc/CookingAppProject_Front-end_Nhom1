@@ -64,6 +64,7 @@ public class ResetPasswordActivity extends AppCompatActivity {
                                     Toast.makeText(ResetPasswordActivity.this, ApiErrorUtils.message(response, "Đặt lại mật khẩu thất bại"), Toast.LENGTH_LONG).show();
                                     return;
                                 }
+                                SessionManager.clear(ResetPasswordActivity.this);
                                 Intent intent = new Intent(ResetPasswordActivity.this, LoginActivity.class);
                                 intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                                 startActivity(intent);

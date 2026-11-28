@@ -13,7 +13,7 @@ import androidx.appcompat.app.AppCompatActivity;
 public class ForgotPasswordActivity extends AppCompatActivity {
 
     private ImageView btnBack;
-    private EditText edtEmailOrPhone;
+    private EditText edtRecoveryEmail;
     private RelativeLayout btnSubmit;
 
     @Override
@@ -23,7 +23,7 @@ public class ForgotPasswordActivity extends AppCompatActivity {
 
         // Ánh xạ View
         btnBack = findViewById(R.id.btnBack);
-        edtEmailOrPhone = findViewById(R.id.edtEmailOrPhone);
+        edtRecoveryEmail = findViewById(R.id.edtRecoveryEmail);
         btnSubmit = findViewById(R.id.btnSubmit);
 
         // Nút Back tại activity_forgot_password.xml -> Nếu từ Profile Details thì quay về activity_profile_details.xml, ngược lại finish()
@@ -48,8 +48,8 @@ public class ForgotPasswordActivity extends AppCompatActivity {
     }
 
     private void handleSubmit() {
-        if (edtEmailOrPhone == null) return;
-        String input = edtEmailOrPhone.getText().toString().trim();
+        if (edtRecoveryEmail == null) return;
+        String input = edtRecoveryEmail.getText().toString().trim();
 
         if (input.isEmpty()) {
             Toast.makeText(this, "Vui lòng nhập Email đã đăng ký!", Toast.LENGTH_SHORT).show();

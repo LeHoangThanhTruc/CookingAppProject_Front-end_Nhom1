@@ -1,636 +1,157 @@
-<?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@color/panda_bg"
-    android:fillViewport="true"
-    android:fitsSystemWindows="true"
-    android:overScrollMode="never">
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/panda_bg" android:fillViewport="true" android:fitsSystemWindows="true" android:overScrollMode="never">
 
-    <LinearLayout
-        android:id="@id/screen_content"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:paddingStart="16dp"
-        android:paddingTop="14dp"
-        android:paddingEnd="16dp"
-        android:paddingBottom="80dp">
+    <LinearLayout android:id="@id/screen_content" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingStart="16dp" android:paddingTop="14dp" android:paddingEnd="16dp" android:paddingBottom="80dp">
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="28dp"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="28dp" android:gravity="center_vertical" android:orientation="horizontal" android:baselineAligned="false">
 
-            <TextView
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:gravity="center_vertical"
-                android:text="9:41"
-                android:textColor="@color/panda_green_dark"
-                android:textSize="14sp"
-                android:textStyle="bold" />
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center_vertical" android:text="@string/ui_9_41" android:textColor="@color/panda_green_dark" android:textSize="14sp" android:textStyle="bold"/>
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="match_parent"
-                android:gravity="center_vertical"
-                android:text="▮▮▮  ≋  ▭"
-                android:textColor="@color/panda_green_dark"
-                android:textSize="12sp"
-                android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="match_parent" android:gravity="center_vertical" android:text="@string/ui_label_13" android:textColor="@color/panda_green_dark" android:textSize="12sp" android:textStyle="bold"/>
         </LinearLayout>
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="58dp"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="58dp" android:gravity="center_vertical" android:orientation="horizontal" android:baselineAligned="false">
 
-            <TextView
-                android:id="@+id/button_back_recipe"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:background="@drawable/bg_circle_white"
-                android:elevation="3dp"
-                android:gravity="center"
-                android:text="‹"
-                android:textColor="@color/panda_green"
-                android:textSize="30sp"
-                android:textStyle="bold" />
+            <TextView android:id="@+id/button_back_recipe" android:layout_width="40dp" android:layout_height="40dp" android:background="@drawable/bg_circle_white" android:elevation="3dp" android:gravity="center" android:text="@string/ui_label_2" android:textColor="@color/panda_green" android:textSize="30sp" android:textStyle="bold"/>
 
-            <TextView
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="12dp"
-                android:layout_marginEnd="12dp"
-                android:layout_weight="1"
-                android:gravity="center"
-                android:text="Tạo công thức mới"
-                android:textColor="@color/panda_green_dark"
-                android:textSize="21sp"
-                android:textStyle="bold" />
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_marginEnd="12dp" android:layout_weight="1" android:gravity="center" android:text="@string/ui_tao_cong_thuc_moi" android:textColor="@color/panda_green_dark" android:textSize="21sp" android:textStyle="bold"/>
 
-            <TextView
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:background="@drawable/bg_figma_avatar"
-                android:gravity="center"
-                android:text="🐼"
-                android:textSize="18sp" />
+            <TextView android:layout_width="40dp" android:layout_height="40dp" android:background="@drawable/bg_figma_avatar" android:gravity="center" android:text="@string/ui_label_14" android:textSize="18sp"/>
         </LinearLayout>
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:background="@drawable/bg_figma_card"
-            android:orientation="vertical"
-            android:paddingStart="12dp"
-            android:paddingTop="14dp"
-            android:paddingEnd="12dp"
-            android:paddingBottom="14dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:background="@drawable/bg_figma_card" android:orientation="vertical" android:paddingStart="12dp" android:paddingTop="14dp" android:paddingEnd="12dp" android:paddingBottom="14dp">
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Tên món ăn"
-                    android:textColor="@color/panda_green_dark"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ui_ten_mon_an" android:textColor="@color/panda_green_dark" android:textSize="16sp" android:textStyle="bold"/>
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="4dp"
-                    android:text="*"
-                    android:textColor="#EF4444"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:text="@string/ui_label_15" android:textColor="#EF4444" android:textSize="16sp" android:textStyle="bold"/>
             </LinearLayout>
 
-            <EditText
-                android:id="@+id/input_recipe_name"
-                android:layout_width="match_parent"
-                android:layout_height="46dp"
-                android:layout_marginTop="6dp"
-                android:background="@drawable/bg_recipe_input"
-                android:gravity="center_vertical"
-                android:paddingStart="16dp"
-                android:paddingEnd="16dp"
-                android:hint="VD: Phở Bò Hà Nội"
-                android:inputType="textCapSentences"
-                android:singleLine="true"
-                android:textColor="@color/panda_green_dark"
-                android:textColorHint="@color/panda_gray"
-                android:textSize="16sp" />
+            <EditText android:id="@+id/input_recipe_name" android:layout_width="match_parent" android:layout_height="46dp" android:layout_marginTop="6dp" android:background="@drawable/bg_recipe_input" android:gravity="center_vertical" android:paddingStart="16dp" android:paddingEnd="16dp" android:hint="@string/ui_vd_pho_bo_ha_noi" android:inputType="textCapSentences" android:singleLine="true" android:textColor="@color/panda_green_dark" android:textColorHint="@color/panda_gray" android:textSize="16sp" android:importantForAutofill="no"/>
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:orientation="horizontal">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:orientation="horizontal">
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Mô tả ngắn"
-                    android:textColor="@color/panda_green_dark"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ui_mo_ta_ngan" android:textColor="@color/panda_green_dark" android:textSize="16sp" android:textStyle="bold"/>
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="4dp"
-                    android:text="*"
-                    android:textColor="#EF4444"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:text="@string/ui_label_15" android:textColor="#EF4444" android:textSize="16sp" android:textStyle="bold"/>
             </LinearLayout>
 
-            <EditText
-                android:id="@+id/input_recipe_description"
-                android:layout_width="match_parent"
-                android:layout_height="46dp"
-                android:layout_marginTop="6dp"
-                android:background="@drawable/bg_recipe_input"
-                android:gravity="center_vertical"
-                android:paddingStart="16dp"
-                android:paddingEnd="16dp"
-                android:hint="Giới thiệu về món ăn của bạn..."
-                android:inputType="textCapSentences|textMultiLine"
-                android:maxLines="3"
-                android:textColor="@color/panda_green_dark"
-                android:textColorHint="@color/panda_gray"
-                android:textSize="16sp" />
+            <EditText android:id="@+id/input_recipe_description" android:layout_width="match_parent" android:layout_height="46dp" android:layout_marginTop="6dp" android:background="@drawable/bg_recipe_input" android:gravity="center_vertical" android:paddingStart="16dp" android:paddingEnd="16dp" android:hint="@string/ui_gioi_thieu_ve_mon_an_cua_ban" android:inputType="textCapSentences|textMultiLine" android:maxLines="3" android:textColor="@color/panda_green_dark" android:textColorHint="@color/panda_gray" android:textSize="16sp" android:importantForAutofill="no"/>
         </LinearLayout>
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:background="@drawable/bg_figma_card"
-            android:orientation="vertical"
-            android:paddingStart="12dp"
-            android:paddingTop="14dp"
-            android:paddingEnd="12dp"
-            android:paddingBottom="12dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:background="@drawable/bg_figma_card" android:orientation="vertical" android:paddingStart="12dp" android:paddingTop="14dp" android:paddingEnd="12dp" android:paddingBottom="12dp">
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:baselineAligned="false">
 
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="Nguyên liệu"
-                    android:textColor="@color/panda_green_dark"
-                    android:textSize="18sp"
-                    android:textStyle="bold" />
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/ui_nguyen_lieu" android:textColor="@color/panda_green_dark" android:textSize="18sp" android:textStyle="bold"/>
 
-                <TextView
-                    android:layout_width="64dp"
-                    android:layout_height="34dp"
-                    android:background="@drawable/bg_recipe_badge"
-                    android:gravity="center"
-                    android:text="Đầy đủ"
-                    android:textColor="@color/panda_green"
-                    android:textSize="13sp"
-                    android:textStyle="bold" />
+                <TextView android:layout_width="64dp" android:layout_height="34dp" android:background="@drawable/bg_recipe_badge" android:gravity="center" android:text="@string/ui_day_du" android:textColor="@color/panda_green" android:textSize="13sp" android:textStyle="bold"/>
             </LinearLayout>
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="32dp"
-                android:layout_marginTop="10dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="32dp" android:layout_marginTop="10dp" android:gravity="center_vertical" android:orientation="horizontal" android:baselineAligned="false">
 
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="Bánh phở"
-                    android:textColor="#333333"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/ui_banh_pho" android:textColor="#333333" android:textSize="16sp" android:textStyle="bold"/>
 
-                <TextView
-                    android:layout_width="74dp"
-                    android:layout_height="wrap_content"
-                    android:gravity="end"
-                    android:text="500g"
-                    android:textColor="@color/panda_green"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
+                <TextView android:layout_width="74dp" android:layout_height="wrap_content" android:gravity="end" android:text="@string/ui_500g" android:textColor="@color/panda_green" android:textSize="16sp" android:textStyle="bold"/>
 
-                <TextView
-                    android:layout_width="28dp"
-                    android:layout_height="wrap_content"
-                    android:gravity="end"
-                    android:text="×"
-                    android:textColor="#777777"
-                    android:textSize="24sp"
-                    android:textStyle="bold" />
+                <TextView android:layout_width="28dp" android:layout_height="wrap_content" android:gravity="end" android:text="@string/ui_label_16" android:textColor="#777777" android:textSize="24sp" android:textStyle="bold"/>
             </LinearLayout>
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="32dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="32dp" android:gravity="center_vertical" android:orientation="horizontal" android:baselineAligned="false">
 
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="Thịt bò"
-                    android:textColor="#333333"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/ui_thit_bo" android:textColor="#333333" android:textSize="16sp" android:textStyle="bold"/>
 
-                <TextView
-                    android:layout_width="74dp"
-                    android:layout_height="wrap_content"
-                    android:gravity="end"
-                    android:text="300g"
-                    android:textColor="@color/panda_green"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
+                <TextView android:layout_width="74dp" android:layout_height="wrap_content" android:gravity="end" android:text="@string/ui_300g" android:textColor="@color/panda_green" android:textSize="16sp" android:textStyle="bold"/>
 
-                <TextView
-                    android:layout_width="28dp"
-                    android:layout_height="wrap_content"
-                    android:gravity="end"
-                    android:text="×"
-                    android:textColor="#777777"
-                    android:textSize="24sp"
-                    android:textStyle="bold" />
+                <TextView android:layout_width="28dp" android:layout_height="wrap_content" android:gravity="end" android:text="@string/ui_label_16" android:textColor="#777777" android:textSize="24sp" android:textStyle="bold"/>
             </LinearLayout>
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="32dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="32dp" android:gravity="center_vertical" android:orientation="horizontal" android:baselineAligned="false">
 
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="Hành tây"
-                    android:textColor="#333333"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/ui_hanh_tay" android:textColor="#333333" android:textSize="16sp" android:textStyle="bold"/>
 
-                <TextView
-                    android:layout_width="74dp"
-                    android:layout_height="wrap_content"
-                    android:gravity="end"
-                    android:text="2 củ"
-                    android:textColor="@color/panda_green"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
+                <TextView android:layout_width="74dp" android:layout_height="wrap_content" android:gravity="end" android:text="@string/ui_2_cu" android:textColor="@color/panda_green" android:textSize="16sp" android:textStyle="bold"/>
 
-                <TextView
-                    android:layout_width="28dp"
-                    android:layout_height="wrap_content"
-                    android:gravity="end"
-                    android:text="×"
-                    android:textColor="#777777"
-                    android:textSize="24sp"
-                    android:textStyle="bold" />
+                <TextView android:layout_width="28dp" android:layout_height="wrap_content" android:gravity="end" android:text="@string/ui_label_16" android:textColor="#777777" android:textSize="24sp" android:textStyle="bold"/>
             </LinearLayout>
 
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:layout_marginTop="8dp"
-                android:background="@color/panda_border" />
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginTop="8dp" android:background="@color/panda_border"/>
 
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="42dp"
-                android:gravity="center"
-                android:text="+  Thêm nguyên liệu"
-                android:textColor="#45B34C"
-                android:textSize="16sp"
-                android:textStyle="bold" />
+            <TextView android:layout_width="match_parent" android:layout_height="42dp" android:gravity="center" android:text="@string/ui_them_nguyen_lieu" android:textColor="#45B34C" android:textSize="16sp" android:textStyle="bold"/>
         </LinearLayout>
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="52dp"
-            android:layout_marginTop="18dp"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="18dp" android:gravity="center_vertical" android:orientation="horizontal">
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Số bước"
-                android:textColor="@color/panda_green_dark"
-                android:textSize="16sp"
-                android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ui_so_buoc" android:textColor="@color/panda_green_dark" android:textSize="16sp" android:textStyle="bold"/>
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="4dp"
-                android:text="*"
-                android:textColor="#EF4444"
-                android:textSize="16sp"
-                android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:text="@string/ui_label_15" android:textColor="#EF4444" android:textSize="16sp" android:textStyle="bold"/>
 
-            <TextView
-                android:layout_width="78dp"
-                android:layout_height="44dp"
-                android:layout_marginStart="72dp"
-                android:background="@drawable/bg_recipe_input"
-                android:gravity="center"
-                android:text="2"
-                android:textColor="#666666"
-                android:textSize="16sp" />
+            <TextView android:layout_width="78dp" android:layout_height="44dp" android:layout_marginStart="72dp" android:background="@drawable/bg_recipe_input" android:gravity="center" android:text="@string/ui_2" android:textColor="#666666" android:textSize="16sp"/>
         </LinearLayout>
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:text="Các bước thực hiện"
-            android:textColor="@color/panda_green_dark"
-            android:textSize="18sp"
-            android:textStyle="bold" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="@string/ui_cac_buoc_thuc_hien" android:textColor="@color/panda_green_dark" android:textSize="18sp" android:textStyle="bold"/>
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:background="@drawable/bg_figma_card"
-            android:orientation="vertical"
-            android:paddingStart="12dp"
-            android:paddingTop="10dp"
-            android:paddingEnd="12dp"
-            android:paddingBottom="10dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:background="@drawable/bg_figma_card" android:orientation="vertical" android:paddingStart="12dp" android:paddingTop="10dp" android:paddingEnd="12dp" android:paddingBottom="10dp">
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:baselineAligned="false">
 
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="Bước 1"
-                    android:textColor="@color/panda_green"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/ui_buoc_1" android:textColor="@color/panda_green" android:textSize="16sp" android:textStyle="bold"/>
 
-                <TextView
-                    android:layout_width="28dp"
-                    android:layout_height="wrap_content"
-                    android:gravity="end"
-                    android:text="🗑"
-                    android:textSize="17sp" />
+                <TextView android:layout_width="28dp" android:layout_height="wrap_content" android:gravity="end" android:text="@string/ui_label_17" android:textSize="17sp"/>
             </LinearLayout>
 
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="42dp"
-                android:layout_marginTop="8dp"
-                android:background="@drawable/bg_recipe_input"
-                android:gravity="center_vertical"
-                android:paddingStart="12dp"
-                android:paddingEnd="12dp"
-                android:text="Sơ chế nguyên liệu và chuẩn bị nước dùng..."
-                android:textColor="@color/panda_gray"
-                android:textSize="14sp" />
+            <TextView android:layout_width="match_parent" android:layout_height="42dp" android:layout_marginTop="8dp" android:background="@drawable/bg_recipe_input" android:gravity="center_vertical" android:paddingStart="12dp" android:paddingEnd="12dp" android:text="@string/ui_so_che_nguyen_lieu_va_chuan_bi_nuoc_dung" android:textColor="@color/panda_gray" android:textSize="14sp"/>
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="34dp"
-                android:layout_marginTop="6dp"
-                android:orientation="horizontal">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="34dp" android:layout_marginTop="6dp" android:orientation="horizontal" android:baselineAligned="false">
 
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_marginEnd="8dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/bg_dashed_green"
-                    android:gravity="center"
-                    android:text="▧  + Ảnh"
-                    android:textColor="@color/panda_green"
-                    android:textSize="14sp"
-                    android:textStyle="bold" />
+                <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginEnd="8dp" android:layout_weight="1" android:background="@drawable/bg_dashed_green" android:gravity="center" android:text="@string/ui_anh" android:textColor="@color/panda_green" android:textSize="14sp" android:textStyle="bold"/>
 
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_marginStart="8dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/bg_dashed_green"
-                    android:gravity="center"
-                    android:text="◷  + Video"
-                    android:textColor="@color/panda_green"
-                    android:textSize="14sp"
-                    android:textStyle="bold" />
+                <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="8dp" android:layout_weight="1" android:background="@drawable/bg_dashed_green" android:gravity="center" android:text="@string/ui_video" android:textColor="@color/panda_green" android:textSize="14sp" android:textStyle="bold"/>
             </LinearLayout>
         </LinearLayout>
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:background="@drawable/bg_figma_card"
-            android:orientation="vertical"
-            android:paddingStart="12dp"
-            android:paddingTop="10dp"
-            android:paddingEnd="12dp"
-            android:paddingBottom="10dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:background="@drawable/bg_figma_card" android:orientation="vertical" android:paddingStart="12dp" android:paddingTop="10dp" android:paddingEnd="12dp" android:paddingBottom="10dp">
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:baselineAligned="false">
 
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="Bước 2"
-                    android:textColor="@color/panda_green"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/ui_buoc_2" android:textColor="@color/panda_green" android:textSize="16sp" android:textStyle="bold"/>
 
-                <TextView
-                    android:layout_width="28dp"
-                    android:layout_height="wrap_content"
-                    android:gravity="end"
-                    android:text="🗑"
-                    android:textSize="17sp" />
+                <TextView android:layout_width="28dp" android:layout_height="wrap_content" android:gravity="end" android:text="@string/ui_label_17" android:textSize="17sp"/>
             </LinearLayout>
 
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="42dp"
-                android:layout_marginTop="8dp"
-                android:background="@drawable/bg_recipe_input"
-                android:gravity="center_vertical"
-                android:paddingStart="12dp"
-                android:paddingEnd="12dp"
-                android:text="Tiến hành nấu nước dùng với xương bò..."
-                android:textColor="@color/panda_gray"
-                android:textSize="14sp" />
+            <TextView android:layout_width="match_parent" android:layout_height="42dp" android:layout_marginTop="8dp" android:background="@drawable/bg_recipe_input" android:gravity="center_vertical" android:paddingStart="12dp" android:paddingEnd="12dp" android:text="@string/ui_tien_hanh_nau_nuoc_dung_voi_xuong_bo" android:textColor="@color/panda_gray" android:textSize="14sp"/>
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="34dp"
-                android:layout_marginTop="6dp"
-                android:orientation="horizontal">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="34dp" android:layout_marginTop="6dp" android:orientation="horizontal" android:baselineAligned="false">
 
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_marginEnd="8dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/bg_dashed_green"
-                    android:gravity="center"
-                    android:text="▧  + Ảnh"
-                    android:textColor="@color/panda_green"
-                    android:textSize="14sp"
-                    android:textStyle="bold" />
+                <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginEnd="8dp" android:layout_weight="1" android:background="@drawable/bg_dashed_green" android:gravity="center" android:text="@string/ui_anh" android:textColor="@color/panda_green" android:textSize="14sp" android:textStyle="bold"/>
 
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_marginStart="8dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/bg_dashed_green"
-                    android:gravity="center"
-                    android:text="◷  + Video"
-                    android:textColor="@color/panda_green"
-                    android:textSize="14sp"
-                    android:textStyle="bold" />
+                <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="8dp" android:layout_weight="1" android:background="@drawable/bg_dashed_green" android:gravity="center" android:text="@string/ui_video" android:textColor="@color/panda_green" android:textSize="14sp" android:textStyle="bold"/>
             </LinearLayout>
         </LinearLayout>
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="40dp"
-            android:layout_marginTop="8dp"
-            android:background="@drawable/bg_figma_outline_button"
-            android:gravity="center"
-            android:text="⊕  Thêm bước thực hiện"
-            android:textColor="#45B34C"
-            android:textSize="16sp"
-            android:textStyle="bold" />
+        <TextView android:layout_width="match_parent" android:layout_height="40dp" android:layout_marginTop="8dp" android:background="@drawable/bg_figma_outline_button" android:gravity="center" android:text="@string/ui_them_buoc_thuc_hien" android:textColor="#45B34C" android:textSize="16sp" android:textStyle="bold"/>
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:orientation="horizontal">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:orientation="horizontal">
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Danh mục"
-                android:textColor="@color/panda_green_dark"
-                android:textSize="16sp"
-                android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ui_danh_muc" android:textColor="@color/panda_green_dark" android:textSize="16sp" android:textStyle="bold"/>
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="4dp"
-                android:text="*"
-                android:textColor="#EF4444"
-                android:textSize="16sp"
-                android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:text="@string/ui_label_15" android:textColor="#EF4444" android:textSize="16sp" android:textStyle="bold"/>
         </LinearLayout>
 
-        <HorizontalScrollView
-            android:layout_width="match_parent"
-            android:layout_height="40dp"
-            android:layout_marginTop="6dp"
-            android:overScrollMode="never"
-            android:scrollbars="none">
+        <HorizontalScrollView android:layout_width="match_parent" android:layout_height="40dp" android:layout_marginTop="6dp" android:overScrollMode="never" android:scrollbars="none">
 
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="match_parent"
-                android:orientation="horizontal">
+            <LinearLayout android:layout_width="wrap_content" android:layout_height="match_parent" android:orientation="horizontal">
 
-                <TextView
-                    android:layout_width="86dp"
-                    android:layout_height="32dp"
-                    android:background="@drawable/bg_recipe_chip_selected"
-                    android:gravity="center"
-                    android:text="Món chính"
-                    android:textColor="@color/white"
-                    android:textSize="15sp"
-                    android:textStyle="bold" />
+                <TextView android:layout_width="86dp" android:layout_height="32dp" android:background="@drawable/bg_recipe_chip_selected" android:gravity="center" android:text="@string/ui_mon_chinh" android:textColor="@color/white" android:textSize="15sp" android:textStyle="bold"/>
 
-                <TextView
-                    android:layout_width="92dp"
-                    android:layout_height="32dp"
-                    android:layout_marginStart="8dp"
-                    android:background="@drawable/bg_recipe_chip_outline"
-                    android:gravity="center"
-                    android:text="Món nhanh"
-                    android:textColor="@color/panda_green_dark"
-                    android:textSize="15sp"
-                    android:textStyle="bold" />
+                <TextView android:layout_width="92dp" android:layout_height="32dp" android:layout_marginStart="8dp" android:background="@drawable/bg_recipe_chip_outline" android:gravity="center" android:text="@string/ui_mon_nhanh" android:textColor="@color/panda_green_dark" android:textSize="15sp" android:textStyle="bold"/>
 
-                <TextView
-                    android:layout_width="78dp"
-                    android:layout_height="32dp"
-                    android:layout_marginStart="8dp"
-                    android:background="@drawable/bg_recipe_chip_selected"
-                    android:gravity="center"
-                    android:text="Món Việt"
-                    android:textColor="@color/white"
-                    android:textSize="15sp"
-                    android:textStyle="bold" />
+                <TextView android:layout_width="78dp" android:layout_height="32dp" android:layout_marginStart="8dp" android:background="@drawable/bg_recipe_chip_selected" android:gravity="center" android:text="@string/ui_mon_viet" android:textColor="@color/white" android:textSize="15sp" android:textStyle="bold"/>
 
-                <TextView
-                    android:layout_width="80dp"
-                    android:layout_height="32dp"
-                    android:layout_marginStart="8dp"
-                    android:background="@drawable/bg_recipe_chip_outline"
-                    android:gravity="center"
-                    android:text="Món chay"
-                    android:textColor="@color/panda_green_dark"
-                    android:textSize="15sp"
-                    android:textStyle="bold" />
+                <TextView android:layout_width="80dp" android:layout_height="32dp" android:layout_marginStart="8dp" android:background="@drawable/bg_recipe_chip_outline" android:gravity="center" android:text="@string/ui_mon_chay" android:textColor="@color/panda_green_dark" android:textSize="15sp" android:textStyle="bold"/>
             </LinearLayout>
         </HorizontalScrollView>
 
-        <TextView
-            android:id="@+id/button_next_recipe"
-            android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:layout_marginTop="12dp"
-            android:background="@drawable/bg_recipe_primary_button"
-            android:gravity="center"
-            android:text="🐼 Tiếp Theo"
-            android:textColor="@android:color/white"
-            android:textSize="20sp"
-            android:textStyle="bold" />
+        <TextView android:id="@+id/button_next_recipe" android:layout_width="match_parent" android:layout_height="56dp" android:layout_marginTop="12dp" android:background="@drawable/bg_recipe_primary_button" android:gravity="center" android:text="@string/ui_tiep_theo_2" android:textColor="@android:color/white" android:textSize="20sp" android:textStyle="bold"/>
     </LinearLayout>
 </ScrollView>

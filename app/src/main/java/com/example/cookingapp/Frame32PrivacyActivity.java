@@ -21,7 +21,7 @@ public class Frame32PrivacyActivity extends Activity {
         FrameNavigation.bind(this, R.id.privacy_public, v -> selectPrivacy(v, "Public"));
         FrameNavigation.bind(this, R.id.button_publish_recipe, v -> {
             Toast.makeText(this, "Đăng công thức thành công!", Toast.LENGTH_LONG).show();
-            Intent intent = new Intent(this, Frame25MyProfileActivity.class);
+            Intent intent = Frame25MyProfileActivity.createIntent(this);
             intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
             startActivity(intent);
             finish();

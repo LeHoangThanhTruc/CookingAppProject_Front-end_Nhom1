@@ -6,19 +6,14 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.widget.ImageButton;
 import android.widget.LinearLayout;
-import android.widget.Switch;
 import android.widget.Toast;
 
 public class Frame7SettingActivity extends Activity {
 
     private ImageButton btnBack;
     private ImageButton btnGear;
-    private Switch switchNotification;
-    private Switch switchDarkMode;
-    private LinearLayout btnLanguage;
     private LinearLayout btnProfile;
     private LinearLayout btnActivity;
-    private LinearLayout btnSupport;
     private LinearLayout btnLogOut;
 
     @Override
@@ -26,63 +21,52 @@ public class Frame7SettingActivity extends Activity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_setting);
 
+        if (!SessionManager.requireAuthenticated(this)) return;
         initViews();
         setupEvents();
+    }
+
+    private int accountRequest;
+    @Override protected void onResume() {
+        super.onResume();
+        if (!isFinishing() && SessionManager.requireAuthenticated(this)) loadAccount();
+    }
+    private void loadAccount() {
+        int request = ++accountRequest;
+        String token = SessionManager.getAccessToken(this);
+        android.widget.TextView subtitle = findViewById(R.id.tvSubtitle);
+        subtitle.setText(R.string.ui_dang_tai_tai_khoan);
+        subtitle.setOnClickListener(v -> loadAccount());
+        ProfileRepository.getInstance(this).getProfile(new ProfileRepository.ApiCallback<Profile>() {
+            @Override public void onSuccess(Profile profile) {
+                if (isFinishing() || isDestroyed() || request != accountRequest || !java.util.Objects.equals(token, SessionManager.getAccessToken(Frame7SettingActivity.this))) return;
+                UiText.set(subtitle, R.string.ui_quan_ly_tai_khoan_cua_1_s, ProfileActivitySupport.valueOrFallback(profile.getFullName(), profile.getUsername()));
+            }
+            @Override public void onError(ProfileRepository.ApiError error) {
+                if (isFinishing() || isDestroyed() || request != accountRequest) return;
+                subtitle.setText(R.string.ui_khong_tai_duoc_tai_khoan_cham_de_thu_lai);
+                ProfileActivitySupport.handleError(Frame7SettingActivity.this, error);
+            }
+        });
     }
 
     private void initViews() {
         btnBack = findViewById(R.id.btnBack);
         btnGear = findViewById(R.id.btnGear);
-        switchNotification = findViewById(R.id.switchNotification);
-        switchDarkMode = findViewById(R.id.switchDarkMode);
-        btnLanguage = findViewById(R.id.btnLanguage);
         btnProfile = findViewById(R.id.btnProfile);
         btnActivity = findViewById(R.id.btnActivity);
-        btnSupport = findViewById(R.id.btnSupport);
         btnLogOut = findViewById(R.id.btnLogOut);
     }
 
     private void setupEvents() {
         // Nút Back -> Quay về ManHinhChinhActivity ngay lập tức trong 1 lần bấm
         if (btnBack != null) {
-            btnBack.setOnClickListener(v -> {
-                Intent intent = new Intent(Frame7SettingActivity.this, ManHinhChinhActivity.class);
-                intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-                startActivity(intent);
-                finish();
-            });
+            btnBack.setOnClickListener(v -> finish());
         }
 
         if (btnGear != null) {
-            btnGear.setOnClickListener(v ->
-                    Toast.makeText(this, "Tùy chọn cài đặt nâng cao", Toast.LENGTH_SHORT).show()
-            );
-        }
-
-        if (switchNotification != null) {
-            switchNotification.setOnCheckedChangeListener((buttonView, isChecked) -> {
-                if (isChecked) {
-                    Toast.makeText(this, "Đã bật thông báo món mới", Toast.LENGTH_SHORT).show();
-                } else {
-                    Toast.makeText(this, "Đã tắt thông báo món mới", Toast.LENGTH_SHORT).show();
-                }
-            });
-        }
-
-        if (switchDarkMode != null) {
-            switchDarkMode.setOnCheckedChangeListener((buttonView, isChecked) -> {
-                if (isChecked) {
-                    Toast.makeText(this, "Đã bật chế độ tối", Toast.LENGTH_SHORT).show();
-                } else {
-                    Toast.makeText(this, "Đã tắt chế độ tối", Toast.LENGTH_SHORT).show();
-                }
-            });
-        }
-
-        if (btnLanguage != null) {
-            btnLanguage.setOnClickListener(v ->
-                    startActivity(new Intent(this, Frame8Language.class))
-            );
+            btnGear.setContentDescription("Tải lại thông tin tài khoản");
+            btnGear.setOnClickListener(v -> loadAccount());
         }
 
         // Bấm "Hồ sơ của tôi" -> Chuyển sang activity_profile_details.xml (Frame15ProfileDetails)
@@ -95,12 +79,6 @@ public class Frame7SettingActivity extends Activity {
         if (btnActivity != null) {
             btnActivity.setOnClickListener(v ->
                     startActivity(new Intent(this, Frame10Myactivity.class))
-            );
-        }
-
-        if (btnSupport != null) {
-            btnSupport.setOnClickListener(v ->
-                    startActivity(new Intent(this, Frame9Contactus.class))
             );
         }
 

@@ -53,8 +53,8 @@ public class FullMediaAdapter extends RecyclerView.Adapter<FullMediaAdapter.Medi
                 .placeholder(R.drawable.bg_figma_card)
                 .into(holder.imgMedia);
 
-        String type = media.getMediaType() != null ? media.getMediaType().toUpperCase() : "";
-        boolean isVideo = type.contains("VIDEO") || media.getUrl().toLowerCase().endsWith(".mp4");
+        String type = media.getMediaType() != null ? media.getMediaType().toUpperCase(java.util.Locale.ROOT) : "";
+        boolean isVideo = type.contains("VIDEO") || media.getUrl().toLowerCase(java.util.Locale.ROOT).endsWith(".mp4");
 
         if (isVideo) {
             holder.imgMedia.setForeground(ContextCompat.getDrawable(context, android.R.drawable.ic_media_play));
@@ -149,7 +149,7 @@ public class FullMediaAdapter extends RecyclerView.Adapter<FullMediaAdapter.Medi
             if (media.getCommentCount() > 0) {
                 holder.tvMediaCommentCount.setText(String.valueOf(media.getCommentCount()));
             } else {
-                holder.tvMediaCommentCount.setText("Bình luận");
+                holder.tvMediaCommentCount.setText(R.string.ui_binh_luan);
             }
         }
     }
@@ -178,7 +178,8 @@ public class FullMediaAdapter extends RecyclerView.Adapter<FullMediaAdapter.Medi
     static class MediaViewHolder extends RecyclerView.ViewHolder {
         ImageView imgMedia, imgMediaLikeIcon;
         TextView tvMediaLikeCount, tvMediaCommentCount;
-        LinearLayout btnMediaLike, btnMediaComment, btnMediaShare;
+        LinearLayout btnMediaLike, btnMediaComment;
+        View btnMediaShare;
 
         public MediaViewHolder(@NonNull View itemView) {
             super(itemView);

@@ -10,11 +10,11 @@
         <item name="android:navigationBarColor">@color/panda_bg</item>
     </style>
 
-    <style name="Theme.GameCookingTutorial" parent="Base.Theme.GameCookingTutorial" />
+    <style name="Theme.GameCookingTutorial" parent="Base.Theme.GameCookingTutorial"/>
 
     <!-- Style bo góc ảnh -->
     <style name="RoundedCornersImage" parent="ShapeAppearance.Material3.Corner.Medium">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">20dp</item>
     </style>
-</resources>
+<style name="Theme.GameCookingTutorial.ContentBackground" parent="Theme.GameCookingTutorial"><item name="android:windowBackground">@null</item></style></resources>

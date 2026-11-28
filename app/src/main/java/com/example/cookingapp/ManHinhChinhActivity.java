@@ -25,8 +25,8 @@ import retrofit2.Response;
 
 public class ManHinhChinhActivity extends AppCompatActivity implements OnCommentCountChangeListener {
 
-    private ImageView btnNotification, btnFilter;
-    private LinearLayout btnQuickSearch, btnQuickProfile, btnQuickSettings;
+    private ImageView btnFilter;
+    private View btnQuickSearch, btnQuickProfile, btnQuickSettings;
 
     private RecyclerView rvPostsFeed;
     private PostAdapter postAdapter;
@@ -55,6 +55,7 @@ public class ManHinhChinhActivity extends AppCompatActivity implements OnComment
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_man_hinh_chinh);
+        if (!SessionManager.requireAuthenticated(this)) return;
 
         initViews();
         setupRecyclerView();
@@ -64,7 +65,6 @@ public class ManHinhChinhActivity extends AppCompatActivity implements OnComment
     }
 
     private void initViews() {
-        btnNotification = findViewById(R.id.btnNotification);
         btnFilter = findViewById(R.id.btnFilter);
         btnQuickSearch = findViewById(R.id.btnQuickSearch);
         btnQuickProfile = findViewById(R.id.btnQuickProfile);
@@ -80,16 +80,13 @@ public class ManHinhChinhActivity extends AppCompatActivity implements OnComment
     }
 
     private void setupEvents() {
-        if (btnNotification != null) {
-            btnNotification.setOnClickListener(v -> startActivity(new Intent(this, Frame33NotificationsActivity.class)));
-        }
 
         if (btnQuickSearch != null) {
             btnQuickSearch.setOnClickListener(v -> startActivity(new Intent(this, SearchActivity.class)));
         }
 
         if (btnQuickProfile != null) {
-            btnQuickProfile.setOnClickListener(v -> startActivity(new Intent(this, Frame25MyProfileActivity.class)));
+            btnQuickProfile.setOnClickListener(v -> startActivity(Frame25MyProfileActivity.createIntent(this)));
         }
 
         if (btnQuickSettings != null) {
@@ -124,10 +121,17 @@ public class ManHinhChinhActivity extends AppCompatActivity implements OnComment
         apiService.getFeed(postType).enqueue(new Callback<FeedResponse>() {
             @Override
             public void onResponse(Call<FeedResponse> call, Response<FeedResponse> response) {
+                if (isFinishing() || isDestroyed()) return;
+                if (response.code() == 401) {
+                    SessionManager.redirectToLogin(ManHinhChinhActivity.this);
+                    return;
+                }
                 if (response.isSuccessful() && response.body() != null) {
+                    int previousCount = postList.size();
                     postList.clear();
+                    if (previousCount > 0) postAdapter.notifyItemRangeRemoved(0, previousCount);
                     postList.addAll(response.body().getData());
-                    postAdapter.notifyDataSetChanged();
+                    if (!postList.isEmpty()) postAdapter.notifyItemRangeInserted(0, postList.size());
                 } else {
                     Toast.makeText(ManHinhChinhActivity.this, "Không lấy được dữ liệu bài đăng!", Toast.LENGTH_SHORT).show();
                 }

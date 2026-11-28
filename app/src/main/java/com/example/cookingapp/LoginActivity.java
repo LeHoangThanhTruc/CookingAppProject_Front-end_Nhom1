@@ -1,13 +1,7 @@
 package com.example.cookingapp;
 
 import android.content.Intent;
-import android.content.pm.PackageInfo;
-import android.content.pm.PackageManager;
-import android.content.pm.Signature;
-import android.os.Build;
 import android.os.Bundle;
-import android.util.Base64;
-import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
@@ -16,19 +10,15 @@ import android.widget.TextView;
 import android.widget.Toast;
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import com.facebook.CallbackManager;
-import java.security.MessageDigest;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
 public class LoginActivity extends AppCompatActivity {
-    private EditText edtEmailPhone;
+    private EditText edtLoginIdentifier;
     private EditText edtPassword;
     private Button btnDangNhap;
     private View googleLogin;
-    private View facebookLogin;
-    private CallbackManager facebookCallbackManager;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -36,35 +26,17 @@ public class LoginActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_login);
 
-        // In KeyHash ra Logcat (tag: KeyHash)
-        printKeyHash();
 
         // Ánh xạ View
         TextView tvRegister = findViewById(R.id.tvRegister);
         TextView tvForgotPassword = findViewById(R.id.tvForgotPassword);
         btnDangNhap = findViewById(R.id.btnDangNhap);
-        edtEmailPhone = findViewById(R.id.edtEmailPhone);
+        edtLoginIdentifier = findViewById(R.id.edtLoginIdentifier);
         edtPassword = findViewById(R.id.edtPassword);
         ImageView iconEye = findViewById(R.id.iconEye);
         googleLogin = findViewById(R.id.btnLogInUsingGoogle);
-        facebookLogin = findViewById(R.id.btnLogInUsingFacebook);
 
         PasswordToggleHelper.attach(edtPassword, iconEye);
-
-        // Đăng ký Facebook callback một lần trong Activity
-        facebookCallbackManager = SocialLoginHelper.registerFacebookCallback(
-                new SocialLoginHelper.Listener() {
-                    @Override
-                    public void onSuccess(AuthModels.TokenResponse response) {
-                        handleSocialLoginSuccess(response);
-                    }
-
-                    @Override
-                    public void onError(String message) {
-                        showMessage(message);
-                    }
-                }
-        );
 
         // Chuyển sang đăng ký
         if (tvRegister != null) {
@@ -111,64 +83,16 @@ public class LoginActivity extends AppCompatActivity {
             });
         }
 
-        // Đăng nhập Facebook
-        if (facebookLogin != null) {
-            facebookLogin.setOnClickListener(v -> {
-                setSocialButtonsEnabled(false);
-                SocialLoginHelper.startFacebookLogin(this);
-            });
-        }
-    }
-
-    private void printKeyHash() {
-        try {
-            PackageInfo info;
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-                info = getPackageManager().getPackageInfo(
-                        getPackageName(),
-                        PackageManager.GET_SIGNING_CERTIFICATES
-                );
-                if (info.signingInfo != null) {
-                    Signature[] signatures = info.signingInfo.getApkContentsSigners();
-                    for (Signature signature : signatures) {
-                        MessageDigest md = MessageDigest.getInstance("SHA");
-                        md.update(signature.toByteArray());
-                        Log.d("KeyHash", Base64.encodeToString(md.digest(), Base64.NO_WRAP));
-                    }
-                }
-            } else {
-                info = getPackageManager().getPackageInfo(
-                        getPackageName(),
-                        PackageManager.GET_SIGNATURES
-                );
-                for (Signature signature : info.signatures) {
-                    MessageDigest md = MessageDigest.getInstance("SHA");
-                    md.update(signature.toByteArray());
-                    Log.d("KeyHash", Base64.encodeToString(md.digest(), Base64.NO_WRAP));
-                }
-            }
-        } catch (Exception e) {
-            Log.e("KeyHash", "Lỗi lấy key hash", e);
-        }
-    }
-
-    // Facebook SDK trả kết quả về đây
-    @Override
-    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
-        super.onActivityResult(requestCode, resultCode, data);
-        if (facebookCallbackManager != null) {
-            facebookCallbackManager.onActivityResult(requestCode, resultCode, data);
-        }
     }
 
     // ================= LOGIN THƯỜNG =================
     private void login() {
-        String identifier = edtEmailPhone.getText().toString().trim();
+        String identifier = edtLoginIdentifier.getText().toString().trim();
         String password = edtPassword.getText().toString();
 
         if (identifier.isEmpty()) {
-            edtEmailPhone.setError("Vui lòng nhập username, email hoặc số điện thoại");
-            edtEmailPhone.requestFocus();
+            edtLoginIdentifier.setError("Vui lòng nhập tên tài khoản hoặc email");
+            edtLoginIdentifier.requestFocus();
             return;
         }
 
@@ -183,7 +107,7 @@ public class LoginActivity extends AppCompatActivity {
 
     private void loginUser(String identifier, String password) {
         btnDangNhap.setEnabled(false);
-        ApiService service = ApiClient.getAuthenticatedClient(this).create(ApiService.class);
+        ApiService service = ApiClient.getClient().create(ApiService.class);
         service.loginUser(new ApiService.LoginRequest(identifier, password))
                 .enqueue(new Callback<ApiService.AuthResponse>() {
                     @Override
@@ -225,7 +149,6 @@ public class LoginActivity extends AppCompatActivity {
 
     private void setSocialButtonsEnabled(boolean enabled) {
         if (googleLogin != null) googleLogin.setEnabled(enabled);
-        if (facebookLogin != null) facebookLogin.setEnabled(enabled);
     }
 
     private void goToMainScreen() {

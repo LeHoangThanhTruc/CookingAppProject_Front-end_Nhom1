@@ -1,216 +1,70 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="#F0F2F5"
-    android:orientation="vertical">
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools" android:layout_width="match_parent" android:layout_height="match_parent" android:background="#F0F2F5" android:orientation="vertical">
 
     <!-- TOOLBAR CỐ ĐỊNH TRÊN CÙNG -->
-    <RelativeLayout
-        android:layout_width="match_parent"
-        android:layout_height="48dp"
-        android:background="#FFFFFF"
-        android:paddingHorizontal="12dp">
+    <RelativeLayout android:layout_width="match_parent" android:layout_height="48dp" android:background="#FFFFFF" android:paddingHorizontal="12dp">
 
-        <ImageView
-            android:id="@+id/btnBack"
-            android:layout_width="28dp"
-            android:layout_height="28dp"
-            android:layout_centerVertical="true"
-            android:src="@drawable/ic_arrow_back" />
-        <TextView
-            android:id="@+id/tvTitle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_centerInParent="true"
-            android:textColor="#000000"
-            android:textSize="16sp"
-            android:textStyle="bold" />
+        <ImageView android:id="@+id/btnBack" android:layout_width="28dp" android:layout_height="28dp" android:layout_centerVertical="true" android:src="@drawable/ic_arrow_back" android:contentDescription="@string/ui_quay_lai"/>
+        <TextView android:id="@+id/tvTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerInParent="true" android:textColor="#000000" android:textSize="16sp" android:textStyle="bold"/>
     </RelativeLayout>
 
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="#E2E8F0" />
+    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#E2E8F0"/>
 
     <!-- DANH SÁCH CUỘN CHÍNH -->
-    <androidx.core.widget.NestedScrollView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent">
+    <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="match_parent">
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
 
             <!-- HEADER BÀI VIẾT TỔNG (Phần trên cùng) -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="#FFFFFF"
-                android:orientation="vertical"
-                android:padding="14dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:background="#FFFFFF" android:orientation="vertical" android:padding="14dp">
 
-                <RelativeLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content">
+                <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content">
 
-                    <com.google.android.material.imageview.ShapeableImageView
-                        android:id="@+id/imgHeaderAvatar"
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
-                        android:scaleType="centerCrop"
-                        android:src="@drawable/bxs_user"
-                        app:shapeAppearanceOverlay="@style/CircularImageView" />
+                    <com.google.android.material.imageview.ShapeableImageView android:id="@+id/imgHeaderAvatar" android:layout_width="40dp" android:layout_height="40dp" android:scaleType="centerCrop" android:src="@drawable/bxs_user" app:shapeAppearanceOverlay="@style/CircularImageView"/>
 
-                    <LinearLayout
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_centerVertical="true"
-                        android:layout_marginStart="10dp"
-                        android:layout_toEndOf="@id/imgHeaderAvatar"
-                        android:orientation="vertical">
+                    <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_marginStart="10dp" android:layout_toEndOf="@id/imgHeaderAvatar" android:orientation="vertical">
 
-                        <TextView
-                            android:id="@+id/tvHeaderAuthor"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:textColor="#193B1C"
-                            android:textSize="15sp"
-                            android:textStyle="bold" />
+                        <TextView android:id="@+id/tvHeaderAuthor" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#193B1C" android:textSize="15sp" android:textStyle="bold"/>
 
-                        <LinearLayout
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:gravity="center_vertical"
-                            android:orientation="horizontal">
+                        <!-- Keep separately bound icon/count IDs: adapters update their state independently. --><LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" tools:ignore="UseCompoundDrawables">
 
-                            <TextView
-                                android:id="@+id/tvHeaderTimeAgo"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:textColor="#718096"
-                                android:textSize="12sp" />
+                            <TextView android:id="@+id/tvHeaderTimeAgo" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#718096" android:textSize="12sp"/>
 
-                            <ImageView
-                                android:id="@+id/imgHeaderPrivacy"
-                                android:layout_width="14dp"
-                                android:layout_height="14dp"
-                                android:layout_marginStart="6dp"
-                                android:src="@drawable/public_globe" />
+                            <ImageView android:id="@+id/imgHeaderPrivacy" android:layout_width="14dp" android:layout_height="14dp" android:layout_marginStart="6dp" android:src="@drawable/public_globe" android:contentDescription="@null" android:importantForAccessibility="no"/>
                         </LinearLayout>
                     </LinearLayout>
                 </RelativeLayout>
 
                 <!-- Caption tổng bài viết -->
-                <TextView
-                    android:id="@+id/tvHeaderCaption"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:ellipsize="end"
-                    android:maxLines="3"
-                    android:textColor="#2D3748"
-                    android:textSize="14sp"
-                    android:visibility="gone" />
+                <TextView android:id="@+id/tvHeaderCaption" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:ellipsize="end" android:maxLines="3" android:textColor="#2D3748" android:textSize="14sp" android:visibility="gone"/>
 
-                <TextView
-                    android:id="@+id/btnHeaderToggleCaption"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:text="Xem thêm"
-                    android:textColor="@color/panda_green"
-                    android:textSize="13sp"
-                    android:textStyle="bold"
-                    android:visibility="gone" />
+                <TextView android:id="@+id/btnHeaderToggleCaption" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="@string/ui_xem_them" android:textColor="@color/panda_green" android:textSize="13sp" android:textStyle="bold" android:visibility="gone"/>
 
                 <!-- Thanh tương tác bài viết tổng -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:gravity="center_vertical" android:orientation="horizontal" android:baselineAligned="false">
 
-                    <LinearLayout
-                        android:id="@+id/btnHeaderLike"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:gravity="center"
-                        android:orientation="horizontal">
-                        <ImageView
-                            android:id="@+id/imgHeaderLike"
-                            android:layout_width="20dp"
-                            android:layout_height="20dp"
-                            android:src="@drawable/heart" />
-                        <TextView
-                            android:id="@+id/tvHeaderLikeCount"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="6dp"
-                            android:text="Thích"
-                            android:textColor="#718096"
-                            android:textSize="13sp" />
+                    <!-- Keep separately bound icon/count IDs: adapters update their state independently. --><LinearLayout android:id="@+id/btnHeaderLike" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="horizontal" tools:ignore="UseCompoundDrawables">
+                        <ImageView android:id="@+id/imgHeaderLike" android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/heart" android:contentDescription="@string/ui_yeu_thich"/>
+                        <TextView android:id="@+id/tvHeaderLikeCount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:text="@string/ui_thich" android:textColor="#718096" android:textSize="13sp"/>
                     </LinearLayout>
 
                     <!-- Nút Bình luận Header -->
-                    <LinearLayout
-                        android:id="@+id/btnHeaderComment"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:gravity="center"
-                        android:orientation="horizontal">
-                        <ImageView
-                            android:layout_width="18dp"
-                            android:layout_height="18dp"
-                            android:src="@drawable/ic_chat"
-                            app:tint="#718096" />
+                    <!-- Keep separately bound icon/count IDs: adapters update their state independently. --><LinearLayout android:id="@+id/btnHeaderComment" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="horizontal" tools:ignore="UseCompoundDrawables">
+                        <ImageView android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_chat" app:tint="#718096" android:contentDescription="@null" android:importantForAccessibility="no"/>
 
-                        <TextView
-                            android:id="@+id/tvHeaderCommentCount"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="6dp"
-                            android:text="Bình luận"
-                            android:textColor="#718096"
-                            android:textSize="13sp" />
+                        <TextView android:id="@+id/tvHeaderCommentCount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:text="@string/ui_binh_luan" android:textColor="#718096" android:textSize="13sp"/>
                     </LinearLayout>
 
                     <!-- Nút Chia sẻ Header -->
-                    <LinearLayout
-                        android:id="@+id/btnHeaderShare"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:gravity="center"
-                        android:orientation="horizontal">
-                        <ImageView
-                            android:layout_width="18dp"
-                            android:layout_height="18dp"
-                            android:src="@drawable/share_icon" />
+                    <!-- Keep separately bound icon/count IDs: adapters update their state independently. --><LinearLayout android:id="@+id/btnHeaderShare" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="horizontal" tools:ignore="UseCompoundDrawables">
+                        <ImageView android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/share_icon" android:contentDescription="@null" android:importantForAccessibility="no"/>
 
-                        <TextView
-                            android:id="@+id/tvHeaderShareCount"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="4dp"
-                            android:text="Chia sẻ"
-                            android:textColor="#718096"
-                            android:textSize="13sp" />
+                        <TextView android:id="@+id/tvHeaderShareCount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:text="@string/ui_chia_se" android:textColor="#718096" android:textSize="13sp"/>
                     </LinearLayout>
                 </LinearLayout>
             </LinearLayout>
 
             <!-- DANH SÁCH CÁC MỤC MEDIA CHI TIẾT -->
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rvFullMediaList"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:nestedScrollingEnabled="false" />
+            <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvFullMediaList" android:layout_width="match_parent" android:layout_height="wrap_content" android:nestedScrollingEnabled="false"/>
 
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>

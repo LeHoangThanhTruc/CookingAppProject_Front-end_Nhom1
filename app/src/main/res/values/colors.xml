@@ -1,20 +1,16 @@
-<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 
     <!-- Cooking Panda App Palette -->
     <color name="panda_bg">#FAF8F5</color>
-    <color name="panda_bg_alt">#F0F4F2</color>
     <color name="panda_green">#00875A</color>
     <color name="panda_green_light_text">#618A74</color>
     <color name="panda_green_dark">#1B3B2B</color>
     <color name="panda_green_mid">#4A6B5B</color>
     <color name="panda_card">#FFFFFF</color>
-    <color name="panda_card_soft">#F0F5F2</color>
     <color name="panda_mint">#D8EFE3</color>
     <color name="panda_mint_light">#EAF5EE</color>
-    <color name="panda_blue">#2B6CB0</color>
     <color name="panda_gray">#8C9BA5</color>
     <color name="panda_input">#F0F4F2</color>
     <color name="panda_border">#E2E8F0</color>

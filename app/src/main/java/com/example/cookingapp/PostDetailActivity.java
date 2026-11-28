@@ -28,6 +28,9 @@ public class PostDetailActivity extends AppCompatActivity implements OnCommentCo
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_post_detail);
+        getOnBackPressedDispatcher().addCallback(this, new androidx.activity.OnBackPressedCallback(true) {
+            @Override public void handleOnBackPressed() { handleBack(); }
+        });
 
         ImageView btnBack = findViewById(R.id.btnBack);
         TextView tvTitle = findViewById(R.id.tvTitle);
@@ -145,7 +148,7 @@ public class PostDetailActivity extends AppCompatActivity implements OnCommentCo
                                   TextView tvHeaderTimeAgo, ImageView imgHeaderPrivacy,
                                   TextView tvHeaderCaption, TextView tvHeaderShareCount) {
         if (post.getAuthor() != null) {
-            tvTitle.setText("Bài viết của " + post.getAuthor().getFullName());
+            UiText.set(tvTitle, R.string.ui_bai_viet_cua_1_s, post.getAuthor().getFullName());
             tvHeaderAuthor.setText(post.getAuthor().getFullName());
             if (post.getAuthor().getAvatarUrl() != null) {
                 Glide.with(this).load(post.getAuthor().getAvatarUrl()).into(imgHeaderAvatar);
@@ -157,7 +160,7 @@ public class PostDetailActivity extends AppCompatActivity implements OnCommentCo
         }
 
         if (post.getPrivacy() != null) {
-            switch (post.getPrivacy().toUpperCase()) {
+            switch (post.getPrivacy().toUpperCase(java.util.Locale.ROOT)) {
                 case "PUBLIC":
                     imgHeaderPrivacy.setImageResource(R.drawable.public_globe);
                     break;
@@ -198,10 +201,8 @@ public class PostDetailActivity extends AppCompatActivity implements OnCommentCo
         finish();
     }
 
-    @Override
-    public void onBackPressed() {
+    private void handleBack() {
         finishWithResult();
-        super.onBackPressed();
     }
 
     private void updateHeaderLikeUI() {

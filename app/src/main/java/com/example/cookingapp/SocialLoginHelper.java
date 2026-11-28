@@ -12,14 +12,8 @@ import androidx.credentials.GetCredentialResponse;
 import androidx.credentials.exceptions.GetCredentialCancellationException;
 import androidx.credentials.exceptions.GetCredentialException;
 import androidx.credentials.exceptions.NoCredentialException;
-import com.facebook.CallbackManager;
-import com.facebook.FacebookCallback;
-import com.facebook.FacebookException;
-import com.facebook.login.LoginManager;
-import com.facebook.login.LoginResult;
 import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption;
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential;
-import java.util.Arrays;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -109,54 +103,6 @@ public final class SocialLoginHelper {
             );
         } catch (Exception e) {
             listener.onError("Lỗi khởi tạo Google: " + e.getMessage());
-        }
-    }
-
-    // ================= FACEBOOK =================
-    public static CallbackManager registerFacebookCallback(Listener listener) {
-        CallbackManager callbackManager = CallbackManager.Factory.create();
-        LoginManager.getInstance().registerCallback(
-                callbackManager,
-                new FacebookCallback<LoginResult>() {
-                    @Override
-                    public void onSuccess(LoginResult result) {
-                        if (result == null || result.getAccessToken() == null) {
-                            listener.onError("Không lấy được Facebook Access Token");
-                            return;
-                        }
-                        String accessToken = result.getAccessToken().getToken();
-                        if (accessToken == null || accessToken.isEmpty()) {
-                            listener.onError("Facebook Access Token không hợp lệ");
-                            return;
-                        }
-                        exchangeWithBackend("FACEBOOK", accessToken, listener);
-                    }
-
-                    @Override
-                    public void onCancel() {
-                        listener.onError("Bạn đã hủy đăng nhập Facebook");
-                    }
-
-                    @Override
-                    public void onError(FacebookException error) {
-                        listener.onError(
-                                "Đăng nhập Facebook thất bại: "
-                                        + (error != null ? error.getMessage() : "Lỗi không xác định")
-                        );
-                    }
-                }
-        );
-        return callbackManager;
-    }
-
-    public static void startFacebookLogin(Activity activity) {
-        try {
-            LoginManager.getInstance().logInWithReadPermissions(
-                    activity,
-                    Arrays.asList("public_profile", "email")
-            );
-        } catch (Exception e) {
-            // CallbackManager sẽ nhận lỗi nếu SDK phát sinh lỗi đăng nhập.
         }
     }
 

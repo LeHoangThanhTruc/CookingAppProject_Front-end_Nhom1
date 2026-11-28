@@ -1,0 +1,9 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/bg_card" android:elevation="1dp" android:gravity="center_vertical" android:orientation="horizontal" android:padding="10dp" android:id="@+id/scheduleItemCard" android:baselineAligned="false">
+    <ImageView android:layout_width="52dp" android:layout_height="52dp" android:background="@drawable/bg_circle_cream" android:contentDescription="@string/ui_mon_an" android:scaleType="centerCrop" android:src="@drawable/ic_calendar" android:id="@+id/scheduleItemImage"/>
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:orientation="vertical">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="" android:textColor="@color/panda_green_dark" android:textSize="15sp" android:textStyle="bold" android:id="@+id/scheduleItemTitle"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="" android:textColor="@color/panda_gray" android:textSize="12sp" android:id="@+id/scheduleItemTime"/>
+    </LinearLayout>
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:padding="10dp" android:text="@string/ui_sua" android:textColor="@color/panda_green" android:clickable="true" android:focusable="true" android:id="@+id/scheduleItemEdit"/>
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:padding="10dp" android:text="@string/ui_xoa" android:textColor="@color/panda_green" android:clickable="true" android:focusable="true" android:id="@+id/scheduleItemDelete"/>
+</LinearLayout>

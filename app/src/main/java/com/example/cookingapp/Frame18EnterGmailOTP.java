@@ -21,6 +21,7 @@ public class Frame18EnterGmailOTP extends Activity {
     // Khác null khi đi từ luồng Quên mật khẩu (ForgotPasswordActivity)
     private String resetIdentifier;
     private CountDownTimer resendTimer;
+    private EmailChangeOtpController emailChange;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -36,6 +37,10 @@ public class Frame18EnterGmailOTP extends Activity {
             }
         }
 
+        if (getIntent().hasExtra("EMAIL_CHANGE_FLOW")) {
+            if (SessionManager.requireAuthenticated(this)) emailChange = new EmailChangeOtpController(this, savedInstanceState);
+            return;
+        }
         resetIdentifier = getIntent() != null ? getIntent().getStringExtra("RESET_IDENTIFIER") : null;
         if (resetIdentifier != null) {
             PasswordResetHelper.bindOtpInput(this, edtOtp);
@@ -46,7 +51,14 @@ public class Frame18EnterGmailOTP extends Activity {
     }
 
     @Override
+    protected void onSaveInstanceState(Bundle state) {
+        if (emailChange != null) emailChange.save(state);
+        super.onSaveInstanceState(state);
+    }
+
+    @Override
     protected void onDestroy() {
+        if (emailChange != null) emailChange.destroy();
         if (resendTimer != null) {
             resendTimer.cancel();
         }
@@ -62,51 +74,13 @@ public class Frame18EnterGmailOTP extends Activity {
     }
 
     private void setupEvents() {
-        // 1. Nút Back tại activity_enter_gmail_otp.xml -> Về giao diện trước đó (activity_change_gmail_address.xml hoặc activity_forgot_password.xml)
-        if (btnBack != null) {
-            btnBack.setOnClickListener(v -> finish());
+        btnBack.setOnClickListener(v -> finish());
+        if (resetIdentifier == null) {
+            Toast.makeText(this, "Yêu cầu xác minh không hợp lệ. Vui lòng bắt đầu lại.", Toast.LENGTH_LONG).show();
+            finish();
+            return;
         }
-
-        // 2. Nút Tiếp theo (btnNextOtp):
-        // - Luồng Quên mật khẩu (có RESET_IDENTIFIER) -> xác thực OTP với backend rồi sang ResetPasswordActivity
-        // - Nếu từ Đổi Gmail (CHANGE_GMAIL) -> Quay về activity_profile_details.xml (Frame15ProfileDetails)
-        if (btnNextOtp != null) {
-            btnNextOtp.setOnClickListener(v -> {
-                if (resetIdentifier != null) {
-                    verifyOtp();
-                    return;
-                }
-
-                String flowType = getIntent() != null ? getIntent().getStringExtra("FLOW_TYPE") : null;
-                String flowSource = getIntent() != null ? getIntent().getStringExtra("FLOW_SOURCE") : null;
-
-                if ("CHANGE_GMAIL".equals(flowType)) {
-                    Toast.makeText(this, "Đổi Gmail thành công!", Toast.LENGTH_LONG).show();
-                    Intent intent = new Intent(Frame18EnterGmailOTP.this, Frame15ProfileDetails.class);
-                    intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-                    startActivity(intent);
-                    finish();
-                } else if ("ENTER_CURRENT_PASSWORD".equals(flowSource) || "FORGOT_PASSWORD".equals(flowType) || "PROFILE_DETAILS".equals(flowSource)) {
-                    Toast.makeText(this, "Xác thực OTP Email thành công, chuyển sang đặt lại mật khẩu!", Toast.LENGTH_LONG).show();
-                    Intent intent = new Intent(Frame18EnterGmailOTP.this, ResetPasswordActivity.class);
-                    intent.putExtra("FLOW_SOURCE", flowSource);
-                    startActivity(intent);
-                    finish();
-                } else {
-                    Toast.makeText(this, "Xác minh mã OTP Email thành công!", Toast.LENGTH_LONG).show();
-                    Intent intent = new Intent(Frame18EnterGmailOTP.this, Frame15ProfileDetails.class);
-                    startActivity(intent);
-                    finish();
-                }
-            });
-        }
-
-        // Luồng khác (đổi Gmail...) vẫn giữ hành vi cũ; luồng quên mật khẩu dùng bộ đếm ngược ở onCreate
-        if (tvResendTimer != null && resetIdentifier == null) {
-            tvResendTimer.setOnClickListener(v ->
-                    Toast.makeText(this, "Đã gửi lại mã xác thực đến Email của bạn!", Toast.LENGTH_SHORT).show()
-            );
-        }
+        btnNextOtp.setOnClickListener(v -> verifyOtp());
     }
 
     private void verifyOtp() {
