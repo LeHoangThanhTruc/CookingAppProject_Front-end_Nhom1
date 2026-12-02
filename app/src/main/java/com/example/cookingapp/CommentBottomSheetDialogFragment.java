@@ -38,7 +38,7 @@ import okhttp3.RequestBody;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
-
+//Gửi và nhận dữ liệu bình luận
 public class CommentBottomSheetDialogFragment extends BottomSheetDialogFragment {
 
     private int postId;
@@ -304,7 +304,34 @@ public class CommentBottomSheetDialogFragment extends BottomSheetDialogFragment 
 
         checkSendButtonState();
     }
+    // Đồng bộ số lượt bình luận với giao diện bài viết
+    public void notifyCommentCountChanged(int newCommentCount) {
 
+        if (!isAdded() || newCommentCount < 0) {
+            return;
+        }
+
+        if (getActivity() instanceof OnCommentCountChangeListener) {
+
+            OnCommentCountChangeListener listener =
+                    (OnCommentCountChangeListener) getActivity();
+
+            if (isMediaComment) {
+
+                listener.onMediaCommentCountChanged(
+                        targetId,
+                        newCommentCount
+                );
+
+            } else {
+
+                listener.onCommentCountChanged(
+                        targetId,
+                        newCommentCount
+                );
+            }
+        }
+    }
     // 4. CHUYỂN HAM LOAD API THÀNH PUBLIC ĐỂ COMMENTADAPTER GỌI KHI XÓA SUCCESS
     public void loadCommentsFromApi() {
         ApiService apiService = ApiClient.getAuthenticatedClient(requireContext()).create(ApiService.class);

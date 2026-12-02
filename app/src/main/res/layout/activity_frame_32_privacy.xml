@@ -4,12 +4,7 @@
 
         <LinearLayout android:id="@id/screen_content" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingStart="16dp" android:paddingTop="14dp" android:paddingEnd="16dp" android:paddingBottom="112dp">
 
-            <LinearLayout android:layout_width="match_parent" android:layout_height="28dp" android:gravity="center_vertical" android:orientation="horizontal" android:baselineAligned="false">
-
-                <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center_vertical" android:text="@string/ui_9_41" android:textColor="@color/panda_green_dark" android:textSize="14sp" android:textStyle="bold"/>
-
-                <TextView android:layout_width="wrap_content" android:layout_height="match_parent" android:gravity="center_vertical" android:text="@string/ui_label_13" android:textColor="@color/panda_green_dark" android:textSize="12sp" android:textStyle="bold"/>
-            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="28dp" android:gravity="center_vertical" android:orientation="horizontal" android:baselineAligned="false"/>
 
             <LinearLayout android:layout_width="match_parent" android:layout_height="58dp" android:gravity="center_vertical" android:orientation="horizontal" android:baselineAligned="false">
 
@@ -35,7 +30,16 @@
                         <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/ui_chi_ban_moi_co_the_xem_bai_dang_nay" android:textColor="#7A7A7A" android:textSize="14sp"/>
                     </LinearLayout>
 
-                    <TextView android:layout_width="22dp" android:layout_height="22dp" android:background="@drawable/bg_privacy_check_selected" android:gravity="center" android:text="@string/ui_label_18" android:textColor="@color/white" android:textSize="16sp" android:textStyle="bold"/>
+                    <TextView
+                        android:id="@+id/check_privacy_only_me"
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:background="@drawable/bg_privacy_check_selected"
+                        android:gravity="center"
+                        android:text="@string/ui_label_18"
+                        android:textColor="@color/white"
+                        android:textSize="16sp"
+                        android:textStyle="bold"/>
                 </LinearLayout>
 
                 <LinearLayout android:id="@+id/privacy_friends" android:layout_width="match_parent" android:layout_height="58dp" android:layout_marginTop="8dp" android:background="@drawable/bg_privacy_option_outline" android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="12dp" android:paddingEnd="12dp" android:baselineAligned="false">
@@ -47,7 +51,15 @@
                         <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/ui_ban_be_cua_ban_co_the_xem_bai_dang_nay" android:textColor="#7A7A7A" android:textSize="14sp"/>
                     </LinearLayout>
 
-                    <TextView android:layout_width="22dp" android:layout_height="22dp" android:background="@drawable/bg_privacy_check_empty"/>
+                    <TextView
+                        android:id="@+id/check_privacy_friends"
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:background="@drawable/bg_privacy_check_empty"
+                        android:gravity="center"
+                        android:textColor="@color/white"
+                        android:textSize="16sp"
+                        android:textStyle="bold"/>
                 </LinearLayout>
 
                 <LinearLayout android:id="@+id/privacy_public" android:layout_width="match_parent" android:layout_height="58dp" android:layout_marginTop="8dp" android:background="@drawable/bg_privacy_option_outline" android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="12dp" android:paddingEnd="12dp" android:baselineAligned="false">
@@ -59,7 +71,15 @@
                         <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/ui_moi_nguoi_deu_co_the_xem_bai_dang_nay" android:textColor="#7A7A7A" android:textSize="14sp"/>
                     </LinearLayout>
 
-                    <TextView android:layout_width="22dp" android:layout_height="22dp" android:background="@drawable/bg_privacy_check_empty"/>
+                    <TextView
+                        android:id="@+id/check_privacy_public"
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:background="@drawable/bg_privacy_check_empty"
+                        android:gravity="center"
+                        android:textColor="@color/white"
+                        android:textSize="16sp"
+                        android:textStyle="bold"/>
                 </LinearLayout>
             </LinearLayout>
 

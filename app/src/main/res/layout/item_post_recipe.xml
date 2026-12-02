@@ -1,28 +1,93 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:background="@drawable/bg_pill_white" android:orientation="vertical" android:padding="14dp">
 
+
     <!-- 1. PHẦN HEADER (Avatar, Tên, Thời gian, Quyền xem, Badge Công thức) -->
-    <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
 
         <!-- Avatar hình tròn -->
-        <com.google.android.material.imageview.ShapeableImageView android:id="@+id/imgAvatar" android:layout_width="match_parent" android:layout_height="40dp" android:layout_alignParentStart="true" android:layout_centerVertical="true" android:contentDescription="@null" android:scaleType="centerCrop" android:src="@drawable/bxs_user" app:shapeAppearanceOverlay="@style/CircularImageView" android:layout_toStartOf="@id/lint_item_post_recipe_24"/>
-
-        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_marginStart="10dp" android:layout_toEndOf="@id/imgAvatar" android:orientation="vertical">
-
-            <TextView android:id="@+id/tvAuthorName" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#193B1C" android:textSize="15sp" android:textStyle="bold"/>
-
-            <!-- Keep separately bound icon/count IDs: adapters update their state independently. --><LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" tools:ignore="UseCompoundDrawables">
-
-                <!-- Thời gian đăng bài -->
-                <TextView android:id="@+id/tvTimeAgo" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#A0AEC0" android:textSize="12sp"/>
-
-                <!-- Biểu tượng Quyền xem -->
-                <ImageView android:id="@+id/imgPrivacy" android:layout_width="14dp" android:layout_height="14dp" android:layout_marginStart="6dp" android:contentDescription="@null" android:src="@drawable/public_globe"/>
-            </LinearLayout>
-        </LinearLayout>
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/imgAvatar"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
+            android:contentDescription="@null"
+            android:scaleType="centerCrop"
+            android:src="@drawable/bxs_user"
+            app:shapeAppearanceOverlay="@style/CircularImageView"/>
 
         <!-- Badge nhãn CÔNG THỨC -->
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:layout_centerVertical="true" android:background="@drawable/bg_recipe_badge" android:paddingHorizontal="8dp" android:paddingVertical="4dp" android:text="@string/ui_cong_thuc" android:textColor="@color/panda_green" android:textSize="12sp" android:textStyle="bold" android:id="@+id/lint_item_post_recipe_24"/>
+        <TextView
+            android:id="@+id/lint_item_post_recipe_24"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:background="@drawable/bg_recipe_badge"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="4dp"
+            android:text="@string/ui_cong_thuc"
+            android:textColor="@color/panda_green"
+            android:textSize="12sp"
+            android:textStyle="bold"/>
+
+        <!-- Thông tin tác giả -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="10dp"
+            android:layout_marginEnd="8dp"
+            android:layout_toEndOf="@id/imgAvatar"
+            android:layout_toStartOf="@id/lint_item_post_recipe_24"
+            android:orientation="vertical">
+
+            <!-- Tên tác giả -->
+            <TextView
+                android:id="@+id/tvAuthorName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:textColor="#193B1C"
+                android:textSize="15sp"
+                android:textStyle="bold"/>
+
+            <!-- Thời gian đăng bài và quyền xem -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                tools:ignore="UseCompoundDrawables">
+
+                <!-- Thời gian đăng bài -->
+                <TextView
+                    android:id="@+id/tvTimeAgo"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    android:textColor="#A0AEC0"
+                    android:textSize="12sp"/>
+
+                <!-- Biểu tượng Quyền xem -->
+                <ImageView
+                    android:id="@+id/imgPrivacy"
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:layout_marginStart="6dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/public_globe"/>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
     </RelativeLayout>
+
 
     <!-- 2. PHẦN GIỮA (Nội dung Công thức) -->
     <!-- Tên món ăn -->
@@ -32,7 +97,19 @@
     <TextView android:id="@+id/tvRecipeDescription" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:ellipsize="end" android:lineSpacingExtra="2dp" android:maxLines="3" android:textColor="#4A5568" android:textSize="14sp"/>
 
     <TextView android:id="@+id/btnToggleCaption" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:paddingVertical="4dp" android:text="@string/ui_xem_them" android:textColor="@color/panda_green" android:textSize="13sp" android:textStyle="bold" android:visibility="gone"/>
-
+    <!-- Ảnh bìa công thức -->
+    <ImageView
+        android:id="@+id/imgRecipeCover"
+        android:layout_width="match_parent"
+        android:layout_height="220dp"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/bg_figma_card"
+        android:clipToOutline="true"
+        android:scaleType="centerCrop"
+        android:contentDescription="@string/ui_noi_dung_da_phuong_tien"
+        android:visibility="gone"
+        tools:src="@drawable/bg_figma_card"
+        tools:visibility="visible"/>
     <!-- Khối Chi tiết Công thức (Mặc định ẩn) -->
     <LinearLayout android:id="@+id/layoutRecipeDetails" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:background="@drawable/bg_figma_card" android:orientation="vertical" android:padding="12dp" android:visibility="gone">
 
@@ -52,7 +129,14 @@
         <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/ui_nguyen_lieu_2" android:textColor="@color/panda_green_dark" android:textSize="14sp" android:textStyle="bold"/>
 
         <TextView android:id="@+id/tvIngredientsList" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:lineSpacingExtra="3dp" android:textColor="#2D3748" android:textSize="13sp"/>
-
+        <!-- Vùng chứa ảnh/video minh họa nguyên liệu -->
+        <LinearLayout
+            android:id="@+id/layoutIngredientMedia"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="vertical"
+            android:visibility="gone"/>
         <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginVertical="8dp" android:background="#E2E8F0"/>
 
         <!-- Danh sách Các bước thực hiện (Chứa cả chữ và Ảnh/Video đính kèm) -->

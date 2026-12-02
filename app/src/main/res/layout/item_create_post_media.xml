@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="160dp"
+    android:layout_margin="4dp"
+    android:background="@drawable/bg_figma_card"
+    android:clipToOutline="true">
+
+    <!-- Ảnh hoặc thumbnail video -->
+    <ImageView
+        android:id="@+id/imgSelectedPostMedia"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#E4EDE3"
+        android:scaleType="centerCrop"
+        android:contentDescription="Media đã chọn" />
+
+    <!-- Biểu tượng phát video -->
+    <TextView
+        android:id="@+id/imgSelectedVideoPlay"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_gravity="center"
+        android:background="@drawable/bg_pill_white"
+        android:gravity="center"
+        android:text="▶"
+        android:textColor="@color/panda_green"
+        android:textSize="23sp"
+        android:visibility="gone"
+        tools:visibility="visible" />
+
+    <!-- Nhãn video -->
+    <TextView
+        android:id="@+id/tvSelectedMediaType"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|start"
+        android:layout_margin="8dp"
+        android:background="#99000000"
+        android:paddingHorizontal="8dp"
+        android:paddingVertical="4dp"
+        android:text="VIDEO"
+        android:textColor="@android:color/white"
+        android:textSize="10sp"
+        android:textStyle="bold"
+        android:visibility="gone"
+        tools:visibility="visible" />
+
+    <!-- Xóa media khỏi danh sách -->
+    <TextView
+        android:id="@+id/btnRemoveSelectedMedia"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_gravity="top|end"
+        android:layout_margin="6dp"
+        android:background="@drawable/bg_pill_white"
+        android:gravity="center"
+        android:text="×"
+        android:textColor="#333333"
+        android:textSize="25sp"
+        android:textStyle="bold"
+        android:contentDescription="Xóa media"
+        android:clickable="true"
+        android:focusable="true" />
+
+</FrameLayout>

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="10dp"
+    android:background="@drawable/bg_figma_card"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:padding="14dp">
+
+    <!-- Avatar -->
+    <FrameLayout
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:background="@drawable/bg_figma_avatar"
+        android:clipToOutline="true">
+
+        <ImageView
+            android:id="@+id/imgFriendAvatar"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop"
+            android:src="@drawable/ic_person"
+            android:contentDescription="Ảnh đại diện"/>
+
+    </FrameLayout>
+
+    <!-- Thông tin người dùng -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginStart="12dp"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tvFriendName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/panda_green_dark"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:maxLines="1"
+            android:ellipsize="end"/>
+
+        <TextView
+            android:id="@+id/tvFriendUsername"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textColor="@color/panda_green_mid"
+            android:textSize="14sp"
+            android:maxLines="1"
+            android:ellipsize="end"/>
+
+    </LinearLayout>
+
+    <!-- Mũi tên khi xem danh sách người khác -->
+    <TextView
+        android:id="@+id/imgFriendArrow"
+        android:layout_width="32dp"
+        android:layout_height="48dp"
+        android:gravity="center"
+        android:text="›"
+        android:textColor="@color/panda_green_mid"
+        android:textSize="28sp"/>
+
+    <!-- Menu thao tác bạn bè -->
+    <TextView
+        android:id="@+id/btnFriendMore"
+        android:layout_width="44dp"
+        android:layout_height="48dp"
+        android:background="?attr/selectableItemBackground"
+        android:gravity="center"
+        android:text="⋮"
+        android:textColor="@color/panda_green_dark"
+        android:textSize="26sp"
+        android:textStyle="bold"
+        android:contentDescription="Thao tác bạn bè"
+        android:clickable="true"
+        android:focusable="true"
+        android:visibility="gone"/>
+
+</LinearLayout>

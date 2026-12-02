@@ -24,6 +24,10 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.LayerDrawable;
+import android.view.Gravity;
+//Bình luận từng ảnh
 public class FullMediaAdapter extends RecyclerView.Adapter<FullMediaAdapter.MediaViewHolder> {
 
     private final Context context;
@@ -49,27 +53,60 @@ public class FullMediaAdapter extends RecyclerView.Adapter<FullMediaAdapter.Medi
 
         // Load media
         Glide.with(context)
-                .load(media.getUrl())
+                .load(ApiClient.resolveUrl(media.getUrl()))
                 .placeholder(R.drawable.bg_figma_card)
                 .into(holder.imgMedia);
 
         String type = media.getMediaType() != null ? media.getMediaType().toUpperCase(java.util.Locale.ROOT) : "";
         boolean isVideo = type.contains("VIDEO") || media.getUrl().toLowerCase(java.util.Locale.ROOT).endsWith(".mp4");
 
+        // Reset foreground khi RecyclerView tái sử dụng ViewHolder
+        holder.imgMedia.setForeground(null);
+
         if (isVideo) {
-            holder.imgMedia.setForeground(ContextCompat.getDrawable(context, android.R.drawable.ic_media_play));
-        } else {
-            holder.imgMedia.setForeground(null);
+
+            Drawable playIcon = ContextCompat.getDrawable(
+                    context,
+                    android.R.drawable.ic_media_play
+            );
+
+            if (playIcon != null) {
+
+                LayerDrawable layerDrawable = new LayerDrawable(
+                        new Drawable[]{playIcon.mutate()}
+                );
+
+                int sizeInPx = Math.round(
+                        48 * context.getResources()
+                                .getDisplayMetrics().density
+                );
+
+                // Giới hạn kích thước icon Play ở 48dp
+                layerDrawable.setLayerSize(
+                        0,
+                        sizeInPx,
+                        sizeInPx
+                );
+
+                // Đặt icon ở chính giữa video
+                layerDrawable.setLayerGravity(
+                        0,
+                        Gravity.CENTER
+                );
+
+                holder.imgMedia.setForegroundGravity(Gravity.FILL);
+                holder.imgMedia.setForeground(layerDrawable);
+            }
         }
 
         holder.imgMedia.setOnClickListener(v -> {
             if (isVideo) {
                 try {
                     Intent intent = new Intent(Intent.ACTION_VIEW);
-                    intent.setDataAndType(Uri.parse(media.getUrl()), "video/*");
+                    intent.setDataAndType(Uri.parse(ApiClient.resolveUrl(media.getUrl())), "video/*");
                     context.startActivity(intent);
                 } catch (Exception e) {
-                    Intent browserIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(media.getUrl()));
+                    Intent browserIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(ApiClient.resolveUrl(media.getUrl())));
                     context.startActivity(browserIntent);
                 }
             }

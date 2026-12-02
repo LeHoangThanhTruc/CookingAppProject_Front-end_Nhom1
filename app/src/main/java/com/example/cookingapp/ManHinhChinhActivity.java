@@ -31,6 +31,8 @@ public class ManHinhChinhActivity extends AppCompatActivity implements OnComment
     private RecyclerView rvPostsFeed;
     private PostAdapter postAdapter;
     private List<Post> postList = new ArrayList<>();
+    private String currentPostType = "ALL";
+    private int feedLoadGeneration = 0;
 
     // 1. KHAI BÁO LAUNCHER HỨNG DỮ LIỆU TỪ POSTDETAILACTIVITY TRỞ VỀ
     private final ActivityResultLauncher<Intent> postDetailLauncher = registerForActivityResult(
@@ -45,6 +47,16 @@ public class ManHinhChinhActivity extends AppCompatActivity implements OnComment
                     if (postId != -1 && postAdapter != null) {
                         // Cập nhật trực tiếp số liệu dòng bài viết đó trong Adapter Newsfeed
                         postAdapter.updatePostStats(postId, newCommentCount, newLikeCount, isLiked);
+                        if (result.getData().hasExtra("IS_SAVED")) {
+
+                            boolean isSaved = result.getData()
+                                    .getBooleanExtra("IS_SAVED", false);
+
+                            postAdapter.updatePostSavedState(
+                                    postId,
+                                    isSaved
+                            );
+                        }
                     }
                 }
             }
@@ -60,8 +72,22 @@ public class ManHinhChinhActivity extends AppCompatActivity implements OnComment
         initViews();
         setupRecyclerView();
         setupEvents();
+    }
 
-        loadFeedFromBackend("ALL");
+    @Override
+    protected void onResume() {
+
+        super.onResume();
+
+        if (isFinishing() || postAdapter == null) {
+            return;
+        }
+
+        if (!SessionManager.requireAuthenticated(this)) {
+            return;
+        }
+
+        loadFeedFromBackend(currentPostType);
     }
 
     private void initViews() {
@@ -116,29 +142,68 @@ public class ManHinhChinhActivity extends AppCompatActivity implements OnComment
     }
 
     private void loadFeedFromBackend(String postType) {
+        currentPostType = postType;
+
+        final int request = ++feedLoadGeneration;
+
+        final String requestToken =
+                SessionManager.getAccessToken(this);
         ApiService apiService = ApiClient.getAuthenticatedClient(this).create(ApiService.class);
 
         apiService.getFeed(postType).enqueue(new Callback<FeedResponse>() {
             @Override
             public void onResponse(Call<FeedResponse> call, Response<FeedResponse> response) {
+                if (request != feedLoadGeneration
+                        || isFinishing()
+                        || isDestroyed()
+                        || !java.util.Objects.equals(
+                        requestToken,
+                        SessionManager.getAccessToken(
+                                ManHinhChinhActivity.this
+                        )
+                )) {
+                    return;
+                }
                 if (isFinishing() || isDestroyed()) return;
                 if (response.code() == 401) {
                     SessionManager.redirectToLogin(ManHinhChinhActivity.this);
                     return;
                 }
                 if (response.isSuccessful() && response.body() != null) {
-                    int previousCount = postList.size();
+
+                    List<Post> data = response.body().getData();
+
                     postList.clear();
-                    if (previousCount > 0) postAdapter.notifyItemRangeRemoved(0, previousCount);
-                    postList.addAll(response.body().getData());
-                    if (!postList.isEmpty()) postAdapter.notifyItemRangeInserted(0, postList.size());
+
+                    if (data != null) {
+                        postList.addAll(data);
+                    }
+
+                    postAdapter.notifyDataSetChanged();
+
                 } else {
-                    Toast.makeText(ManHinhChinhActivity.this, "Không lấy được dữ liệu bài đăng!", Toast.LENGTH_SHORT).show();
+
+                    Toast.makeText(
+                            ManHinhChinhActivity.this,
+                            "Không lấy được dữ liệu bài đăng!",
+                            Toast.LENGTH_SHORT
+                    ).show();
                 }
             }
 
             @Override
             public void onFailure(Call<FeedResponse> call, Throwable t) {
+                if (request != feedLoadGeneration
+                        || isFinishing()
+                        || isDestroyed()
+                        || !java.util.Objects.equals(
+                        requestToken,
+                        SessionManager.getAccessToken(
+                                ManHinhChinhActivity.this
+                        )
+                )) {
+                    return;
+                }
                 Toast.makeText(ManHinhChinhActivity.this, "Lỗi kết nối Server: " + t.getMessage(), Toast.LENGTH_SHORT).show();
             }
         });

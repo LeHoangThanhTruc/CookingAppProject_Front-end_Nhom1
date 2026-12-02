@@ -127,5 +127,6 @@
     <string name="review_btn_cancel">Hủy</string>
     <string name="review_btn_submit">Gửi</string>
     <!-- Cấu hình Google Auth -->
-    <!-- OAuth client identifier: hyphens are part of the exact configured value. --><string xmlns:ns0="http://schemas.android.com/tools" name="google_web_client_id" ns0:ignore="TypographyDashes">1038385744103-0tkmbsbp9l35fgk2lpeq8rm60e34t7vl.apps.googleusercontent.com</string>
+    <!-- OAuth client identifier: hyphens are part of the exact configured value. -->
+    <string xmlns:ns0="http://schemas.android.com/tools" name="google_web_client_id" ns0:ignore="TypographyDashes">1038385744103-0tkmbsbp9l35fgk2lpeq8rm60e34t7vl.apps.googleusercontent.com</string>
 </resources>

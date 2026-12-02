@@ -17,6 +17,71 @@ import java.util.List;
 
 public interface ApiService {
 
+    // =====================================================
+    // TẠO BÀI VIẾT REGULAR
+    // =====================================================
+
+    static class RegularUploadResponse {
+
+        public String status;
+        public String media_url;
+        public String media_type;
+    }
+
+    static class RegularMediaRequest {
+
+        public String media_url;
+        public String media_type;
+
+        public RegularMediaRequest(
+                String mediaUrl,
+                String mediaType
+        ) {
+
+            this.media_url = mediaUrl;
+            this.media_type = mediaType;
+        }
+    }
+
+    static class RegularPostCreateRequest {
+
+        public String caption;
+        public String privacy;
+
+        public List<RegularMediaRequest> media_list;
+
+        public RegularPostCreateRequest(
+                String caption,
+                String privacy,
+                List<RegularMediaRequest> mediaList
+        ) {
+
+            this.caption = caption;
+            this.privacy = privacy;
+            this.media_list = mediaList;
+        }
+    }
+
+    static class RegularPostCreateResponse {
+
+        public String status;
+        public String message;
+        public int post_id;
+        public String post_type;
+        public String privacy;
+    }
+
+    @Multipart
+    @POST("api/posts/regular/upload")
+    Call<RegularUploadResponse> uploadRegularMedia(
+            @Part MultipartBody.Part file
+    );
+
+    @POST("api/posts/regular")
+    Call<RegularPostCreateResponse> createRegularPost(
+            @Body RegularPostCreateRequest request
+    );
+
     static class RegisterRequest {
         String username;
         String full_name;
@@ -191,7 +256,16 @@ public interface ApiService {
     static class ReactionResponse { public int comment_id; public String my_reaction; public int like_count; public int dislike_count; }
     static class FriendRequestBody { int friend_id; FriendRequestBody(int friendId){friend_id=friendId;} }
     static class FriendRequestItem { public int id; public int user_id; public int friend_id; public String username; public String full_name; public String avatar_url; public String status; }
+    static class FriendStatusResponse {
+        public String status;
+        public FriendStatusData data;
+    }
 
+    static class FriendStatusData {
+        public int profile_user_id;
+        public String friend_status;
+        public Integer request_id;
+    }
     static class ChangePasswordRequest { String current_password; String new_password; ChangePasswordRequest(String currentPassword,String newPassword){current_password=currentPassword;new_password=newPassword;} }
     static class ChangeEmailRequest { String current_password; String new_email; ChangeEmailRequest(String password,String email){current_password=password;new_email=email;} }
     static class PostDetailResponse { public String status; public FeedPost post; }
@@ -319,6 +393,11 @@ public interface ApiService {
 
     @GET("api/social/friends")
     Call<List<FriendItem>> getFriends();
+    // Lấy danh sách bạn bè của chủ trang cá nhân
+    @GET("api/personal-profile/{profile_user_id}/friends")
+    Call<List<FriendItem>> getProfileFriends(
+            @Path("profile_user_id") int profileUserId
+    );
 
     @GET("api/social/users")
     Call<List<FriendItem>> searchUsers(@Query("q") String query);
@@ -361,6 +440,9 @@ public interface ApiService {
 
     @PATCH("api/profile/me")
     Call<Profile> updateMyProfile(@Body UpdateProfileRequest request);
+    // Cập nhật riêng nội dung giới thiệu bản thân
+    @PATCH("api/profile/me")
+    Call<Profile> updateMyBio(@Body UpdateBioRequest request);
 
     @Multipart
     @POST("api/profile/me/avatar")
@@ -427,5 +509,43 @@ public interface ApiService {
 
     @POST("api/posts/{post_id}/share-to-feed")
     Call<Void> sharePostToFeed(@Path("post_id") int postId, @Body ShareToFeedRequest body);
+    // Lấy danh sách bài viết của chủ trang cá nhân
+    @GET("api/personal-profile/{profile_user_id}/posts")
+    Call<com.example.cookingapp.FeedResponse> getPersonalProfilePosts(
+            @Path("profile_user_id") int profileUserId
+    );
+    // Lưu bài viết
+    @PUT("api/posts/{post_id}/save")
+    Call<Void> savePost(
+            @Path("post_id") int postId
+    );
 
+    // Bỏ lưu bài viết
+    @DELETE("api/posts/{post_id}/save")
+    Call<Void> unsavePost(
+            @Path("post_id") int postId
+    );
+
+    // Lấy danh sách bài viết đã lưu
+    @GET("api/posts/saved")
+    Call<com.example.cookingapp.FeedResponse> getSavedPosts();
+    // Lấy trạng thái quan hệ bạn bè
+    @GET("api/personal-profile/{profile_user_id}/friend-status")
+    Call<FriendStatusResponse> getProfileFriendStatus(
+            @Path("profile_user_id") int profileUserId
+    );
+    // ==================================================
+    // API TẠO BÀI VIẾT CÔNG THỨC RECIPE
+    // ==================================================
+
+    @Multipart
+    @POST("api/personal-profile/recipe/upload")
+    Call<RecipeUploadResponse> uploadRecipeMedia(
+            @Part MultipartBody.Part file
+    );
+
+    @POST("api/personal-profile/recipe")
+    Call<CreateRecipeResponse> createPersonalRecipe(
+            @Body CreateRecipeRequest request
+    );
 }

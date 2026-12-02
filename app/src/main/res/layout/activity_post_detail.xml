@@ -60,11 +60,189 @@
 
                         <TextView android:id="@+id/tvHeaderShareCount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:text="@string/ui_chia_se" android:textColor="#718096" android:textSize="13sp"/>
                     </LinearLayout>
+                    <!-- Nút lưu bài viết -->
+                    <LinearLayout
+                        android:id="@+id/btnHeaderSave"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:orientation="horizontal"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:background="?attr/selectableItemBackground">
+
+                        <ImageView
+                            android:id="@+id/imgHeaderSave"
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:src="@drawable/save_icon"
+                            android:contentDescription="Lưu bài viết" />
+
+                    </LinearLayout>
                 </LinearLayout>
             </LinearLayout>
 
+            <!-- ====================================== -->
+            <!-- NỘI DUNG CHI TIẾT BÀI RECIPE -->
+            <!-- ====================================== -->
+
+            <LinearLayout
+                android:id="@+id/layoutDetailRecipe"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#FFFFFF"
+                android:orientation="vertical"
+                android:padding="14dp"
+                android:visibility="gone">
+
+                <!-- 1. Tiêu đề công thức -->
+
+                <TextView
+                    android:id="@+id/tvDetailRecipeTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="#193B1C"
+                    android:textSize="19sp"
+                    android:textStyle="bold" />
+
+                <!-- 2. Ảnh bìa công thức -->
+
+                <ImageView
+                    android:id="@+id/imgDetailRecipeCover"
+                    android:layout_width="match_parent"
+                    android:layout_height="220dp"
+                    android:layout_marginTop="10dp"
+                    android:scaleType="centerCrop"
+                    android:contentDescription="Ảnh bìa công thức"
+                    android:visibility="gone" />
+
+                <!-- 3. Khung nội dung công thức -->
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_figma_card"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <!-- Thông tin thời gian, khẩu phần, độ khó -->
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/tvDetailCookingTime"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:textColor="#2D3748"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvDetailServings"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:textColor="#2D3748"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvDetailDifficulty"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textColor="#2D3748"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+
+                    </LinearLayout>
+
+                    <!-- Đường phân cách -->
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="12dp"
+                        android:layout_marginBottom="10dp"
+                        android:background="#E2E8F0" />
+
+                    <!-- 4. Tiêu đề nguyên liệu -->
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/ui_nguyen_lieu_2"
+                        android:textColor="#193B1C"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <!-- Danh sách nguyên liệu -->
+
+                    <TextView
+                        android:id="@+id/tvDetailIngredientsList"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:lineSpacingExtra="3dp"
+                        android:textColor="#2D3748"
+                        android:textSize="14sp" />
+
+                    <!-- Media minh họa nguyên liệu -->
+
+                    <LinearLayout
+                        android:id="@+id/layoutDetailIngredientMedia"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:orientation="vertical"
+                        android:visibility="gone" />
+
+                    <!-- Đường phân cách -->
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="12dp"
+                        android:layout_marginBottom="10dp"
+                        android:background="#E2E8F0" />
+
+                    <!-- 5. Tiêu đề các bước thực hiện -->
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/ui_cac_buoc_thuc_hien_2"
+                        android:textColor="#193B1C"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <!-- Danh sách các bước thực hiện -->
+
+                    <LinearLayout
+                        android:id="@+id/layoutDetailStepsContainer"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:orientation="vertical" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
             <!-- DANH SÁCH CÁC MỤC MEDIA CHI TIẾT -->
-            <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvFullMediaList" android:layout_width="match_parent" android:layout_height="wrap_content" android:nestedScrollingEnabled="false"/>
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvFullMediaList"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:nestedScrollingEnabled="false"/>
 
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>

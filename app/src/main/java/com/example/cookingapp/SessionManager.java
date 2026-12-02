@@ -6,7 +6,9 @@ import android.content.Intent;
 import android.os.Handler;
 import android.os.Looper;
 import android.widget.Toast;
-
+import android.util.Base64;
+import org.json.JSONObject;
+import java.nio.charset.StandardCharsets;
 public final class SessionManager {
     public static final String PREFERENCES_NAME = "auth_session";
     public static final String KEY_ACCESS_TOKEN = "access_token";
@@ -32,7 +34,55 @@ public final class SessionManager {
         String token = getAccessToken(context);
         return token != null && !token.trim().isEmpty();
     }
+    // Lấy ID tài khoản hiện tại từ JWT
+// Chỉ sử dụng để điều chỉnh giao diện Frontend
+    public static int getCurrentUserId(Context context) {
 
+        String token = getAccessToken(context);
+
+        if (token == null || token.trim().isEmpty()) {
+            return 0;
+        }
+
+        try {
+
+            String[] parts = token.split("\\.");
+
+            if (parts.length != 3) {
+                return 0;
+            }
+
+            byte[] decodedBytes = Base64.decode(
+                    parts[1],
+                    Base64.URL_SAFE
+                            | Base64.NO_WRAP
+                            | Base64.NO_PADDING
+            );
+
+            String payload = new String(
+                    decodedBytes,
+                    StandardCharsets.UTF_8
+            );
+
+            JSONObject json = new JSONObject(payload);
+
+            long expiration = json.optLong("exp", 0);
+
+            // Không sử dụng token đã hết hạn
+            if (expiration <= System.currentTimeMillis() / 1000L) {
+                return 0;
+            }
+
+            int userId = Integer.parseInt(
+                    json.optString("sub", "0")
+            );
+
+            return userId > 0 ? userId : 0;
+
+        } catch (Exception e) {
+            return 0;
+        }
+    }
     public static void clear(Context context) {
         context.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE)
                 .edit()

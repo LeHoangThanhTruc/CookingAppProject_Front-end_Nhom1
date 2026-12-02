@@ -4,22 +4,58 @@
 
     <View android:layout_width="132dp" android:layout_height="214dp" android:layout_gravity="bottom|end" android:layout_marginEnd="-42dp" android:layout_marginBottom="21dp" android:alpha="0.68" android:background="@drawable/bg_figma_deco"/>
 
-    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="78dp" android:layout_marginTop="552dp" android:alpha="0.75" android:text="@string/ui_label" android:textSize="16sp"/>
-
-    <ScrollView android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" android:overScrollMode="never">
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/profile_scroll_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:overScrollMode="never">
 
         <LinearLayout android:id="@id/screen_content" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingStart="16dp" android:paddingTop="24dp" android:paddingEnd="16dp" android:paddingBottom="31dp">
 
             <LinearLayout android:id="@+id/button_back_profile" android:layout_width="match_parent" android:layout_height="40dp" android:gravity="center_vertical" android:orientation="horizontal" android:baselineAligned="false">
 
-                <TextView android:id="@+id/btnBack" android:layout_width="40dp" android:layout_height="40dp" android:background="@drawable/bg_circle_white" android:clickable="true" android:focusable="true" android:gravity="center" android:text="@string/ui_label_2" android:textColor="@color/panda_green_dark" android:textSize="26sp" android:textStyle="bold"/>
+                <ImageView
+                    android:id="@+id/btnBack"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_gravity="center_vertical"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:src="@drawable/vector_back"
+                    android:scaleType="fitCenter"
+                    android:padding="12dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:contentDescription="Quay lại" />
 
-                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:text="@string/ui_trang_ca_nhan" android:textColor="@color/panda_green_dark" android:textSize="24sp" android:textStyle="bold"/>
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:layout_marginStart="4dp"
+                    android:layout_weight="1"
+                    android:text="@string/ui_trang_ca_nhan"
+                    android:textColor="@color/panda_green_dark"
+                    android:textSize="24sp"
+                    android:textStyle="bold" />
             </LinearLayout>
 
-            <LinearLayout android:id="@+id/profile_header" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:gravity="center_vertical" android:orientation="horizontal" android:baselineAligned="false" android:background="@drawable/bg_figma_card">
+            <LinearLayout
+                android:id="@+id/profile_header"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:baselineAligned="false"
+                android:background="@drawable/bg_figma_card"
+                android:padding="16dp">
 
-                    <FrameLayout android:layout_width="56dp" android:layout_height="56dp" android:background="@drawable/bg_figma_avatar">
+                <FrameLayout
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:background="@drawable/bg_figma_avatar"
+                    android:clipToOutline="true">
 
                         <ImageView android:id="@+id/ivProfileAvatar" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_gravity="center" android:contentDescription="@string/ui_anh_dai_dien" android:scaleType="centerCrop" android:src="@drawable/ic_person"/>
                     </FrameLayout>
@@ -28,52 +64,347 @@
 
                         <TextView android:id="@+id/tvProfileFullName" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/ui_dang_tai_ho_so" android:textColor="@color/panda_green_dark" android:textSize="22sp" android:textStyle="bold"/>
 
-                        <TextView android:id="@+id/tvProfileUsername" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="@taikhoanmau • Nội dung minh họa" android:textColor="@color/panda_green_mid" android:textSize="15sp"/>
+                        <TextView android:id="@+id/tvProfileUsername" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="" android:textColor="@color/panda_green_mid" android:textSize="15sp"/>
                     </LinearLayout>
                 </LinearLayout>
             <TextView android:id="@+id/tvProfileBio" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:textSize="16sp" android:textColor="@color/panda_green_dark"/>
-            <Button android:id="@+id/button_add_friend" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/ui_ket_ban" android:visibility="gone"/>
-            <LinearLayout android:layout_width="match_parent" android:layout_height="221dp" android:layout_marginTop="24dp" android:background="@drawable/bg_figma_card" android:orientation="vertical" android:paddingStart="16dp" android:paddingTop="12dp" android:paddingEnd="16dp" android:paddingBottom="12dp">
+            <!-- Nhóm nút xử lý quan hệ bạn bè -->
+            <LinearLayout
+                android:id="@+id/layout_friend_actions"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:orientation="horizontal"
+                android:visibility="gone">
 
-                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/ui_muc_nhanh" android:textColor="@color/panda_green_dark" android:textSize="18sp" android:textStyle="bold"/>
+                <!-- Nút chính -->
+                <Button
+                    android:id="@+id/button_add_friend"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_profile_add_friend"
+                    android:backgroundTint="@null"
+                    android:stateListAnimator="@null"
+                    android:text="@string/ui_ket_ban"
+                    android:textColor="@android:color/white"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textAllCaps="false"
+                    android:visibility="gone"/>
 
-                <LinearLayout android:id="@+id/menu_bio" android:layout_width="match_parent" android:layout_height="42dp" android:gravity="center_vertical" android:orientation="horizontal" android:baselineAligned="false">
+                <!-- Nút phụ: Từ chối hoặc Hủy kết bạn -->
+                <Button
+                    android:id="@+id/button_secondary_friend"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/bg_profile_add_friend"
+                    android:backgroundTint="#DFE8D9"
+                    android:stateListAnimator="@null"
+                    android:text="Từ chối"
+                    android:textColor="@color/panda_green_dark"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textAllCaps="false"
+                    android:visibility="gone"/>
 
-                    <TextView android:layout_width="38dp" android:layout_height="38dp" android:background="@drawable/bg_figma_icon_circle" android:gravity="center" android:text="@string/ui_label_3" android:textSize="16sp"/>
+            </LinearLayout>
 
-                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:text="@string/ui_gioi_thieu" android:textColor="@color/panda_green_dark" android:textSize="16sp" android:textStyle="bold"/>
+            <LinearLayout
+                android:id="@+id/profile_quick_menu"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:background="@drawable/bg_figma_card"
+                android:orientation="vertical"
+                android:padding="16dp">
 
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ui_label_4" android:textColor="#9CA3AF" android:textSize="22sp" android:textStyle="bold"/>
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:text="@string/ui_muc_nhanh"
+                    android:textColor="@color/panda_green_dark"
+                    android:textSize="18sp"
+                    android:textStyle="bold"/>
+
+                <!-- 1. Giới thiệu -->
+                <LinearLayout
+                    android:id="@+id/menu_bio"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:background="?android:attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <TextView
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:background="@drawable/bg_figma_icon_circle"
+                        android:gravity="center"
+                        android:text="@string/ui_label_3"
+                        android:textSize="18sp"/>
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:text="@string/ui_gioi_thieu"
+                        android:textColor="@color/panda_green_dark"
+                        android:textSize="16sp"
+                        android:textStyle="bold"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/ui_label_4"
+                        android:textColor="#9CA3AF"
+                        android:textSize="22sp"
+                        android:textStyle="bold"/>
+
                 </LinearLayout>
 
-                <LinearLayout android:id="@+id/menu_friends" android:layout_width="match_parent" android:layout_height="42dp" android:gravity="center_vertical" android:orientation="horizontal" android:baselineAligned="false">
+                <!-- 2. Danh sách bạn bè -->
+                <LinearLayout
+                    android:id="@+id/menu_friends"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:background="?android:attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true">
 
-                    <TextView android:layout_width="38dp" android:layout_height="38dp" android:background="@drawable/bg_figma_icon_circle" android:gravity="center" android:text="@string/ui_label_5" android:textSize="16sp"/>
+                    <TextView
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:background="@drawable/bg_figma_icon_circle"
+                        android:gravity="center"
+                        android:text="@string/ui_label_5"
+                        android:textSize="18sp"/>
 
-                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:text="@string/ui_ban_be" android:textColor="@color/panda_green_dark" android:textSize="16sp" android:textStyle="bold"/>
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:text="Danh sách bạn bè"
+                        android:textColor="@color/panda_green_dark"
+                        android:textSize="16sp"
+                        android:textStyle="bold"/>
 
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ui_label_4" android:textColor="#9CA3AF" android:textSize="22sp" android:textStyle="bold"/>
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/ui_label_4"
+                        android:textColor="#9CA3AF"
+                        android:textSize="22sp"
+                        android:textStyle="bold"/>
+
                 </LinearLayout>
 
+                <!-- 3. Danh sách lời mời kết bạn -->
+                <LinearLayout
+                    android:id="@+id/menu_friend_requests"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:background="?android:attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:visibility="gone">
 
+                    <TextView
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:background="@drawable/bg_figma_icon_circle"
+                        android:gravity="center"
+                        android:text="👥"
+                        android:textSize="18sp"/>
 
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:text="Danh sách lời mời kết bạn"
+                        android:textColor="@color/panda_green_dark"
+                        android:textSize="16sp"
+                        android:textStyle="bold"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/ui_label_4"
+                        android:textColor="#9CA3AF"
+                        android:textSize="22sp"
+                        android:textStyle="bold"/>
+
+                </LinearLayout>
+
+                <!-- 4. Tạo bài viết thường -->
+                <LinearLayout
+                    android:id="@+id/menu_create_regular"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:background="?android:attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:background="@drawable/bg_figma_icon_circle"
+                        android:gravity="center"
+                        android:text="📝"
+                        android:textSize="18sp"/>
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:text="Tạo bài viết thường"
+                        android:textColor="@color/panda_green_dark"
+                        android:textSize="16sp"
+                        android:textStyle="bold"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/ui_label_4"
+                        android:textColor="#9CA3AF"
+                        android:textSize="22sp"
+                        android:textStyle="bold"/>
+
+                </LinearLayout>
+
+                <!-- 5. Tạo bài viết công thức -->
+                <LinearLayout
+                    android:id="@+id/menu_create_recipe"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:background="?android:attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:background="@drawable/bg_figma_icon_circle"
+                        android:gravity="center"
+                        android:text="@string/ui_label_6"
+                        android:textSize="18sp"/>
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:text="Tạo bài viết công thức"
+                        android:textColor="@color/panda_green_dark"
+                        android:textSize="16sp"
+                        android:textStyle="bold"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/ui_label_4"
+                        android:textColor="#9CA3AF"
+                        android:textSize="22sp"
+                        android:textStyle="bold"/>
+
+                </LinearLayout>
+
+                <!-- 6. Danh sách bài viết đã lưu -->
+                <LinearLayout
+                    android:id="@+id/menu_saved_posts"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:background="?android:attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:visibility="gone">
+
+                    <ImageView
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:background="@drawable/bg_figma_icon_circle"
+                        android:src="@drawable/save_icon_filled"
+                        android:padding="9dp"
+                        android:scaleType="fitCenter"
+                        android:contentDescription="Bài viết đã lưu"/>
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:text="Danh sách bài viết đã lưu"
+                        android:textColor="@color/panda_green_dark"
+                        android:textSize="16sp"
+                        android:textStyle="bold"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/ui_label_4"
+                        android:textColor="#9CA3AF"
+                        android:textSize="22sp"
+                        android:textStyle="bold"/>
+
+                </LinearLayout>
 
             </LinearLayout>
 
 
 
-            <LinearLayout android:id="@+id/menu_create_recipe" android:layout_width="match_parent" android:layout_height="78dp" android:layout_marginTop="13dp" android:background="@drawable/bg_figma_card" android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="16dp" android:paddingEnd="16dp" android:baselineAligned="false">
+            <!-- Tiêu đề danh sách bài viết -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:layout_marginBottom="12dp"
+                android:text="@string/ui_bai_viet_da_dang"
+                android:textSize="20sp"
+                android:textColor="@color/panda_green_dark"
+                android:textStyle="bold"/>
 
-                <TextView android:layout_width="38dp" android:layout_height="38dp" android:background="@drawable/bg_figma_icon_circle" android:gravity="center" android:text="@string/ui_label_6" android:textSize="19sp"/>
+            <!-- Thông báo khi chưa có bài viết -->
+            <TextView
+                android:id="@+id/tvProfileEmptyPosts"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_figma_card"
+                android:padding="24dp"
+                android:gravity="center"
+                android:text="Chưa có bài viết"
+                android:textColor="@color/panda_gray"
+                android:textSize="15sp"
+                android:visibility="gone"/>
 
-                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:text="@string/ui_tao_cong_thuc" android:textColor="@color/panda_green_dark" android:textSize="16sp" android:textStyle="bold"/>
-
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ui_label_4" android:textColor="#9CA3AF" android:textSize="22sp" android:textStyle="bold"/>
-            </LinearLayout>
-
-
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:text="@string/ui_bai_viet_da_dang" android:textSize="18sp" android:textColor="@color/panda_green_dark" android:textStyle="bold"/>
-            <LinearLayout android:id="@+id/profile_posts" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>
+            <!-- Danh sách bài viết -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/profile_posts"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:nestedScrollingEnabled="false"
+                android:overScrollMode="never"
+                android:clipToPadding="false"/>
         </LinearLayout>
-    </ScrollView>
+    </androidx.core.widget.NestedScrollView>
 </FrameLayout>
