@@ -101,11 +101,15 @@ public class Post implements Serializable {
         @SerializedName("full_name")
         private String fullName;
 
+        @SerializedName("username")
+        private String username;
+
         @SerializedName("avatar_url")
         private String avatarUrl;
 
         public int getUserId() { return userId; }
         public String getFullName() { return fullName; }
+        public String getUsername() { return username; }
         public String getAvatarUrl() { return avatarUrl; }
     }
 

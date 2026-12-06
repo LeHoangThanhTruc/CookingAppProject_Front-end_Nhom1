@@ -512,7 +512,7 @@ public class CreateRegularPostActivity
 
                 Profile profile = response.body();
 
-                String fullName = profile.getFullName();
+                String fullName = profile.getUsername();
 
                 if (fullName != null
                         && !fullName.trim().isEmpty()) {

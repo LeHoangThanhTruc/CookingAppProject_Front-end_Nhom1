@@ -556,8 +556,8 @@ public class PostDetailActivity extends AppCompatActivity implements OnCommentCo
                                   TextView tvHeaderTimeAgo, ImageView imgHeaderPrivacy,
                                   TextView tvHeaderCaption, TextView tvHeaderShareCount) {
         if (post.getAuthor() != null) {
-            UiText.set(tvTitle, R.string.ui_bai_viet_cua_1_s, post.getAuthor().getFullName());
-            tvHeaderAuthor.setText(post.getAuthor().getFullName());
+            UiText.set(tvTitle, R.string.ui_bai_viet_cua_1_s, post.getAuthor().getUsername());
+            tvHeaderAuthor.setText(post.getAuthor().getUsername());
             if (post.getAuthor().getAvatarUrl() != null) {
                 Glide.with(this).load(ApiClient.resolveUrl(post.getAuthor().getAvatarUrl())).into(imgHeaderAvatar);
             }

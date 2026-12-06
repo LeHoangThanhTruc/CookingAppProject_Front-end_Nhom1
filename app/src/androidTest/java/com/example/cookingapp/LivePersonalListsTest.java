@@ -121,9 +121,9 @@ public class LivePersonalListsTest extends LiveBackendTestSupport {
             Frame14SavedList list = screen(Frame14SavedList.class);
             count(list, 3);
             main(() -> card(list, mainId).performClick());
-            RecipeDetailActivity detail = screen(RecipeDetailActivity.class);
+            CatalogRecipeDetailActivity detail = screen(CatalogRecipeDetailActivity.class);
             text(detail, R.id.recipeDetailTitle, "Cơm Nhà Thật");
-            assertEquals(mainId, detail.getIntent().getIntExtra(RecipeDetailActivity.RECIPE_ID, -1));
+            assertEquals(mainId, detail.getIntent().getIntExtra("CATALOG_RECIPE_ID", -1));
             text(detail, R.id.recipeDetailOverview, "Mô tả thật Cơm Nhà Thật");
             main(() -> {
                 detail.findViewById(R.id.layoutInstructionHeader).performClick();

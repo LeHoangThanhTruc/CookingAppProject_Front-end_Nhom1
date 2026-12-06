@@ -150,7 +150,7 @@ public class Frame13CookingSchedule extends AppCompatActivity {
         row.findViewById(R.id.scheduleItemEdit).setOnClickListener(v -> editor.launch(ScheduleEditorActivity.edit(this, item.id)));
         row.findViewById(R.id.scheduleItemDelete).setOnClickListener(v -> new AlertDialog.Builder(this).setTitle("Xóa lịch nấu ăn?")
                 .setMessage(item.title).setNegativeButton("Hủy", null).setPositiveButton("Xóa", (d,w) -> delete(item)).show());
-        row.setOnClickListener(item.available ? v -> startActivity(RecipeDetailActivity.createIntent(this, item.recipe_id)) : null); row.setClickable(item.available);
+        row.setOnClickListener(item.available ? v -> startActivity(CatalogRecipeDetailActivity.createIntent(this, item.recipe_id)) : null); row.setClickable(item.available);
         list.addView(row);
     }
     private void delete(ApiService.ScheduleItem item) {

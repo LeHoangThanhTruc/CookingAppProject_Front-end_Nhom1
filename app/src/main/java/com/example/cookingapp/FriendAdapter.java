@@ -102,7 +102,7 @@ public class FriendAdapter extends
 
         for (ApiService.FriendItem friend : allFriends) {
 
-            String fullName = normalize(friend.full_name);
+            String fullName = normalize(friend.username);
             String username = normalize(friend.username);
 
             if (keyword.isEmpty()
@@ -173,8 +173,8 @@ public class FriendAdapter extends
         // Họ tên
         holder.name.setText(
                 ProfileActivitySupport.valueOrFallback(
-                        friend.full_name,
-                        friend.username
+                        friend.username,
+                        friend.full_name
                 )
         );
 

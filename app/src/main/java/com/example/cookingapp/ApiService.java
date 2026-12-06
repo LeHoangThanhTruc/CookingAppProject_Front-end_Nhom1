@@ -16,6 +16,210 @@ import okhttp3.MultipartBody;
 import java.util.List;
 
 public interface ApiService {
+    @GET("api/catalog/reviews/me") Call<List<CatalogPlan.Review>> getCatalogMyReviews();
+    @GET("api/catalog/schedule") Call<List<CatalogPlan.Slot>> getCatalogSchedule(@Query("date_from") String from,@Query("date_to") String to);
+    @PUT("api/catalog/schedule/session") Call<ApiResponse> setCatalogTime(@Body CatalogPlan.Request body);
+    @POST("api/catalog/schedule/items") Call<ApiResponse> addCatalogMeal(@Body CatalogPlan.Request body);
+    @DELETE("api/catalog/schedule/items/{id}") Call<ApiResponse> deleteCatalogMeal(@Path("id") int id);
+
+    @GET("api/catalog/recipes/{id}/interactions/reviews")
+    Call<CatalogInteractions.Page> catalogReviews(@Path("id") int id, @Query("limit") int limit, @Query("offset") int offset, @Query("rating") Integer rating, @Query("mine") boolean mine);
+
+    @GET("api/catalog/recipes/{id}/interactions/{kind}")
+    Call<CatalogInteractions.Page> catalogInteractions(@Path("id") int id,@Path("kind") String kind,@Query("limit") int limit,@Query("offset") int offset);
+    @POST("api/catalog/recipes/{id}/interactions/{kind}")
+    Call<CatalogInteractions.Item> createCatalogInteraction(@Path("id") int id,@Path("kind") String kind,@Body okhttp3.RequestBody body);
+    @PUT("api/catalog/recipes/{id}/interactions/{kind}/{item}")
+    Call<CatalogInteractions.Item> editCatalogInteraction(@Path("id") int id,@Path("kind") String kind,@Path("item") int item,@Body okhttp3.RequestBody body);
+    @DELETE("api/catalog/recipes/{id}/interactions/{kind}/{item}")
+    Call<java.util.Map<String,String>> deleteCatalogInteraction(@Path("id") int id,@Path("kind") String kind,@Path("item") int item);
+    @POST("api/catalog/recipes/{id}/interactions/{kind}/{item}/react")
+    Call<CatalogInteractions.Item> reactCatalogInteraction(@Path("id") int id,@Path("kind") String kind,@Path("item") int item,@Body CatalogInteractions.Reaction reaction);
+
+    // ==========================================
+    // CATALOG RECIPES API
+    // ==========================================
+
+    @GET("api/catalog/categories")
+    Call<SearchCategoryResponse> getCatalogCategories();
+
+    @GET("api/catalog/recipes")
+    Call<SearchRecipeResponse> searchCatalogRecipes(
+            @Query("q") String query,
+            @Query("category") String category,
+            @Query("min_rating") Double minRating,
+            @Query("difficulty") String difficulty,
+            @Query("time_filter") String timeFilter,
+            @Query("limit") int limit,
+            @Query("offset") int offset
+    );
+
+    @GET("api/catalog/recipes/popular")
+    Call<SearchRecipeResponse> getCatalogPopularRecipes(
+            @Query("limit") int limit,
+            @Query("offset") int offset
+    );
+
+    @GET("api/catalog/recipes/{recipeId}")
+    Call<CatalogRecipeDetailResponse> getCatalogRecipeDetail(
+            @Path("recipeId") int recipeId
+    );
+    @POST("api/catalog/recipes/{recipeId}/save")
+    Call<ToggleResponse> toggleCatalogSaved(
+            @Path("recipeId") int recipeId
+    );
+
+    @POST("api/catalog/recipes/{recipeId}/favorite")
+    Call<ToggleResponse> toggleCatalogFavorite(
+            @Path("recipeId") int recipeId
+    );
+
+    @GET("api/catalog/saved/me")
+    Call<List<SearchRecipeItem>> getCatalogSavedRecipes();
+
+    @GET("api/catalog/favorites/me")
+    Call<List<SearchRecipeItem>> getCatalogFavoriteRecipes();
+    // =====================================================
+    // SEARCH API
+    // =====================================================
+
+    class SearchUserItem {
+
+        public int user_id;
+
+        public String username;
+
+        public String full_name;
+
+        public String avatar_url;
+    }
+
+
+    class SearchUserResponse {
+
+        public String status;
+
+        public int total;
+
+        public List<SearchUserItem> data;
+    }
+
+
+    class SearchRecipeItem {
+        public String source;
+        public String description;
+        public String category_name;
+        public int servings_to;
+        public int saved_count;
+        public boolean is_quick;
+        public boolean available;
+
+        public int recipe_id;
+
+        public int user_id;
+
+        public String title;
+
+        public String cover_image_url;
+
+        public String category;
+
+        public String difficulty;
+
+        public String privacy;
+
+        public int servings;
+
+        public int cooking_time;
+
+        public String cooking_time_unit;
+
+        public Double average_rating;
+
+        public int review_count;
+
+        public int like_count;
+
+        public int comment_count;
+
+        public int favorite_count;
+
+        public boolean is_favorite;
+
+        public boolean is_saved;
+    }
+
+
+    class SearchRecipeResponse {
+
+        public String status;
+
+        public int total;
+
+        public List<SearchRecipeItem> data;
+    }
+
+
+    class SearchCategoryItem {
+
+        public String code;
+
+        public String name;
+    }
+
+
+    class SearchCategoryResponse {
+
+        public String status;
+
+        public List<SearchCategoryItem> data;
+    }
+
+
+    @GET("api/search/users")
+    Call<SearchUserResponse> searchUsersV2(
+
+            @Query("q") String query,
+
+            @Query("limit") int limit,
+
+            @Query("offset") int offset
+    );
+
+
+    @GET("api/search/categories")
+    Call<SearchCategoryResponse> getSearchCategories();
+
+
+    @GET("api/search/recipes")
+    Call<SearchRecipeResponse> searchRecipesV2(
+
+            @Query("q") String query,
+
+            @Query("category") String category,
+
+            @Query("exclude_ingredient")
+            List<String> excludedIngredients,
+
+            @Query("min_rating") Double minRating,
+
+            @Query("difficulty") String difficulty,
+
+            @Query("max_time") Integer maxTime,
+
+            @Query("limit") int limit,
+
+            @Query("offset") int offset
+    );
+
+
+    @GET("api/search/popular")
+    Call<SearchRecipeResponse> getPopularRecipes(
+
+            @Query("limit") int limit,
+
+            @Query("offset") int offset
+    );
 
     // =====================================================
     // TẠO BÀI VIẾT REGULAR

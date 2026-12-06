@@ -574,7 +574,7 @@ public class PostAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             Post.Author author = post.getAuthor();
 
             tvAuthor.setText(
-                    author != null ? author.getFullName() : ""
+                    author != null ? author.getUsername() : ""
             );
 
             Glide.with(context)
@@ -713,7 +713,7 @@ public class PostAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             Post.Author author = original.getAuthor();
 
             tvOriginalAuthorName.setText(
-                    author != null ? author.getFullName() : ""
+                    author != null ? author.getUsername() : ""
             );
 
             Glide.with(context)
@@ -1511,7 +1511,7 @@ public class PostAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
         public void bind(Post post, Context context, ActivityResultLauncher<Intent> launcher) {
             if (post.getAuthor() != null) {
-                if (tvAuthor != null) tvAuthor.setText(post.getAuthor().getFullName());
+                if (tvAuthor != null) tvAuthor.setText(post.getAuthor().getUsername());
                 if (imgAvatar != null && post.getAuthor().getAvatarUrl() != null) {
                     Glide.with(context)
                             .load(post.getAuthor().getAvatarUrl())
@@ -1675,7 +1675,7 @@ public class PostAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
         public void bind(Post post, Context context, ActivityResultLauncher<Intent> launcher) {
             if (post.getAuthor() != null) {
-                if (tvAuthor != null) tvAuthor.setText(post.getAuthor().getFullName());
+                if (tvAuthor != null) tvAuthor.setText(post.getAuthor().getUsername());
                 if (imgAvatar != null && post.getAuthor().getAvatarUrl() != null) {
                     Glide.with(context)
                             .load(post.getAuthor().getAvatarUrl())

@@ -22,7 +22,7 @@
                 </LinearLayout>
 
                 <!-- Nút Bookmark (Top Right Icon) -->
-                <ImageButton android:id="@+id/btnBookmarkHeader" android:layout_width="40dp" android:layout_height="40dp" android:background="@drawable/bg_circle_white" android:contentDescription="@string/ui_da_luu" android:elevation="2dp" android:src="@drawable/ic_bookmark" app:tint="@color/panda_green"/>
+                <ImageButton android:id="@+id/btnBookmarkHeader" android:layout_width="40dp" android:layout_height="40dp" android:background="@drawable/bg_circle_white" android:contentDescription="@string/ui_da_luu" android:elevation="2dp" android:src="@drawable/ic_bookmark" app:tint="@color/panda_green" android:visibility="gone"/>
 
             </LinearLayout>
 
@@ -39,17 +39,23 @@
 
                 <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal">
 
-                    <!-- Chip 1: Tất cả (Selected) -->
-                    <TextView android:id="@+id/chipAll" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="8dp" android:background="@drawable/bg_chip_selected" android:clickable="true" android:focusable="true" android:gravity="center" android:paddingHorizontal="18dp" android:paddingVertical="9dp" android:text="@string/ui_tat_ca" android:textColor="@android:color/white" android:textSize="13sp" android:textStyle="bold"/>
+                    <TextView android:id="@+id/chipAll" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="8dp" android:background="@drawable/bg_button_green" android:clickable="true" android:focusable="true" android:paddingHorizontal="16dp" android:paddingVertical="9dp" android:text="Tất cả" android:textColor="#FFFFFF" android:textSize="13sp"/>
 
-                    <!-- Chip 2: Món chính -->
-                    <TextView android:id="@+id/chipMain" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="8dp" android:background="@drawable/bg_chip_normal" android:clickable="true" android:focusable="true" android:gravity="center" android:paddingHorizontal="18dp" android:paddingVertical="9dp" android:text="@string/ui_mon_chinh" android:textColor="@color/panda_green_dark" android:textSize="13sp" android:textStyle="bold"/>
+                    <TextView android:id="@+id/chipVegetarian" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="8dp" android:background="@drawable/bg_pill_white" android:clickable="true" android:focusable="true" android:paddingHorizontal="16dp" android:paddingVertical="9dp" android:text="Món chay" android:textColor="#193B1C" android:textSize="13sp"/>
 
-                    <!-- Chip 3: Nhanh gọn -->
-                    <TextView android:id="@+id/chipQuick" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="8dp" android:background="@drawable/bg_chip_normal" android:clickable="true" android:focusable="true" android:gravity="center" android:paddingHorizontal="18dp" android:paddingVertical="9dp" android:text="@string/ui_nhanh_gon" android:textColor="@color/panda_green_dark" android:textSize="13sp" android:textStyle="bold"/>
+                    <TextView android:id="@+id/chipAppetizer" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="8dp" android:background="@drawable/bg_pill_white" android:clickable="true" android:focusable="true" android:paddingHorizontal="16dp" android:paddingVertical="9dp" android:text="Món khai vị" android:textColor="#193B1C" android:textSize="13sp"/>
 
-                    <!-- Chip 4: Tráng miệng -->
-                    <TextView android:id="@+id/chipDessert" android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/bg_chip_normal" android:clickable="true" android:focusable="true" android:gravity="center" android:paddingHorizontal="18dp" android:paddingVertical="9dp" android:text="@string/ui_trang_mieng" android:textColor="@color/panda_green_dark" android:textSize="13sp" android:textStyle="bold"/>
+                    <TextView android:id="@+id/chipMain" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="8dp" android:background="@drawable/bg_pill_white" android:clickable="true" android:focusable="true" android:paddingHorizontal="16dp" android:paddingVertical="9dp" android:text="Món chính" android:textColor="#193B1C" android:textSize="13sp"/>
+
+                    <TextView android:id="@+id/chipSoup" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="8dp" android:background="@drawable/bg_pill_white" android:clickable="true" android:focusable="true" android:paddingHorizontal="16dp" android:paddingVertical="9dp" android:text="Món canh" android:textColor="#193B1C" android:textSize="13sp"/>
+
+                    <TextView android:id="@+id/chipVegetable" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="8dp" android:background="@drawable/bg_pill_white" android:clickable="true" android:focusable="true" android:paddingHorizontal="16dp" android:paddingVertical="9dp" android:text="Món rau" android:textColor="#193B1C" android:textSize="13sp"/>
+
+                    <TextView android:id="@+id/chipStarch" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="8dp" android:background="@drawable/bg_pill_white" android:clickable="true" android:focusable="true" android:paddingHorizontal="16dp" android:paddingVertical="9dp" android:text="Món tinh bột" android:textColor="#193B1C" android:textSize="13sp"/>
+
+                    <TextView android:id="@+id/chipDessert" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="8dp" android:background="@drawable/bg_pill_white" android:clickable="true" android:focusable="true" android:paddingHorizontal="16dp" android:paddingVertical="9dp" android:text="Món tráng miệng" android:textColor="#193B1C" android:textSize="13sp"/>
+
+                    <TextView android:id="@+id/chipBeverage" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="8dp" android:background="@drawable/bg_pill_white" android:clickable="true" android:focusable="true" android:paddingHorizontal="16dp" android:paddingVertical="9dp" android:text="Đồ uống" android:textColor="#193B1C" android:textSize="13sp"/>
 
                 </LinearLayout>
             </HorizontalScrollView>

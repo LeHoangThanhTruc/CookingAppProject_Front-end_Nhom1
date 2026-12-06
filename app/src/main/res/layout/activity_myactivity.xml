@@ -92,6 +92,19 @@
 
                     <ImageView android:id="@+id/ivFavoriteChevron" android:layout_width="20dp" android:layout_height="20dp" android:contentDescription="@string/ui_mo_rong" android:src="@drawable/ic_chevron_right" app:tint="@color/panda_gray"/>
                 </LinearLayout>
+<LinearLayout android:id="@+id/btnReviewedRecipes" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="?android:attr/selectableItemBackground" android:clickable="true" android:focusable="true" android:gravity="center_vertical" android:orientation="horizontal" android:paddingVertical="10dp" android:baselineAligned="false">
+
+                    <ImageView android:id="@+id/ivReviewedIcon" android:layout_width="44dp" android:layout_height="44dp" android:background="@drawable/bg_circle_cream" android:contentDescription="Công thức đã đánh giá" android:padding="10dp" android:src="@drawable/ic_star" app:tint="#D5A237"/>
+
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="14dp" android:layout_weight="1" android:orientation="vertical">
+
+                        <TextView android:id="@+id/tvReviewedTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Công thức đã đánh giá" android:textColor="@color/panda_green_dark" android:textSize="14sp" android:textStyle="bold"/>
+
+                        <TextView android:id="@+id/tvReviewedSubtitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="Đang tải" android:textColor="@color/panda_gray" android:textSize="12sp"/>
+                    </LinearLayout>
+
+                    <ImageView android:id="@+id/ivReviewedChevron" android:layout_width="20dp" android:layout_height="20dp" android:contentDescription="@string/ui_mo_rong" android:src="@drawable/ic_chevron_right" app:tint="@color/panda_gray"/>
+                </LinearLayout>
 
             </LinearLayout>
 

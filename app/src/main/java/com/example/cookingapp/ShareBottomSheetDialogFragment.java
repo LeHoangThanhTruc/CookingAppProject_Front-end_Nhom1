@@ -185,7 +185,7 @@ public class ShareBottomSheetDialogFragment extends BottomSheetDialogFragment {
             public void onResponse(Call<Profile> call, Response<Profile> response) {
                 if (response.isSuccessful() && response.body() != null && getContext() != null) {
                     Profile myProfile = response.body();
-                    tvMyName.setText(myProfile.getFullName());
+                    tvMyName.setText(myProfile.getUsername());
 
                     if (myProfile.getAvatarUrl() != null && !myProfile.getAvatarUrl().isEmpty()) {
                         Glide.with(getContext())

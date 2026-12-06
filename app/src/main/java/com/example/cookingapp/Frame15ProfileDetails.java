@@ -114,7 +114,7 @@ public class Frame15ProfileDetails extends AppCompatActivity {
                     return;
                 }
                 etUsername.setText(ProfileActivitySupport.valueOrFallback(
-                        profile.getFullName(),
+                        profile.getUsername(),
                         "Chưa cập nhật"
                 ));
                 etGmail.setText(profile.getEmail());

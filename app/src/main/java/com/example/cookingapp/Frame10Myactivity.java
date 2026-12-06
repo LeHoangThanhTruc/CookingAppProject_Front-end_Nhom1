@@ -41,14 +41,14 @@ public class Frame10Myactivity extends Activity {
         requests.clear();
         final int request = ++profileRequest;
         String token = SessionManager.getAccessToken(this);
-        int[] remaining = {4};
+        int[] remaining = {5};
         boolean[] failed = {false};
         android.widget.TextView subtitle = findViewById(R.id.tvSubtitle);
         subtitle.setText(R.string.ui_dang_cap_nhat_hoat_dong);
         subtitle.setOnClickListener(v -> loadProfile());
         ((android.widget.TextView)findViewById(R.id.tvUserName)).setText(R.string.ui_dang_tai_ho_so_2);
         ProfileImageLoader.load(findViewById(R.id.ivUserAvatar), null);
-        for (int id : new int[]{R.id.tvSavedSubtitle,R.id.tvCalendarSubtitle,R.id.tvFavoriteSubtitle})
+        for (int id : new int[]{R.id.tvSavedSubtitle,R.id.tvCalendarSubtitle,R.id.tvFavoriteSubtitle,R.id.tvReviewedSubtitle})
             ((android.widget.TextView)findViewById(id)).setText(R.string.ui_dang_tai);
         java.util.function.Consumer<Boolean> completed = ok -> {
             if (!current(request, token)) return;
@@ -58,7 +58,7 @@ public class Frame10Myactivity extends Activity {
         ProfileRepository.getInstance(this).getProfile(new ProfileRepository.ApiCallback<Profile>() {
             @Override public void onSuccess(Profile profile) {
                 if (!current(request, token)) return;
-                ((android.widget.TextView)findViewById(R.id.tvUserName)).setText(ProfileActivitySupport.valueOrFallback(profile.getFullName(), profile.getUsername()));
+                ((android.widget.TextView)findViewById(R.id.tvUserName)).setText(ProfileActivitySupport.valueOrFallback(profile.getUsername(), profile.getFullName()));
                 ProfileImageLoader.load(findViewById(R.id.ivUserAvatar), profile.getAvatarUrl());
                 completed.accept(true);
             }
@@ -70,11 +70,12 @@ public class Frame10Myactivity extends Activity {
             }
         });
         ApiService api = ApiClient.getAuthenticatedClient(this).create(ApiService.class);
-        count(api.getSavedRecipes(), R.id.tvSavedSubtitle, " công thức đã lưu", request, token, completed);
-        count(api.getFavoriteRecipes(), R.id.tvFavoriteSubtitle, " công thức yêu thích", request, token, completed);
+        count(api.getCatalogSavedRecipes(), R.id.tvSavedSubtitle, " công thức đã lưu", request, token, completed);
+        count(api.getCatalogFavoriteRecipes(), R.id.tvFavoriteSubtitle, " công thức yêu thích", request, token, completed);
+        count(api.getCatalogMyReviews(), R.id.tvReviewedSubtitle, " công thức đã đánh giá", request, token, completed);
         java.util.Calendar week = ScheduleDates.week(ScheduleDates.day(ScheduleDates.now()));
-        count(api.getSchedules(ScheduleDates.day(week), ScheduleDates.day(ScheduleDates.add(week, 6))), R.id.tvCalendarSubtitle,
-                " lịch nấu trong tuần này", request, token, completed);
+        count(api.getCatalogSchedule(ScheduleDates.day(week), ScheduleDates.day(ScheduleDates.add(week, 6))), R.id.tvCalendarSubtitle,
+                " buổi đã lên lịch trong tuần này", request, token, completed);
     }
     private <T> void count(retrofit2.Call<java.util.List<T>> call, int view, String label, int request, String token,
                            java.util.function.Consumer<Boolean> completed) {
@@ -101,6 +102,7 @@ public class Frame10Myactivity extends Activity {
     }
 
     private void initViews() {
+        findViewById(R.id.btnReviewedRecipes).setOnClickListener(v -> startActivity(new Intent(this, Frame11Dadanhgia.class)));
         btnBack = findViewById(R.id.btnBack);
         btnEditHeader = findViewById(R.id.btnEditHeader);
         btnSavedRecipes = findViewById(R.id.btnSavedRecipes);
@@ -126,7 +128,7 @@ public class Frame10Myactivity extends Activity {
 
         if (btnCookingCalendar != null) {
             btnCookingCalendar.setOnClickListener(v ->
-                    startActivity(new Intent(this, Frame13CookingSchedule.class))
+                    startActivity(new Intent(this, CatalogScheduleActivity.class))
             );
         }
 

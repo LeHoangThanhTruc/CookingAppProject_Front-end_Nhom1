@@ -267,7 +267,7 @@ public class Frame25MyProfileActivity extends AppCompatActivity implements OnCom
                 setOwnerActions(ownProfile);
                 if (ownProfile) {
                     displayedUserId = me.getId();
-                    render(me.getFullName(), me.getUsername(), me.getBio(), me.getAvatarUrl());
+                    render(me.getUsername(), me.getUsername(), me.getBio(), me.getAvatarUrl());
                     loadPosts(displayedUserId, request);
                 } else loadOtherProfile(requestedUserId, request);
             }
@@ -332,7 +332,7 @@ public class Frame25MyProfileActivity extends AppCompatActivity implements OnCom
                 displayedUserId = profile.id;
 
                 render(
-                        profile.full_name,
+                        profile.username,
                         profile.username,
                         profile.bio,
                         profile.avatar_url

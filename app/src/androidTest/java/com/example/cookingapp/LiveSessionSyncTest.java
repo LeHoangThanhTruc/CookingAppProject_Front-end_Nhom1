@@ -103,11 +103,11 @@ public class LiveSessionSyncTest extends LiveBackendTestSupport {
         SessionManager.saveAccessToken(context,a);seed(a);
         assertEquals(200,auth("/api/recipes/"+recipe,"PUT",recipeBody("ONLY_ME"),a).status);
         fault(username+"recipe","/api/recipes/"+recipe,"GET",3,0);
-        try(ActivityScenario<RecipeDetailActivity> scenario=ActivityScenario.launch(RecipeDetailActivity.createIntent(context,recipe))){
+        try(ActivityScenario<CatalogRecipeDetailActivity> scenario=ActivityScenario.launch(CatalogRecipeDetailActivity.createIntent(context,recipe))){
             fired(username+"recipe");SessionManager.saveAccessToken(context,b);Thread.sleep(3500);
-            RecipeDetailActivity detail=screen(RecipeDetailActivity.class);
+            CatalogRecipeDetailActivity detail=screen(CatalogRecipeDetailActivity.class);
             main(()->assertEquals(View.GONE,detail.findViewById(R.id.recipeOverviewCard).getVisibility()));
-            scenario.recreate();RecipeDetailActivity refreshed=screen(RecipeDetailActivity.class);
+            scenario.recreate();CatalogRecipeDetailActivity refreshed=screen(CatalogRecipeDetailActivity.class);
             waitFor(()->!value(refreshed,R.id.recipeDetailStatus).startsWith("Đang tải"));
             main(()->assertEquals(View.GONE,refreshed.findViewById(R.id.recipeOverviewCard).getVisibility()));
         }

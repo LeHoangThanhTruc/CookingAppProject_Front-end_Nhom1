@@ -52,7 +52,7 @@ public class CommentAdapter extends RecyclerView.Adapter<CommentAdapter.CommentV
         Comment cmt = commentList.get(position);
 
         if (cmt.getAuthor() != null) {
-            holder.tvCmtAuthor.setText(cmt.getAuthor().getFullName());
+            holder.tvCmtAuthor.setText(cmt.getAuthor().getUsername());
             if (cmt.getAuthor().getAvatarUrl() != null) {
                 Glide.with(context).load(cmt.getAuthor().getAvatarUrl()).into(holder.imgCmtAvatar);
             }
@@ -111,7 +111,7 @@ public class CommentAdapter extends RecyclerView.Adapter<CommentAdapter.CommentV
         // Bấm nút "Trả lời"
         holder.btnReply.setOnClickListener(v -> {
             if (fragment != null && cmt.getAuthor() != null) {
-                fragment.startReplyMode(cmt.getCommentId(), cmt.getAuthor().getFullName());
+                fragment.startReplyMode(cmt.getCommentId(), cmt.getAuthor().getUsername());
             }
         });
 
@@ -150,7 +150,7 @@ public class CommentAdapter extends RecyclerView.Adapter<CommentAdapter.CommentV
                         TextView tvSubDislikeCount = replyView.findViewById(R.id.tvDislikeCount);
 
                         if (reply.getAuthor() != null) {
-                            tvAuthor.setText(reply.getAuthor().getFullName());
+                            tvAuthor.setText(reply.getAuthor().getUsername());
                             Glide.with(context).load(reply.getAuthor().getAvatarUrl()).into(imgAvatar);
                         }
 
@@ -190,7 +190,7 @@ public class CommentAdapter extends RecyclerView.Adapter<CommentAdapter.CommentV
 
                         btnSubReply.setOnClickListener(subV -> {
                             if (fragment != null && reply.getAuthor() != null) {
-                                fragment.startReplyMode(cmt.getCommentId(), reply.getAuthor().getFullName());
+                                fragment.startReplyMode(cmt.getCommentId(), reply.getAuthor().getUsername());
                             }
                         });
 

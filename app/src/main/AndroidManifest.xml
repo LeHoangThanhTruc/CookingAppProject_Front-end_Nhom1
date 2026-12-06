@@ -59,7 +59,7 @@
             android:theme="@style/Theme.GameCookingTutorial.ContentBackground"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".RecipeDetailActivity"
+            android:name=".CatalogRecipeDetailActivity"
             android:exported="false"
             android:theme="@style/Theme.GameCookingTutorial.ContentBackground"
             android:windowSoftInputMode="adjustResize" />
@@ -156,6 +156,9 @@
             android:name=".FriendRequestsActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".CatalogReviewActivity" android:exported="false" android:theme="@style/Theme.GameCookingTutorial.ContentBackground" android:windowSoftInputMode="adjustResize" />
+    <activity android:name=".CatalogScheduleActivity" android:exported="false" />
+    <activity android:name=".LegacySavedPickerActivity" android:exported="false" />
     </application>
 
 </manifest>

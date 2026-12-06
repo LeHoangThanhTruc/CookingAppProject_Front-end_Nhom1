@@ -34,14 +34,14 @@ public class ScheduleEditorActivity extends AppCompatActivity {
     private final ActivityResultLauncher<Intent> picker = registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
         picking = false;
         if (result.getResultCode() == RESULT_OK && result.getData() != null) {
-            recipeId = result.getData().getIntExtra(RecipeDetailActivity.RECIPE_ID, -1);
+            recipeId = result.getData().getIntExtra("CATALOG_RECIPE_ID", -1);
             recipeTitle = result.getData().getStringExtra("RECIPE_TITLE");
             render();
         } else if (recipeId <= 0) finish();
     });
     public static Intent create(Context context, String date, String meal, int recipe, String title) {
         return new Intent(context, ScheduleEditorActivity.class).putExtra(DATE, date).putExtra(MEAL, meal)
-                .putExtra(RecipeDetailActivity.RECIPE_ID, recipe).putExtra("RECIPE_TITLE", title);
+                .putExtra("CATALOG_RECIPE_ID", recipe).putExtra("RECIPE_TITLE", title);
     }
     public static Intent edit(Context context, int id) { return new Intent(context, ScheduleEditorActivity.class).putExtra(SCHEDULE_ID, id); }
     @Override protected void onCreate(Bundle state) {
@@ -61,7 +61,7 @@ public class ScheduleEditorActivity extends AppCompatActivity {
         date = getIntent().getStringExtra(DATE);
         if (date == null) date = ScheduleDates.day(ScheduleDates.now());
         endDate = date;
-        recipeId = getIntent().getIntExtra(RecipeDetailActivity.RECIPE_ID, -1);
+        recipeId = getIntent().getIntExtra("CATALOG_RECIPE_ID", -1);
         recipeTitle = getIntent().getStringExtra("RECIPE_TITLE");
         String selectedMeal = getIntent().getStringExtra(MEAL);
         for (int i = 0; i < 3; i++) if (ScheduleDates.MEALS[i].equals(selectedMeal)) meal.setSelection(i + 1);
@@ -109,7 +109,7 @@ public class ScheduleEditorActivity extends AppCompatActivity {
         findViewById(R.id.scheduleEditorSave).setEnabled(loaded && !busy);
         ((TextView)findViewById(R.id.scheduleEditorSave)).setText(uncertain ? "Kiểm tra kết quả" : busy ? "Đang xử lý..." : "Lưu lịch");
     }
-    private void pick() { if (busy) return; picking = true; picker.launch(new Intent(this, Frame14SavedList.class).putExtra("PICK_RECIPE", true)); }
+    private void pick() { if (busy) return; picking = true; picker.launch(new Intent(this, LegacySavedPickerActivity.class).putExtra("PICK_RECIPE", true)); }
     private void chooseDate() {
         Calendar day = ScheduleDates.day(date);
         new DatePickerDialog(this, (v, year, month, dayOfMonth) -> {

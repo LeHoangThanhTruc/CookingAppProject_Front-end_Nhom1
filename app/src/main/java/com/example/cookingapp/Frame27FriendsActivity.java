@@ -427,8 +427,8 @@ public class Frame27FriendsActivity extends AppCompatActivity {
 
         String friendName =
                 ProfileActivitySupport.valueOrFallback(
-                        friend.full_name,
-                        friend.username
+                        friend.username,
+                        friend.full_name
                 );
 
         AlertDialog dialog =

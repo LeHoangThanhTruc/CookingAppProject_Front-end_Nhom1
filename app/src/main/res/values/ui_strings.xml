@@ -5,7 +5,7 @@
     <string name="ui_cap_nhat_ten_hien_thi_cua_ban">Cập nhật tên hiển thị của bạn</string>
     <string name="ui_ten_hien_thi_moi">Tên hiển thị mới</string>
     <string name="ui_nhap_ten_hien_thi_moi">Nhập tên hiển thị mới…</string>
-    <string name="ui_ten_hien_thi_nen_tu_3_den_30_ky_tu_va_co_the_chua_khoan">Tên hiển thị nên từ 3 đến 30 ký tự và có thể chứa khoảng trắng.</string>
+    <string name="ui_ten_hien_thi_nen_tu_3_den_30_ky_tu_va_co_the_chua_khoan">Tên hiển thị dài 3-50 ký tự, chỉ gồm chữ không dấu, số, dấu gạch dưới (_) và dấu chấm (.), không có khoảng trắng.</string>
     <string name="ui_luu_thay_doi">Lưu thay đổi</string>
     <string name="ui_thay_doi_email">Thay đổi email</string>
     <string name="ui_email">Email</string>

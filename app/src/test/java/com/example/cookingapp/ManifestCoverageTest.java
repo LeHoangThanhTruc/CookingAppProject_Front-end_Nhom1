@@ -13,7 +13,7 @@ import org.junit.Test;
 public class ManifestCoverageTest {
     private static final String[] ACTIVITIES = {
             "WelcomeActivity", "LoginActivity", "RegisterActivity", "ForgotPasswordActivity",
-            "ResetPasswordActivity", "ManHinhChinhActivity", "SearchActivity", "RecipeDetailActivity",
+            "ResetPasswordActivity", "ManHinhChinhActivity", "SearchActivity", "CatalogRecipeDetailActivity",
             "ReviewActivity", "MainActivity", "PlaceholderActivity", "Frame7SettingActivity",
             "Frame10Myactivity", "Frame11Dadanhgia",
             "Frame12FavoritesList", "Frame13CookingSchedule", "Frame14SavedList", "Frame15ProfileDetails",

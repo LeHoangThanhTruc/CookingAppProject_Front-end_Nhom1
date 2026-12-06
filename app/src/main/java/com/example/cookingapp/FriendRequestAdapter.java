@@ -96,8 +96,8 @@ public class FriendRequestAdapter extends
         // Hiển thị họ tên và username
         holder.name.setText(
                 ProfileActivitySupport.valueOrFallback(
-                        item.full_name,
-                        item.username
+                        item.username,
+                        item.full_name
                 )
         );
 

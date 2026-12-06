@@ -1,0 +1,115 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" android:scrollbars="none" android:background="@drawable/background1">
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingStart="@dimen/main_screen_padding_horizontal" android:paddingEnd="@dimen/main_screen_padding_horizontal" android:paddingTop="16dp" android:paddingBottom="24dp" android:id="@+id/recipeDetailContent">
+    <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+      <ImageView android:id="@+id/btnBack" android:layout_width="40dp" android:layout_height="40dp" android:layout_alignParentStart="true" android:layout_centerVertical="true" android:background="@drawable/bg_pill_white" android:clickable="true" android:contentDescription="Quay lại" android:focusable="true" android:padding="10dp" android:src="@drawable/vector_back" />
+      <LinearLayout
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_toEndOf="@id/btnBack"
+          android:layout_alignParentEnd="true"
+          android:layout_centerVertical="true"
+          android:layout_marginStart="12dp"
+          android:gravity="start|center_vertical"
+          android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/recipeDetailHeading"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Chi tiết công thức"
+            android:textColor="#193B1C"
+            android:textSize="25sp"
+            android:textStyle="bold" />
+
+      </LinearLayout>
+    </RelativeLayout>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="16dp" android:textColor="@color/panda_green_dark" android:text="@string/ui_dang_tai_cong_thuc" android:id="@+id/recipeDetailStatus" />
+    <Button android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ui_thu_lai" android:visibility="gone" android:id="@+id/recipeDetailRetry" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:background="@drawable/bg_pill_white" android:orientation="vertical" android:padding="14dp" android:id="@+id/recipeOverviewCard" android:visibility="gone">
+      <RelativeLayout android:layout_width="match_parent" android:layout_height="200dp">
+        <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:contentDescription="Ảnh món ăn" android:scaleType="centerCrop" android:src="@drawable/ic_bookmark" android:id="@+id/recipeDetailImage" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_alignParentStart="true" android:layout_alignParentBottom="true" android:layout_margin="10dp" android:background="#80000000" android:paddingHorizontal="10dp" android:paddingVertical="4dp" android:text="" android:textColor="#FFFFFF" android:textSize="12sp" android:id="@+id/recipeDetailCategory" android:layout_toStartOf="@id/btnSaveRecipe" android:maxLines="2" android:ellipsize="end" />
+        <ImageView android:id="@+id/btnSaveRecipe" android:layout_width="36dp" android:layout_height="36dp" android:layout_alignParentTop="true" android:layout_alignParentEnd="true" android:layout_margin="10dp" android:background="@drawable/bg_pill_white" android:clickable="true" android:contentDescription="@null" android:focusable="true" android:padding="9dp" android:src="@drawable/save_icon" />
+      </RelativeLayout>
+      <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_alignParentStart="true" android:text="" android:textColor="#193B1C" android:textSize="20sp" android:textStyle="bold" android:id="@+id/recipeDetailTitle" android:layout_toStartOf="@id/recipeDetailRating" android:maxLines="2" android:ellipsize="end" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:drawablePadding="4dp" android:text="" android:textColor="#193B1C" android:textSize="15sp" android:textStyle="bold" app:drawableStartCompat="@drawable/star" android:id="@+id/recipeDetailRating" />
+      </RelativeLayout>
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:baselineAligned="false" android:gravity="center_vertical" android:orientation="horizontal">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:drawablePadding="4dp" android:text="" android:textColor="#718096" android:textSize="13sp" app:drawableStartCompat="@drawable/clock" android:id="@+id/recipeDetailTime" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="14dp" android:drawablePadding="4dp" android:text="" android:textColor="#718096" android:textSize="13sp" app:drawableStartCompat="@drawable/flame" android:id="@+id/recipeDetailDifficulty" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="14dp" android:drawablePadding="4dp" android:text="" android:textColor="#718096" android:textSize="13sp" app:drawableStartCompat="@drawable/users" android:id="@+id/recipeDetailServings" />
+      </LinearLayout>
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:background="#F0F7F0" android:orientation="vertical" android:padding="12dp">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/recipe_overview_title" android:textColor="#193B1C" android:textSize="14sp" android:textStyle="bold" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:lineSpacingExtra="2dp" android:text="" android:textColor="#4A704D" android:textSize="13sp" android:id="@+id/recipeDetailOverview" />
+      </LinearLayout>
+      <Button android:id="@+id/btnCatalogFavorite" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="♡ Yêu thích" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:background="@drawable/bg_pill_white" android:orientation="vertical" android:padding="14dp" android:id="@+id/recipeInstructionsCard" android:visibility="gone">
+      <RelativeLayout android:id="@+id/layoutInstructionHeader" android:layout_width="match_parent" android:layout_height="wrap_content" android:clickable="true" android:focusable="true">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_alignParentStart="true" android:layout_centerVertical="true" android:text="@string/recipe_instruction_title" android:textColor="#193B1C" android:textSize="16sp" android:textStyle="bold" android:layout_toStartOf="@id/imgInstructionChevron" android:maxLines="2" android:ellipsize="end" />
+        <ImageView android:id="@+id/imgInstructionChevron" android:layout_width="32dp" android:layout_height="32dp" android:layout_alignParentEnd="true" android:layout_centerVertical="true" android:contentDescription="@null" android:src="@drawable/chevron_up" />
+      </RelativeLayout>
+      <LinearLayout android:id="@+id/layoutInstructionContent" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:orientation="vertical" android:visibility="visible">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:background="#F0F7F0" android:orientation="vertical" android:padding="12dp">
+          <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_alignParentStart="true" android:layout_centerVertical="true" android:text="@string/recipe_ingredients_title" android:textColor="#193B1C" android:textSize="15sp" android:textStyle="bold" android:layout_toStartOf="@id/recipeIngredientServings" android:maxLines="2" android:ellipsize="end" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:layout_centerVertical="true" android:background="@drawable/bg_pill_white" android:paddingHorizontal="10dp" android:paddingVertical="4dp" android:text="" android:textColor="#2D7A32" android:textSize="12sp" android:textStyle="bold" android:id="@+id/recipeIngredientServings" />
+          </RelativeLayout>
+          <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="4dp" android:lineSpacingExtra="2dp" android:text="" android:textColor="#2D3748" android:textSize="13sp" android:id="@+id/recipeIngredientText" />
+          </LinearLayout>
+          <LinearLayout android:id="@+id/catalogIngredientMedia" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginTop="10dp" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:id="@+id/recipeSteps" />
+      </LinearLayout>
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:background="@drawable/bg_pill_white" android:orientation="vertical" android:padding="14dp" android:id="@+id/recipeReviewsCard" android:visibility="gone">
+      <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/recipe_rating_section_title" android:textColor="#193B1C" android:textSize="16sp" android:textStyle="bold" app:drawableEndCompat="@drawable/label_panda_green_icon_20dp_20dp" android:drawablePadding="6dp" android:layout_alignParentStart="true" android:layout_centerVertical="true" android:gravity="center_vertical" android:layout_toStartOf="@id/recipeReviewCount" android:maxLines="2" android:ellipsize="end" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:layout_centerVertical="true" android:text="" android:textColor="#2D7A32" android:textSize="13sp" android:textStyle="bold" android:id="@+id/recipeReviewCount" />
+      </RelativeLayout>
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:background="#F0F7F0" android:orientation="vertical" android:padding="12dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:baselineAligned="false">
+          <TextView android:layout_width="42dp" android:layout_height="wrap_content" android:text="@string/ui_5_sao" android:textColor="#193B1C" android:textSize="13sp" android:textStyle="bold" />
+          <RatingBar style="?android:attr/ratingBarStyleSmall" android:layout_width="wrap_content" android:layout_height="wrap_content" android:numStars="5" android:rating="5" android:stepSize="1" android:isIndicator="true" android:importantForAccessibility="no" />
+          <ProgressBar style="?android:attr/progressBarStyleHorizontal" android:layout_width="0dp" android:layout_height="8dp" android:layout_marginStart="8dp" android:layout_marginEnd="8dp" android:layout_weight="1" android:max="100" android:progress="0" android:id="@+id/catalogRatingProgress5" android:progressTint="#2D7A32" />
+          <TextView android:layout_width="28dp" android:layout_height="wrap_content" android:gravity="end" android:text="@string/ui_0" android:textColor="#193B1C" android:textSize="13sp" android:textStyle="bold" android:id="@+id/recipeRatingCount5" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:gravity="center_vertical" android:orientation="horizontal" android:baselineAligned="false">
+          <TextView android:layout_width="42dp" android:layout_height="wrap_content" android:text="@string/ui_4_sao" android:textColor="#193B1C" android:textSize="13sp" android:textStyle="bold" />
+          <RatingBar style="?android:attr/ratingBarStyleSmall" android:layout_width="wrap_content" android:layout_height="wrap_content" android:numStars="4" android:rating="4" android:stepSize="1" android:isIndicator="true" android:importantForAccessibility="no" />
+          <ProgressBar style="?android:attr/progressBarStyleHorizontal" android:layout_width="0dp" android:layout_height="8dp" android:layout_marginStart="8dp" android:layout_marginEnd="8dp" android:layout_weight="1" android:max="100" android:progress="0" android:id="@+id/catalogRatingProgress4" android:progressTint="#2D7A32" />
+          <TextView android:layout_width="28dp" android:layout_height="wrap_content" android:gravity="end" android:text="@string/ui_0" android:textColor="#718096" android:textSize="13sp" android:id="@+id/recipeRatingCount4" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:gravity="center_vertical" android:orientation="horizontal" android:baselineAligned="false">
+          <TextView android:layout_width="42dp" android:layout_height="wrap_content" android:text="@string/ui_3_sao" android:textColor="#193B1C" android:textSize="13sp" android:textStyle="bold" />
+          <RatingBar style="?android:attr/ratingBarStyleSmall" android:layout_width="wrap_content" android:layout_height="wrap_content" android:numStars="3" android:rating="3" android:stepSize="1" android:isIndicator="true" android:importantForAccessibility="no" />
+          <ProgressBar style="?android:attr/progressBarStyleHorizontal" android:layout_width="0dp" android:layout_height="8dp" android:layout_marginStart="8dp" android:layout_marginEnd="8dp" android:layout_weight="1" android:max="100" android:progress="0" android:id="@+id/catalogRatingProgress3" android:progressTint="#2D7A32" />
+          <TextView android:layout_width="28dp" android:layout_height="wrap_content" android:gravity="end" android:text="@string/ui_0" android:textColor="#718096" android:textSize="13sp" android:id="@+id/recipeRatingCount3" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:gravity="center_vertical" android:orientation="horizontal" android:baselineAligned="false">
+          <TextView android:layout_width="42dp" android:layout_height="wrap_content" android:text="@string/ui_2_sao" android:textColor="#193B1C" android:textSize="13sp" android:textStyle="bold" />
+          <RatingBar style="?android:attr/ratingBarStyleSmall" android:layout_width="wrap_content" android:layout_height="wrap_content" android:numStars="2" android:rating="2" android:stepSize="1" android:isIndicator="true" android:importantForAccessibility="no" />
+          <ProgressBar style="?android:attr/progressBarStyleHorizontal" android:layout_width="0dp" android:layout_height="8dp" android:layout_marginStart="8dp" android:layout_marginEnd="8dp" android:layout_weight="1" android:max="100" android:progress="0" android:id="@+id/catalogRatingProgress2" android:progressTint="#2D7A32" />
+          <TextView android:layout_width="28dp" android:layout_height="wrap_content" android:gravity="end" android:text="@string/ui_0" android:textColor="#718096" android:textSize="13sp" android:id="@+id/recipeRatingCount2" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:gravity="center_vertical" android:orientation="horizontal" android:baselineAligned="false">
+          <TextView android:layout_width="42dp" android:layout_height="wrap_content" android:text="@string/ui_1_sao" android:textColor="#193B1C" android:textSize="13sp" android:textStyle="bold" />
+          <RatingBar style="?android:attr/ratingBarStyleSmall" android:layout_width="wrap_content" android:layout_height="wrap_content" android:numStars="1" android:rating="1" android:stepSize="1" android:isIndicator="true" android:importantForAccessibility="no" />
+          <ProgressBar style="?android:attr/progressBarStyleHorizontal" android:layout_width="0dp" android:layout_height="8dp" android:layout_marginStart="8dp" android:layout_marginEnd="8dp" android:layout_weight="1" android:max="100" android:progress="0" android:id="@+id/catalogRatingProgress1" android:progressTint="#2D7A32" />
+          <TextView android:layout_width="28dp" android:layout_height="wrap_content" android:gravity="end" android:text="@string/ui_0" android:textColor="#718096" android:textSize="13sp" android:id="@+id/recipeRatingCount1" />
+        </LinearLayout>
+      </LinearLayout>
+      <TextView android:id="@+id/recipeReviewFilter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:background="@drawable/bg_button_green" android:padding="12dp" android:text="Tất cả đánh giá ▾" android:textColor="#FFFFFF" android:textSize="13sp" />
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:id="@+id/recipeReviews">
+        <TextView android:id="@+id/catalogReviewNotice" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:textColor="#4A704D" android:text="Xem, viết hoặc chỉnh sửa đánh giá của bạn." />
+      </LinearLayout>
+      <RelativeLayout android:id="@+id/btnWriteReview" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="16dp" android:background="@drawable/bg_button_green" android:clickable="true" android:focusable="true" android:visibility="gone">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/recipe_btn_write_review" android:textColor="#FFFFFF" android:textSize="15sp" android:textStyle="bold" app:drawableStartCompat="@drawable/label_pen_edit_20dp_20dp" android:drawablePadding="8dp" android:layout_centerInParent="true" android:gravity="center_vertical" />
+      </RelativeLayout>
+    </LinearLayout>
+  </LinearLayout>
+</ScrollView>

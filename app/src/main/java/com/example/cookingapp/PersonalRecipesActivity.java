@@ -30,9 +30,9 @@ public abstract class PersonalRecipesActivity extends androidx.appcompat.app.App
     private EditText search;
     private TextView status;
     private int filter = R.id.chipAll;
-    private final List<ApiService.RecipeResponse> recipes = new ArrayList<>();
+    private final List<ApiService.SearchRecipeItem> recipes = new ArrayList<>();
     private final Set<Integer> removing = new HashSet<>();
-    private Call<List<ApiService.RecipeResponse>> loading;
+    private Call<List<ApiService.SearchRecipeItem>> loading;
     private int generation;
     private String accountToken;
     private boolean loaded;
@@ -51,7 +51,7 @@ public abstract class PersonalRecipesActivity extends androidx.appcompat.app.App
         container = findViewById(R.id.recipeList);
         status = findViewById(R.id.recipeListStatus);
         search = findViewById(savedList() ? R.id.etSearchSaved : R.id.etSearchFavorite);
-        pickerMode = savedList() && getIntent().getBooleanExtra("PICK_RECIPE", false);
+        pickerMode = savedList() && getIntent().getBooleanExtra("CATALOG_PICK", false);
         chooseForSchedule = state != null && state.getBoolean("choose_for_schedule");
         if (state != null) filter = state.getInt("recipe_filter", R.id.chipAll);
         findViewById(R.id.btnBack).setOnClickListener(v -> handleBack());
@@ -61,9 +61,9 @@ public abstract class PersonalRecipesActivity extends androidx.appcompat.app.App
         findViewById(savedList() ? R.id.btnScheduleCooking : R.id.btnExploreMore).setOnClickListener(v -> {
             if (!savedList()) startActivity(new Intent(this, SearchActivity.class));
             else if (pickerMode) finish();
-            else { chooseForSchedule = !chooseForSchedule; render(); }
+            else startActivity(new Intent(this, CatalogScheduleActivity.class));
         });
-        for (int id : new int[]{R.id.chipAll, R.id.chipMain, R.id.chipQuick, R.id.chipDessert}) {
+        for (int id : new int[]{R.id.chipAll, R.id.chipVegetarian, R.id.chipAppetizer, R.id.chipMain, R.id.chipSoup, R.id.chipVegetable, R.id.chipStarch, R.id.chipDessert, R.id.chipBeverage}) {
             findViewById(id).setOnClickListener(v -> { filter = id; render(); });
         }
         search.addTextChangedListener(new TextWatcher() {
@@ -94,12 +94,6 @@ public abstract class PersonalRecipesActivity extends androidx.appcompat.app.App
         if (chooseForSchedule && !pickerMode) { chooseForSchedule = false; render(); }
         else finish();
     }
-    @Override protected void onActivityResult(int request, int result, Intent data) {
-        super.onActivityResult(request, result, data);
-        if (request != EDIT_SCHEDULE) return;
-        chooseForSchedule = false; render();
-        if (result == RESULT_OK && data != null) startActivity(Frame13CookingSchedule.createIntent(this, data.getStringExtra(ScheduleEditorActivity.DATE)));
-    }
     private boolean current(int request, String token) {
         return !isFinishing() && !isDestroyed() && request == generation && Objects.equals(token, SessionManager.getAccessToken(this));
     }
@@ -114,9 +108,9 @@ public abstract class PersonalRecipesActivity extends androidx.appcompat.app.App
             ((TextView)findViewById(R.id.tvSummaryTitle)).setText(R.string.ui_dang_tai_danh_sach);
             ((TextView)findViewById(R.id.tvSummaryDesc)).setText("");
         }
-        loading = savedList() ? api.getSavedRecipes() : api.getFavoriteRecipes();
-        loading.enqueue(new Callback<List<ApiService.RecipeResponse>>() {
-            @Override public void onResponse(Call<List<ApiService.RecipeResponse>> call, Response<List<ApiService.RecipeResponse>> response) {
+        loading = savedList() ? api.getCatalogSavedRecipes() : api.getCatalogFavoriteRecipes();
+        loading.enqueue(new Callback<List<ApiService.SearchRecipeItem>>() {
+            @Override public void onResponse(Call<List<ApiService.SearchRecipeItem>> call, Response<List<ApiService.SearchRecipeItem>> response) {
                 if (!current(request, token)) return;
                 if (!response.isSuccessful() || response.body() == null) {
                     message(ApiErrorUtils.message(response, "Không tải được danh sách"), true, false);
@@ -127,7 +121,7 @@ public abstract class PersonalRecipesActivity extends androidx.appcompat.app.App
                 loaded = true;
                 render();
             }
-            @Override public void onFailure(Call<List<ApiService.RecipeResponse>> call, Throwable error) {
+            @Override public void onFailure(Call<List<ApiService.SearchRecipeItem>> call, Throwable error) {
                 if (current(request, token) && !call.isCanceled()) message("Không thể kết nối máy chủ. Vui lòng thử lại.", true, false);
             }
         });
@@ -146,18 +140,23 @@ public abstract class PersonalRecipesActivity extends androidx.appcompat.app.App
         }
         container.removeAllViews();
         String query = search.getText().toString().trim().toLowerCase(Locale.ROOT);
-        for (int id : new int[]{R.id.chipAll, R.id.chipMain, R.id.chipQuick, R.id.chipDessert}) {
+        for (int id : new int[]{R.id.chipAll, R.id.chipVegetarian, R.id.chipAppetizer, R.id.chipMain, R.id.chipSoup, R.id.chipVegetable, R.id.chipStarch, R.id.chipDessert, R.id.chipBeverage}) {
             TextView chip = findViewById(id);
             chip.setSelected(id == filter);
-            chip.setBackgroundResource(id == filter ? R.drawable.bg_chip_selected : R.drawable.bg_chip_normal);
-            chip.setTextColor(getColor(id == filter ? android.R.color.white : R.color.panda_green_dark));
+            chip.setBackgroundResource(id == filter ? R.drawable.bg_button_green : R.drawable.bg_pill_white);
+            chip.setTextColor(android.graphics.Color.parseColor(id == filter ? "#FFFFFF" : "#193B1C"));
         }
         if (!loaded) return;
-        for (ApiService.RecipeResponse recipe : recipes) {
+        for (ApiService.SearchRecipeItem recipe : recipes) {
             if (!query.isEmpty() && (!recipe.available || !recipe.title.toLowerCase(Locale.ROOT).contains(query))) continue;
+            if (filter == R.id.chipVegetarian && !"VEGETARIAN".equals(recipe.category)) continue;
+            if (filter == R.id.chipAppetizer && !"APPETIZER".equals(recipe.category)) continue;
             if (filter == R.id.chipMain && !"MAIN".equals(recipe.category)) continue;
+            if (filter == R.id.chipSoup && !"SOUP".equals(recipe.category)) continue;
+            if (filter == R.id.chipVegetable && !"VEGETABLE".equals(recipe.category)) continue;
+            if (filter == R.id.chipStarch && !"STARCH".equals(recipe.category)) continue;
             if (filter == R.id.chipDessert && !"DESSERT".equals(recipe.category)) continue;
-            if (filter == R.id.chipQuick && !recipe.is_quick) continue;
+            if (filter == R.id.chipBeverage && !"BEVERAGE".equals(recipe.category)) continue;
             addCard(recipe);
         }
         if (container.getChildCount() == 0) message(recipes.isEmpty()
@@ -167,15 +166,15 @@ public abstract class PersonalRecipesActivity extends androidx.appcompat.app.App
         if (!savedList()) {
             UiText.set(((TextView)findViewById(R.id.tvSummaryTitle)), R.string.ui_1_s_cong_thuc_yeu_thich, recipes.size());
             int quick = 0;
-            for (ApiService.RecipeResponse recipe : recipes) if (recipe.available && recipe.is_quick) quick++;
+            for (ApiService.SearchRecipeItem recipe : recipes) if (recipe.available && recipe.is_quick) quick++;
             UiText.set(((TextView)findViewById(R.id.tvSummaryDesc)), R.string.ui_1_s_mon_co_thoi_gian_nau_toi_da_30_phut, quick);
         }
     }
-    private void addCard(ApiService.RecipeResponse recipe) {
+    private void addCard(ApiService.SearchRecipeItem recipe) {
         View card = getLayoutInflater().inflate(R.layout.item_personal_recipe, container, false);
-        card.setTag(recipe.id);
+        card.setTag(recipe.recipe_id);
         ((TextView)card.findViewById(R.id.listRecipeTitle)).setText(recipe.title);
-        ((TextView)card.findViewById(R.id.listRecipeCategory)).setText(recipe.available ? category(recipe.category) : "Không còn khả dụng");
+        ((TextView)card.findViewById(R.id.listRecipeCategory)).setText(recipe.available ? recipe.category_name : "Không còn khả dụng");
         ((TextView)card.findViewById(R.id.listRecipeDetails)).setText(recipe.available ? details(recipe) : "");
         ((TextView)card.findViewById(R.id.listRecipeRating)).setText(recipe.available ? rating(recipe) : "—");
         ImageView image = card.findViewById(R.id.listRecipeImage);
@@ -184,7 +183,7 @@ public abstract class PersonalRecipesActivity extends androidx.appcompat.app.App
         ImageButton remove = card.findViewById(R.id.listRecipeRemove);
         remove.setImageResource(savedList() ? R.drawable.ic_bookmark : R.drawable.ic_heart);
         remove.setContentDescription((savedList() ? "Bỏ lưu " : "Bỏ yêu thích ") + recipe.title);
-        remove.setEnabled(!removing.contains(recipe.id));
+        remove.setEnabled(!removing.contains(recipe.recipe_id));
         remove.setVisibility(pickerMode || chooseForSchedule ? View.GONE : View.VISIBLE);
         remove.setOnClickListener(v -> remove(recipe));
         card.setOnClickListener(recipe.available ? v -> openRecipe(recipe) : null);
@@ -192,37 +191,38 @@ public abstract class PersonalRecipesActivity extends androidx.appcompat.app.App
         card.setContentDescription(recipe.available ? "Mở công thức " + recipe.title : recipe.title);
         container.addView(card);
     }
-    private void openRecipe(ApiService.RecipeResponse recipe) {
+    private void openRecipe(ApiService.SearchRecipeItem recipe) {
         if (pickerMode) {
-            setResult(RESULT_OK, new Intent().putExtra(RecipeDetailActivity.RECIPE_ID, recipe.id).putExtra("RECIPE_TITLE", recipe.title));
-            finish();
-        } else if (chooseForSchedule) startActivityForResult(ScheduleEditorActivity.create(this, ScheduleDates.day(ScheduleDates.now()), null, recipe.id, recipe.title), EDIT_SCHEDULE);
-        else startActivity(RecipeDetailActivity.createIntent(this, recipe.id));
+            setResult(RESULT_OK,new Intent().putExtra("CATALOG_PICK_ID",recipe.recipe_id)); finish();
+        } else startActivity(CatalogRecipeDetailActivity.createIntent(this,recipe.recipe_id));
     }
-    private void remove(ApiService.RecipeResponse recipe) {
-        if (!removing.add(recipe.id)) return;
+
+    private void remove(ApiService.SearchRecipeItem recipe) {
+        if (!removing.add(recipe.recipe_id)) return;
         render();
         String token = accountToken;
-        Call<ApiService.ToggleResponse> call = savedList() ? api.toggleSaved(recipe.id) : api.toggleFavorite(recipe.id);
+        Call<ApiService.ToggleResponse> call = savedList() ? api.toggleCatalogSaved(recipe.recipe_id) : api.toggleCatalogFavorite(recipe.recipe_id);
         call.enqueue(new Callback<ApiService.ToggleResponse>() {
             @Override public void onResponse(Call<ApiService.ToggleResponse> ignored, Response<ApiService.ToggleResponse> response) {
-                removing.remove(recipe.id);
+                removing.remove(recipe.recipe_id);
                 if (isFinishing() || isDestroyed() || !Objects.equals(token, SessionManager.getAccessToken(PersonalRecipesActivity.this))) return;
                 if (response.isSuccessful() && response.body() != null && !response.body().active) recipes.remove(recipe);
                 else if (!response.isSuccessful()) Toast.makeText(PersonalRecipesActivity.this, ApiErrorUtils.message(response, "Không thể cập nhật danh sách"), Toast.LENGTH_LONG).show();
                 load();
             }
             @Override public void onFailure(Call<ApiService.ToggleResponse> ignored, Throwable error) {
-                removing.remove(recipe.id);
+                removing.remove(recipe.recipe_id);
                 if (isFinishing() || isDestroyed() || !Objects.equals(token, SessionManager.getAccessToken(PersonalRecipesActivity.this))) return;
                 Toast.makeText(PersonalRecipesActivity.this, "Chưa xác nhận được kết quả. Đang tải lại danh sách.", Toast.LENGTH_LONG).show();
                 load();
             }
         });
     }
+    static String rating(ApiService.RecipeResponse recipe) { return LegacyPersonalRecipesActivity.rating(recipe); }
+    static String details(ApiService.RecipeResponse recipe) { return LegacyPersonalRecipesActivity.details(recipe); }
     static String category(String value) { return "MAIN".equals(value) ? "Món chính" : "DESSERT".equals(value) ? "Tráng miệng" : "Món khác"; }
-    static String rating(ApiService.RecipeResponse recipe) { return recipe.average_rating == null ? "Chưa có đánh giá" : String.format(Locale.getDefault(), "%.1f (%d)", recipe.average_rating, recipe.review_count); }
-    static String details(ApiService.RecipeResponse recipe) {
+    static String rating(ApiService.SearchRecipeItem recipe) { return recipe.average_rating == null ? "Chưa có đánh giá" : String.format(Locale.getDefault(), "%.1f (%d)", recipe.average_rating, recipe.review_count); }
+    static String details(ApiService.SearchRecipeItem recipe) {
         return (recipe.cooking_time > 0 ? recipe.cooking_time + " phút • " : "")
                 + (recipe.difficulty == null ? "" : recipe.difficulty)
                 + (recipe.servings > 0 ? " • " + recipe.servings + " người" : "");

@@ -1,184 +1,459 @@
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" android:scrollbars="none" android:background="@drawable/background1">
+<?xml version="1.0" encoding="utf-8"?>
 
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingStart="@dimen/main_screen_padding_horizontal" android:paddingEnd="@dimen/main_screen_padding_horizontal" android:paddingTop="16dp" android:paddingBottom="24dp">
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/background1"
+    android:fillViewport="true"
+    android:scrollbars="none">
 
-            <!-- ================= TOP HEADER (TIÊU ĐỀ + NÚT HOME) ================= -->
-            <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
 
-                <TextView android:id="@+id/tvSearchTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_alignParentStart="true" android:layout_centerVertical="true" android:text="@string/search_title" android:textColor="#193B1C" android:textSize="30sp" android:textStyle="bold" android:layout_toStartOf="@id/btnHome" android:maxLines="2" android:ellipsize="end"/>
+        <!-- HEADER -->
 
-                <ImageView android:id="@+id/btnHome" android:layout_width="60dp" android:layout_height="60dp" android:layout_alignParentEnd="true" android:layout_centerVertical="true" android:clickable="true" android:contentDescription="@null" android:focusable="true" android:padding="10dp" android:src="@drawable/home_in_circle"/>
-            </RelativeLayout>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
 
-            <!-- ================= Ô NHẬP TÌM KIẾM (CÓ TÍNH NĂNG SCROLL CHỮ LÊN XUỐNG) ================= -->
-            <RelativeLayout android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="12dp" android:background="@drawable/bg_pill_white" android:paddingHorizontal="14dp">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Tìm kiếm"
+                    android:textColor="#718675"
+                    android:textSize="13sp"/>
 
-                <ImageView android:id="@+id/iconSearch" android:layout_width="match_parent" android:layout_height="20dp" android:layout_alignParentStart="true" android:layout_centerVertical="true" android:contentDescription="@null" android:src="@drawable/icon_kinhlup_mini" android:layout_toStartOf="@id/btnToggleFilter"/>
+                <TextView
+                    android:id="@+id/tvSearchTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Công thức nấu ăn"
+                    android:textColor="#193B1C"
+                    android:textSize="25sp"
+                    android:textStyle="bold"/>
 
-                <ImageView android:id="@+id/btnToggleFilter" android:layout_width="22dp" android:layout_height="22dp" android:layout_alignParentEnd="true" android:layout_centerVertical="true" android:clickable="true" android:contentDescription="@null" android:focusable="true" android:src="@drawable/sliders"/>
-
-                <EditText android:id="@+id/edtSearchQuery" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="center_vertical" android:autofillHints="name" android:background="@null" android:hint="@string/search_hint" android:inputType="textMultiLine" android:maxLines="3" android:paddingHorizontal="10dp" android:textColor="#193B1C" android:textColorHint="#9EAFA0" android:textSize="14sp" android:importantForAutofill="no" android:layout_toStartOf="@id/btnToggleFilter" android:layout_toEndOf="@id/iconSearch"/>
-                </RelativeLayout>
-
-
-            <!-- ================= THANH LỌC LOẠI ĐỐI TƯỢNG (HORIZONTAL SCROLL) ================= -->
-            <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:scrollbars="none">
-
-                <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:baselineAligned="false" android:orientation="horizontal">
-
-                    <TextView android:id="@+id/btnTypeAll" android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/bg_button_green" android:paddingHorizontal="16dp" android:paddingVertical="8dp" android:text="@string/search_type_all" android:textColor="#FFFFFF" android:textSize="13sp" android:textStyle="bold"/>
-
-                    <TextView android:id="@+id/btnTypeDishes" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:background="@drawable/bg_pill_white" android:paddingHorizontal="16dp" android:paddingVertical="8dp" android:text="@string/search_type_dishes" android:textColor="#193B1C" android:textSize="13sp" android:textStyle="bold"/>
-
-                    <TextView android:id="@+id/btnTypeUsers" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:background="@drawable/bg_pill_white" android:paddingHorizontal="16dp" android:paddingVertical="8dp" android:text="@string/search_type_users" android:textColor="#193B1C" android:textSize="13sp" android:textStyle="bold"/>
-
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:background="@drawable/bg_pill_white" android:paddingHorizontal="16dp" android:paddingVertical="8dp" android:text="@string/search_cat_savory" android:textColor="#193B1C" android:textSize="13sp"/>
-
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:background="@drawable/bg_pill_white" android:paddingHorizontal="16dp" android:paddingVertical="8dp" android:text="@string/search_cat_vegetarian" android:textColor="#193B1C" android:textSize="13sp"/>
-                </LinearLayout>
-            </HorizontalScrollView>
-
-
-            <!-- ================= KHU VỰC BỘ LỌC NÂNG CAO ================= -->
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:orientation="vertical">
-
-                <!-- Header Bộ lọc nâng cao + Chevron -->
-                <!-- Keep separately bound icon/count IDs: adapters update their state independently. --><LinearLayout android:id="@+id/layoutAdvancedHeader" android:layout_width="wrap_content" android:layout_height="wrap_content" android:clickable="true" android:focusable="true" android:gravity="center_vertical" android:orientation="horizontal" tools:ignore="UseCompoundDrawables">
-
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/search_filter_advanced" android:textColor="#193B1C" android:textSize="16sp" android:textStyle="bold"/>
-
-                    <ImageView android:id="@+id/imgChevron" android:layout_width="18dp" android:layout_height="18dp" android:layout_marginStart="6dp" android:contentDescription="@null" android:src="@drawable/chevron_down"/>
-                </LinearLayout>
-
-                <!-- CARD BỘ LỌC NÂNG CAO -->
-                <androidx.core.widget.NestedScrollView android:id="@+id/cardAdvancedFilter" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:background="@drawable/bg_pill_white" android:maxHeight="260dp" android:padding="14dp">
-
-                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
-
-                        <!-- 1. Nguyên liệu loại trừ -->
-                        <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content">
-
-                            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_alignParentStart="true" android:layout_centerVertical="true" android:text="@string/search_filter_exclude" android:textColor="#193B1C" android:textSize="13sp" android:textStyle="bold" android:layout_toStartOf="@id/lint_activity_search_67" android:maxLines="2" android:ellipsize="end"/>
-
-                            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:baselineAligned="false" android:orientation="horizontal" android:id="@+id/lint_activity_search_67">
-
-                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="#F0F7F0" android:drawablePadding="4dp" android:paddingHorizontal="10dp" android:paddingVertical="4dp" android:text="@string/search_filter_seafood" android:textColor="#2D7A32" android:textSize="12sp" app:drawableEndCompat="@drawable/x"/>
-
-                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:background="#F0F7F0" android:drawablePadding="4dp" android:paddingHorizontal="10dp" android:paddingVertical="4dp" android:text="@string/search_filter_water_spinach" android:textColor="#2D7A32" android:textSize="12sp" app:drawableEndCompat="@drawable/x"/>
-                            </LinearLayout>
-                        </RelativeLayout>
-
-                        <!-- 2. Mức sao đánh giá -->
-                        <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp">
-
-                            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_alignParentStart="true" android:layout_centerVertical="true" android:text="@string/search_filter_rating" android:textColor="#193B1C" android:textSize="13sp" android:textStyle="bold" android:layout_toStartOf="@id/lint_activity_search_80" android:maxLines="2" android:ellipsize="end"/>
-
-                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:background="#F0F7F0" android:drawablePadding="4dp" android:paddingHorizontal="10dp" android:paddingVertical="4dp" android:text="@string/search_filter_rating_val" android:textColor="#2D7A32" android:textSize="12sp" app:drawableEndCompat="@drawable/x" app:drawableStartCompat="@drawable/star" android:id="@+id/lint_activity_search_80"/>
-                        </RelativeLayout>
-
-                        <!-- 3. Độ phức tạp -->
-                        <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp">
-
-                            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_alignParentStart="true" android:layout_centerVertical="true" android:text="@string/search_filter_difficulty" android:textColor="#193B1C" android:textSize="13sp" android:textStyle="bold" android:layout_toStartOf="@id/lint_activity_search_88" android:maxLines="2" android:ellipsize="end"/>
-
-                            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:baselineAligned="false" android:orientation="horizontal" android:id="@+id/lint_activity_search_88">
-
-                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="#F0F7F0" android:drawablePadding="4dp" android:paddingHorizontal="10dp" android:paddingVertical="4dp" android:text="@string/search_filter_easy" android:textColor="#2D7A32" android:textSize="12sp" app:drawableEndCompat="@drawable/x"/>
-
-                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:background="#F0F7F0" android:drawablePadding="4dp" android:paddingHorizontal="10dp" android:paddingVertical="4dp" android:text="@string/search_filter_medium" android:textColor="#2D7A32" android:textSize="12sp" app:drawableEndCompat="@drawable/x"/>
-                            </LinearLayout>
-                        </RelativeLayout>
-
-                        <!-- 4. Thời gian nấu -->
-                        <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp">
-
-                            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_alignParentStart="true" android:layout_centerVertical="true" android:text="@string/search_filter_time" android:textColor="#193B1C" android:textSize="13sp" android:textStyle="bold" android:layout_toStartOf="@id/lint_activity_search_101" android:maxLines="2" android:ellipsize="end"/>
-
-                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:background="#F0F7F0" android:drawablePadding="4dp" android:paddingHorizontal="10dp" android:paddingVertical="4dp" android:text="@string/search_filter_under_30m" android:textColor="#2D7A32" android:textSize="12sp" app:drawableEndCompat="@drawable/x" app:drawableStartCompat="@drawable/clock" android:id="@+id/lint_activity_search_101"/>
-                        </RelativeLayout>
-
-                        <!-- NÚT ĐẶT LẠI & ÁP DỤNG-->
-                        <LinearLayout android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginTop="16dp" android:baselineAligned="false" android:orientation="horizontal">
-
-                            <TextView android:id="@+id/btnResetFilter" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginEnd="6dp" android:layout_weight="1" android:background="@drawable/bg_pill_white" android:clickable="true" android:focusable="true" android:gravity="center" android:text="@string/search_filter_reset" android:textColor="#2D7A32" android:textSize="14sp" android:textStyle="bold"/>
-
-                            <!-- Nút Áp dụng chèn icon_mini_bamboo bên trái -->
-                            <TextView android:id="@+id/btnApplyFilter" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="6dp" android:layout_weight="1" android:background="@drawable/bg_button_green" android:clickable="true" android:drawablePadding="6dp" android:focusable="true" android:gravity="center" android:text="@string/search_filter_apply" android:textColor="#FFFFFF" android:textSize="14sp" android:textStyle="bold"/>
-                        </LinearLayout>
-                    </LinearLayout>
-                </androidx.core.widget.NestedScrollView>
             </LinearLayout>
 
-
-            <!-- ================= CHỦ ĐỀ GỢI Ý ================= -->
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:text="@string/search_section_suggested" android:textColor="#193B1C" android:textSize="16sp" android:textStyle="bold"/>
-
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:baselineAligned="false" android:orientation="horizontal">
-
-                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginEnd="6dp" android:layout_weight="1" android:orientation="vertical">
-
-                    <ImageView android:layout_width="match_parent" android:layout_height="90dp" android:contentDescription="@null" android:scaleType="centerCrop" android:src="@drawable/disk_phobo2"/>
-
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/search_dish_phobo" android:textColor="#193B1C" android:textSize="13sp" android:textStyle="bold"/>
-                </LinearLayout>
-
-                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginHorizontal="3dp" android:layout_weight="1" android:orientation="vertical">
-
-                    <ImageView android:layout_width="match_parent" android:layout_height="90dp" android:contentDescription="@null" android:scaleType="centerCrop" android:src="@drawable/disk_banhmi"/>
-
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/search_dish_banhmi" android:textColor="#193B1C" android:textSize="13sp" android:textStyle="bold"/>
-                </LinearLayout>
-
-                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:layout_weight="1" android:orientation="vertical">
-
-                    <ImageView android:layout_width="match_parent" android:layout_height="90dp" android:contentDescription="@null" android:scaleType="centerCrop" android:src="@drawable/disk_goicuon_vuong"/>
-
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/search_dish_goicuon" android:textColor="#193B1C" android:textSize="13sp" android:textStyle="bold"/>
-                </LinearLayout>
-            </LinearLayout>
-
-
-            <!-- ================= CÔNG THỨC PHỔ BIẾN ================= -->
-            <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp">
-
-                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_alignParentStart="true" android:layout_centerVertical="true" android:text="@string/search_section_popular" android:textColor="#193B1C" android:textSize="16sp" android:textStyle="bold" android:layout_toStartOf="@id/lint_activity_search_150" android:maxLines="2" android:ellipsize="end"/>
-
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:layout_centerVertical="true" android:text="@string/main_action_see_all" android:textColor="#2D7A32" android:textSize="13sp" android:textStyle="bold" android:id="@+id/lint_activity_search_150"/>
-            </RelativeLayout>
-
-            <!-- Card Món ăn nổi bật -->
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:background="@drawable/bg_pill_white" android:orientation="vertical" android:padding="12dp">
-
-                <RelativeLayout android:layout_width="match_parent" android:layout_height="160dp">
-
-                    <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:contentDescription="@null" android:scaleType="centerCrop" android:src="@drawable/disk_goicuon_chunhat"/>
-
-                    <!-- Nút Lưu-->
-                    <ImageView android:layout_width="32dp" android:layout_height="32dp" android:layout_alignParentEnd="true" android:layout_alignParentTop="true" android:layout_margin="8dp" android:background="@drawable/bg_pill_white" android:contentDescription="@null" android:padding="8dp" android:src="@drawable/save_icon"/>
-                </RelativeLayout>
-
-                <!-- Tên món & Điểm sao -->
-                <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp">
-
-                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_alignParentStart="true" android:text="@string/search_dish_goicuon_full" android:textColor="#193B1C" android:textSize="15sp" android:textStyle="bold" android:layout_toStartOf="@id/lint_activity_search_169" android:maxLines="2" android:ellipsize="end"/>
-
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:drawablePadding="4dp" android:text="@string/search_dish_rating_val" android:textColor="#193B1C" android:textSize="13sp" android:textStyle="bold" app:drawableStartCompat="@drawable/star" android:id="@+id/lint_activity_search_169"/>
-                </RelativeLayout>
-
-                <!-- Thông tin thêm: Thời gian + Độ khó -->
-                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:gravity="center_vertical" android:orientation="horizontal">
-
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:drawablePadding="4dp" android:text="@string/search_dish_time_val" android:textColor="#718096" android:textSize="12sp" app:drawableStartCompat="@drawable/clock"/>
-
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="16dp" android:drawablePadding="4dp" android:text="@string/search_filter_easy" android:textColor="#718096" android:textSize="12sp" app:drawableStartCompat="@drawable/flame"/>
-                </LinearLayout>
-
-                <!-- Nút Xem công thức-->
-                <TextView android:id="@+id/btnViewRecipe" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginTop="12dp" android:background="@drawable/bg_button_green" android:clickable="true" android:drawablePadding="6dp" android:focusable="true" android:gravity="center" android:text="@string/search_action_view_recipe" android:textColor="#FFFFFF" android:textSize="14sp" android:textStyle="bold"/>
-
-
-            </LinearLayout>
+            <ImageView
+                android:id="@+id/btnHome"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:padding="6dp"
+                android:src="@drawable/home_in_circle"
+                android:contentDescription="Trang chủ"/>
 
         </LinearLayout>
-    </ScrollView>
+
+        <!-- SEARCH BAR -->
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_pill_white"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="12dp">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/icon_kinhlup_mini"
+                android:contentDescription="@null"/>
+
+            <EditText
+                android:id="@+id/edtSearchQuery"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_marginHorizontal="10dp"
+                android:background="@null"
+                android:hint="Tìm công thức hoặc nguyên liệu..."
+                android:inputType="text"
+                android:singleLine="true"
+                android:imeOptions="actionSearch"
+                android:maxLength="150"
+                android:textColor="#193B1C"
+                android:textColorHint="#9EAFA0"
+                android:textSize="14sp"/>
+
+            <ImageView
+                android:id="@+id/btnToggleFilter"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:padding="10dp"
+                android:src="@drawable/sliders"
+                android:contentDescription="Chọn chế độ tìm kiếm"/>
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvSearchMode"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Tìm kiếm món ăn"
+            android:textColor="#2D7A32"
+            android:textSize="12sp"/>
+
+        <!-- RECIPE SEARCH CONTENT -->
+
+        <LinearLayout
+            android:id="@+id/layoutRecipeSearch"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- CATEGORY LABELS -->
+
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:id="@+id/layoutSearchCategories"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"/>
+
+            </HorizontalScrollView>
+
+            <!-- ADVANCED FILTER -->
+
+            <LinearLayout
+                android:id="@+id/layoutAdvancedHeader"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginTop="10dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Bộ lọc nâng cao"
+                    android:textColor="#193B1C"
+                    android:textSize="16sp"
+                    android:textStyle="bold"/>
+
+                <ImageView
+                    android:id="@+id/imgChevron"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:src="@drawable/chevron_down"
+                    android:contentDescription="@null"/>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/cardAdvancedFilter"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_pill_white"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <!-- Mức sao đánh giá -->
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Mức sao đánh giá"
+                        android:textColor="#193B1C"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <Spinner
+                        android:id="@+id/spinnerMinRating"
+                        android:layout_width="145dp"
+                        android:layout_height="48dp"
+                        android:spinnerMode="dropdown" />
+
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#E5EDE5" />
+
+                <!-- Độ phức tạp -->
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Độ phức tạp"
+                        android:textColor="#193B1C"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <Spinner
+                        android:id="@+id/spinnerDifficulty"
+                        android:layout_width="145dp"
+                        android:layout_height="48dp"
+                        android:spinnerMode="dropdown" />
+
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#E5EDE5" />
+
+                <!-- Thời gian nấu -->
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Thời gian nấu"
+                        android:textColor="#193B1C"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <Spinner
+                        android:id="@+id/spinnerCookingTime"
+                        android:layout_width="145dp"
+                        android:layout_height="48dp"
+                        android:spinnerMode="dropdown" />
+
+                </LinearLayout>
+
+                <!-- Hai nút thao tác -->
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/btnResetFilter"
+                        android:layout_width="0dp"
+                        android:layout_height="44dp"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_button_light"
+                        android:gravity="center"
+                        android:text="Đặt lại"
+                        android:textColor="#2D7A32"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/btnApplyFilter"
+                        android:layout_width="0dp"
+                        android:layout_height="44dp"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_button_green"
+                        android:gravity="center"
+                        android:text="Áp dụng"
+                        android:textColor="#FFFFFF"
+                        android:textStyle="bold" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <!-- SEARCH RESULTS -->
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tvRecipeResultsTitle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Kết quả tìm kiếm"
+                    android:textColor="#193B1C"
+                    android:textSize="17sp"
+                    android:textStyle="bold"/>
+
+                <TextView
+                    android:id="@+id/tvRecipeResultCount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="#718675"
+                    android:textSize="12sp"/>
+
+            </LinearLayout>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvRecipeResults"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:clipToPadding="false"
+                android:overScrollMode="never"
+                android:nestedScrollingEnabled="false"/>
+
+            <TextView
+                android:id="@+id/btnMoreRecipeResults"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:gravity="center"
+                android:text="Xem thêm kết quả"
+                android:textColor="#2D7A32"
+                android:visibility="gone"/>
+
+            <TextView
+                android:id="@+id/tvEmptyRecipeResults"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="16dp"
+                android:gravity="center"
+                android:text="Không tìm thấy công thức phù hợp"
+                android:textColor="#718675"
+                android:visibility="gone"/>
+
+            <!-- POPULAR RECIPES -->
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="16dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Công thức phổ biến"
+                    android:textColor="#193B1C"
+                    android:textSize="17sp"
+                    android:textStyle="bold"/>
+
+                <ImageView
+                    android:id="@+id/btnMorePopular"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:padding="12dp"
+                    android:src="@drawable/ic_chevron_right"
+                    android:contentDescription="Xem thêm công thức phổ biến"/>
+
+            </LinearLayout>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvPopularRecipes"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:nestedScrollingEnabled="false"
+                android:overScrollMode="never"/>
+
+        </LinearLayout>
+
+        <!-- USER SEARCH CONTENT -->
+
+        <LinearLayout
+            android:id="@+id/layoutUserSearch"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Các kết quả tìm thấy"
+                    android:textColor="#193B1C"
+                    android:textSize="16sp"
+                    android:textStyle="bold"/>
+
+                <TextView
+                    android:id="@+id/tvUserResultCount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="#718675"
+                    android:textSize="12sp"/>
+
+            </LinearLayout>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvUserResults"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:nestedScrollingEnabled="false"/>
+
+            <TextView
+                android:id="@+id/btnMoreUsers"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:gravity="center"
+                android:text="Xem thêm"
+                android:textColor="#2D7A32"
+                android:visibility="gone"/>
+
+            <TextView
+                android:id="@+id/tvEmptyUserResults"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:padding="20dp"
+                android:textColor="#718675"
+                android:visibility="gone"/>
+
+        </LinearLayout>
+
+        <ProgressBar
+            android:id="@+id/searchProgress"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_gravity="center"
+            android:layout_marginTop="16dp"
+            android:indeterminateTint="#2D7A32"
+            android:visibility="gone"/>
+
+    </LinearLayout>
+
+</ScrollView>

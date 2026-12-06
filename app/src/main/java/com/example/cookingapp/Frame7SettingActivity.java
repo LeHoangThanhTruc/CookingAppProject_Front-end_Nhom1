@@ -40,7 +40,7 @@ public class Frame7SettingActivity extends Activity {
         ProfileRepository.getInstance(this).getProfile(new ProfileRepository.ApiCallback<Profile>() {
             @Override public void onSuccess(Profile profile) {
                 if (isFinishing() || isDestroyed() || request != accountRequest || !java.util.Objects.equals(token, SessionManager.getAccessToken(Frame7SettingActivity.this))) return;
-                UiText.set(subtitle, R.string.ui_quan_ly_tai_khoan_cua_1_s, ProfileActivitySupport.valueOrFallback(profile.getFullName(), profile.getUsername()));
+                UiText.set(subtitle, R.string.ui_quan_ly_tai_khoan_cua_1_s, ProfileActivitySupport.valueOrFallback(profile.getUsername(), profile.getFullName()));
             }
             @Override public void onError(ProfileRepository.ApiError error) {
                 if (isFinishing() || isDestroyed() || request != accountRequest) return;
