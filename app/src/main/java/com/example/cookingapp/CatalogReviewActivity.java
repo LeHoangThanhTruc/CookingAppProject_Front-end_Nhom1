@@ -26,7 +26,7 @@ public class CatalogReviewActivity extends AppCompatActivity {
     private EditText comment; private LinearLayout preview; private Button submit,delete;
     private final ArrayList<Uri> selected=new ArrayList<>();
     private final int[] stars={R.id.star1,R.id.star2,R.id.star3,R.id.star4,R.id.star5};
-    private final ActivityResultLauncher<String[]> picker=registerForActivityResult(new ActivityResultContracts.OpenMultipleDocuments(),uris->{
+    private final ActivityResultLauncher<String> picker=registerForActivityResult(new ActivityResultContracts.GetMultipleContents(),uris->{
         if(uris==null||uris.isEmpty()||busy||!ready)return;
         lock(true);
         final ArrayList<Uri> candidates=new ArrayList<>(uris);
@@ -38,6 +38,7 @@ public class CatalogReviewActivity extends AppCompatActivity {
                 try{
                     String mime=getContentResolver().getType(uri);
                     long max=mediaLimit(mime);
+                    if(pickerTypes!=null&&!Arrays.asList(pickerTypes).contains(mime))throw new IOException("Định dạng không phù hợp với nút đã chọn");
                     try(InputStream in=getContentResolver().openInputStream(uri)){
                         if(in==null)throw new IOException();
                         byte[] buffer=new byte[65536]; long size=0; int n;
@@ -67,7 +68,7 @@ public class CatalogReviewActivity extends AppCompatActivity {
         submit.setOnClickListener(v->send());delete=findViewById(R.id.catalogDeleteReview);delete.setOnClickListener(v->{if(old!=null&&!busy)new AlertDialog.Builder(this).setMessage("Xóa đánh giá của bạn?").setNegativeButton("Hủy",null).setPositiveButton("Xóa",(d,w)->remove()).show();});
         api.getCatalogRecipeDetail(id).enqueue(new Callback<CatalogRecipeDetailResponse>(){public void onResponse(Call<CatalogRecipeDetailResponse> c,Response<CatalogRecipeDetailResponse> r){if(!alive())return;if(!ok(r))return;CatalogRecipeDetailResponse x=r.body();CatalogMediaRenderer.bindCover(findViewById(R.id.catalogReviewCover),x.cover_image_url);((TextView)findViewById(R.id.catalogReviewTitle)).setText(x.title);((TextView)findViewById(R.id.catalogReviewInfo)).setText(x.cooking_time+" phút • "+x.difficulty+" • "+(x.average_rating==null?"Chưa đánh giá":x.average_rating+" ★"));loadMine();}public void onFailure(Call<CatalogRecipeDetailResponse> c,Throwable t){toast("Không tải được công thức");}});
     }
-    private void openPicker(String[] types){pickerTypes=types;picker.launch(types);}
+    private void openPicker(String[] types){pickerTypes=types;picker.launch("*/*");}
     private static long mediaLimit(String mime)throws IOException{
         if("video/mp4".equals(mime))return VIDEO_MAX;
         if(Arrays.asList("image/jpeg","image/png","image/webp").contains(mime))return IMAGE_MAX;
