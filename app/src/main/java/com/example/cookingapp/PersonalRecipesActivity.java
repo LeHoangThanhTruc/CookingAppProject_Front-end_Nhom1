@@ -136,7 +136,16 @@ public abstract class PersonalRecipesActivity extends androidx.appcompat.app.App
         if (container == null) return;
         if (savedList()) {
             ((TextView)findViewById(R.id.tvScheduleCooking)).setText(pickerMode ? "Hủy chọn món" : chooseForSchedule ? "Hủy lên lịch" : "Lên lịch nấu ăn");
-            ((TextView)findViewById(R.id.tvSubtitle)).setText(pickerMode || chooseForSchedule ? "Chọn một món để lên lịch nấu" : "Danh sách các món ăn đã lưu");
+
+            TextView subtitle = findViewById(R.id.tvSubtitle);
+
+            if (subtitle != null) {
+                subtitle.setText(
+                        pickerMode || chooseForSchedule
+                                ? "Chọn một món để lên lịch nấu"
+                                : "Danh sách các món ăn đã lưu"
+                );
+            }
         }
         container.removeAllViews();
         String query = search.getText().toString().trim().toLowerCase(Locale.ROOT);

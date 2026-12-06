@@ -16,7 +16,7 @@
         <TextView android:id="@+id/txt2" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@id/tvTitle" android:layout_centerHorizontal="true" android:layout_marginTop="4dp" android:gravity="center" android:text="@string/login_sub_title" android:textColor="#4A704D" android:textSize="@dimen/login_subtitle_size"/>
 
         <!-- Label Email/SĐT -->
-        <TextView android:id="@+id/txt3" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@id/txt2" android:layout_alignParentStart="true" android:layout_marginTop="16dp" android:text="@string/ui_username_email_so_dien_thoai" android:textColor="#234725" android:textSize="@dimen/login_label_size" android:textStyle="bold" android:layout_toStartOf="@id/tvForgotPassword" android:maxLines="2" android:ellipsize="end"/>
+        <TextView android:id="@+id/txt3" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@id/txt2" android:layout_alignParentStart="true" android:layout_marginTop="16dp" android:text="@string/ui_ten_tai_khoan" android:textColor="#234725" android:textSize="@dimen/login_label_size" android:textStyle="bold" android:layout_toStartOf="@id/tvForgotPassword" android:maxLines="2" android:ellipsize="end"/>
 
         <!-- Ô nhập Email/SĐT -->
         <RelativeLayout android:id="@+id/layoutInputGmail" android:layout_width="match_parent" android:layout_height="@dimen/login_input_height" android:layout_below="@id/txt3" android:layout_marginTop="6dp" android:background="@drawable/bg_pill_white" android:paddingHorizontal="15dp">

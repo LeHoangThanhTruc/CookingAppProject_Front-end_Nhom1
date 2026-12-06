@@ -81,7 +81,7 @@
                 android:layout_weight="1"
                 android:layout_marginHorizontal="10dp"
                 android:background="@null"
-                android:hint="Tìm công thức hoặc nguyên liệu..."
+                android:hint="Nhập tên món ăn cần tìm"
                 android:inputType="text"
                 android:singleLine="true"
                 android:imeOptions="actionSearch"
@@ -105,7 +105,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:text="Tìm kiếm món ăn"
+            android:text="Phân loại món ăn"
             android:textColor="#2D7A32"
             android:textSize="12sp"/>
 

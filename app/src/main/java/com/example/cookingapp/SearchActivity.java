@@ -101,6 +101,8 @@ public class SearchActivity extends AppCompatActivity
 
     private boolean popularLoading = false;
 
+    private boolean popularExpanded = false;
+
     private boolean active = false;
 
     private int popularTotal = 0;
@@ -441,7 +443,11 @@ public class SearchActivity extends AppCompatActivity
         );
 
         btnMorePopular.setOnClickListener(
-                v -> loadPopular(true)
+                v -> {
+                    if (popularLoading) return;
+                    popularExpanded = !popularExpanded;
+                    loadPopular(false);
+                }
         );
 
         edtSearchQuery.addTextChangedListener(
@@ -540,14 +546,14 @@ public class SearchActivity extends AppCompatActivity
 
         tvSearchTitle.setText(
                 userMode
-                        ? "Tìm kiếm người dùng"
+                        ? "Người dùng"
                         : "Công thức nấu ăn"
         );
 
         edtSearchQuery.setHint(
                 userMode
-                        ? "Nhập username..."
-                        : "Tìm công thức hoặc nguyên liệu..."
+                        ? "Nhập tên tài khoản cần tìm"
+                        : "Nhập tên món ăn cần tìm"
         );
 
         executeSearch(false);
@@ -861,7 +867,7 @@ public class SearchActivity extends AppCompatActivity
         if (query.isEmpty()) {
 
             tvEmptyUserResults.setText(
-                    "Nhập username để tìm kiếm người dùng"
+                    "Nhập tên tài khoản để tìm kiếm người dùng"
             );
 
             tvEmptyUserResults.setVisibility(View.VISIBLE);
@@ -1089,7 +1095,7 @@ public class SearchActivity extends AppCompatActivity
 
         int limit = append
                 ? POPULAR_PAGE_SIZE
-                : 1;
+                : (popularExpanded ? POPULAR_PAGE_SIZE : 1);
 
         if (!append) {
             popularAdapter.setItems(null, false);
@@ -1097,6 +1103,7 @@ public class SearchActivity extends AppCompatActivity
 
         popularLoading = true;
 
+        btnMorePopular.setRotation(popularExpanded ? 90f : 0f);
         btnMorePopular.setEnabled(false);
 
         popularCall = api.getCatalogPopularRecipes(
@@ -1138,11 +1145,18 @@ public class SearchActivity extends AppCompatActivity
                         );
 
                         btnMorePopular.setVisibility(
-                                popularAdapter.getItemCount()
-                                        < popularTotal
+                                popularTotal > 1
                                         ? View.VISIBLE
                                         : View.GONE
                         );
+
+                        btnMorePopular.setRotation(popularExpanded ? 90f : 0f);
+
+                        if (popularExpanded
+                                && body.data != null && !body.data.isEmpty()
+                                && popularAdapter.getItemCount() < popularTotal) {
+                            loadPopular(true);
+                        }
                     }
 
                     @Override

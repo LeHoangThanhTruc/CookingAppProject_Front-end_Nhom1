@@ -18,7 +18,7 @@
 
                     <TextView android:id="@+id/tvTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ui_mon_an_da_luu" android:textColor="@color/panda_green_dark" android:textSize="22sp" android:textStyle="bold"/>
 
-                    <TextView android:id="@+id/tvSubtitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ui_danh_sach_cac_mon_an_da_luu" android:textColor="@color/panda_gray" android:textSize="13sp"/>
+
                 </LinearLayout>
 
                 <!-- Nút Bookmark (Top Right Icon) -->
