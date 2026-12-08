@@ -114,8 +114,7 @@ final class ScreenUi {
         int iconSize = dp(context, Math.max(24, sizeDp - 26));
         FrameLayout.LayoutParams iconParams = new FrameLayout.LayoutParams(iconSize, iconSize, Gravity.CENTER);
         icon.setLayoutParams(iconParams);
-        icon.setImageResource(R.drawable.ic_person);
-        icon.setColorFilter(context.getColor(R.color.panda_green));
+        ProfileImageLoader.load(icon, null);
         avatar.addView(icon);
         return avatar;
     }

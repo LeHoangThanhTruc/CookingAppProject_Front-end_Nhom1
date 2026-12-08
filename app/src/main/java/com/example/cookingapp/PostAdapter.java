@@ -577,13 +577,10 @@ public class PostAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                     author != null ? author.getUsername() : ""
             );
 
-            Glide.with(context)
-                    .load(author != null
-                            ? ApiClient.resolveUrl(author.getAvatarUrl())
-                            : null)
-                    .placeholder(R.drawable.bxs_user)
-                    .error(R.drawable.bxs_user)
-                    .into(imgAvatar);
+            ProfileImageLoader.load(
+                    imgAvatar,
+                    author != null ? author.getAvatarUrl() : null
+            );
 
             tvTimeAgo.setText(getTimeAgo(post.getCreatedAt()));
 
@@ -716,13 +713,10 @@ public class PostAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                     author != null ? author.getUsername() : ""
             );
 
-            Glide.with(context)
-                    .load(author != null
-                            ? ApiClient.resolveUrl(author.getAvatarUrl())
-                            : null)
-                    .placeholder(R.drawable.bxs_user)
-                    .error(R.drawable.bxs_user)
-                    .into(imgOriginalAvatar);
+            ProfileImageLoader.load(
+                    imgOriginalAvatar,
+                    author != null ? author.getAvatarUrl() : null
+            );
 
             tvOriginalTimeAgo.setText(
                     getTimeAgo(original.getCreatedAt())
@@ -1510,15 +1504,18 @@ public class PostAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         }
 
         public void bind(Post post, Context context, ActivityResultLauncher<Intent> launcher) {
-            if (post.getAuthor() != null) {
-                if (tvAuthor != null) tvAuthor.setText(post.getAuthor().getUsername());
-                if (imgAvatar != null && post.getAuthor().getAvatarUrl() != null) {
-                    Glide.with(context)
-                            .load(post.getAuthor().getAvatarUrl())
-                            .placeholder(R.drawable.bxs_user)
-                            .into(imgAvatar);
-                }
+            Post.Author author = post.getAuthor();
+
+            if (tvAuthor != null) {
+                tvAuthor.setText(
+                        author != null ? author.getUsername() : ""
+                );
             }
+
+            ProfileImageLoader.load(
+                    imgAvatar,
+                    author != null ? author.getAvatarUrl() : null
+            );
             bindAuthorClick(
                     context,
                     post.getAuthor(),
@@ -1674,15 +1671,18 @@ public class PostAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         }
 
         public void bind(Post post, Context context, ActivityResultLauncher<Intent> launcher) {
-            if (post.getAuthor() != null) {
-                if (tvAuthor != null) tvAuthor.setText(post.getAuthor().getUsername());
-                if (imgAvatar != null && post.getAuthor().getAvatarUrl() != null) {
-                    Glide.with(context)
-                            .load(post.getAuthor().getAvatarUrl())
-                            .placeholder(R.drawable.bxs_user)
-                            .into(imgAvatar);
-                }
+            Post.Author author = post.getAuthor();
+
+            if (tvAuthor != null) {
+                tvAuthor.setText(
+                        author != null ? author.getUsername() : ""
+                );
             }
+
+            ProfileImageLoader.load(
+                    imgAvatar,
+                    author != null ? author.getAvatarUrl() : null
+            );
             bindAuthorClick(
                     context,
                     post.getAuthor(),
