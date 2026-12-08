@@ -1,135 +1,377 @@
+
 package com.example.cookingapp;
 
-import android.content.Intent;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.RelativeLayout;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import java.util.Objects;
+
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
+
 public class Frame26BioActivity extends AppCompatActivity {
+
+    private static final int MAX_BIO_LENGTH = 500;
+
     private ImageView btnBack;
     private RelativeLayout btnSubmit;
-    private EditText edtFullName;
-    private EditText edtPhone;
-    private EditText edtEmail;
+
     private EditText edtBio;
+    private TextView tvBioCount;
+    private TextView tvSubmit;
+
     private ProfileRepository profileRepository;
+    private ApiService apiService;
+
+    private Call<Profile> updateBioCall;
+
+    private boolean isSubmitting = false;
+    private boolean profileLoaded = false;
+
+    private String sessionToken;
+
+    // ==================================================
+    // 1. KHỞI TẠO ACTIVITY
+    // ==================================================
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
         setContentView(R.layout.activity_frame_26_bio);
 
         if (!SessionManager.requireAuthenticated(this)) {
             return;
         }
 
-        btnBack = findViewById(R.id.btnBack);
-        btnSubmit = findViewById(R.id.btnSubmit);
-        edtFullName = findViewById(R.id.edtFullname);
-        edtPhone = findViewById(R.id.edtPhone);
-        edtEmail = findViewById(R.id.edtEmail);
-        edtBio = findViewById(R.id.edtBio);
+        sessionToken = SessionManager.getAccessToken(this);
+
         profileRepository = ProfileRepository.getInstance(this);
 
-        edtEmail.setEnabled(false);
-        edtEmail.setFocusable(false);
-        edtEmail.setAlpha(0.75f);
+        apiService = ApiClient.getAuthenticatedClient(this)
+                .create(ApiService.class);
 
-        btnBack.setOnClickListener(v -> finish());
-        btnSubmit.setOnClickListener(v -> submitProfile());
-
+        initViews();
+        setupEvents();
         loadProfile();
     }
 
-    private void loadProfile() {
-        setSubmitting(true);
-        profileRepository.getProfile(new ProfileRepository.ApiCallback<Profile>() {
+    // ==================================================
+    // 2. ÁNH XẠ GIAO DIỆN
+    // ==================================================
+
+    private void initViews() {
+
+        btnBack = findViewById(R.id.btnBack);
+        btnSubmit = findViewById(R.id.btnSubmit);
+
+        edtBio = findViewById(R.id.edtBio);
+        tvBioCount = findViewById(R.id.tvBioCount);
+        tvSubmit = findViewById(R.id.tvSubmit);
+
+        updateBioCount();
+    }
+
+    // ==================================================
+    // 3. XỬ LÝ SỰ KIỆN
+    // ==================================================
+
+    private void setupEvents() {
+
+        btnBack.setOnClickListener(v -> {
+
+            if (isSubmitting) {
+                showToast("Vui lòng chờ cập nhật hoàn tất");
+                return;
+            }
+
+            finish();
+        });
+
+        btnSubmit.setOnClickListener(v -> submitBio());
+
+        edtBio.addTextChangedListener(new TextWatcher() {
+
             @Override
-            public void onSuccess(Profile profile) {
-                if (isFinishing() || isDestroyed()) {
-                    return;
-                }
-                edtFullName.setText(profile.getFullName());
-                edtPhone.setText(profile.getPhoneNumber());
-                edtEmail.setText(profile.getEmail());
-                edtBio.setText(profile.getBio());
-                setSubmitting(false);
+            public void beforeTextChanged(
+                    CharSequence s,
+                    int start,
+                    int count,
+                    int after
+            ) {
             }
 
             @Override
-            public void onError(ProfileRepository.ApiError error) {
-                setSubmitting(false);
-                ProfileActivitySupport.handleError(Frame26BioActivity.this, error);
+            public void onTextChanged(
+                    CharSequence s,
+                    int start,
+                    int before,
+                    int count
+            ) {
+                updateBioCount();
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
             }
         });
     }
 
-    private void submitProfile() {
-        String fullName = edtFullName.getText().toString().trim();
-        String phone = edtPhone.getText().toString().trim();
-        String bio = edtBio.getText().toString().trim();
+    // ==================================================
+    // 4. BỘ ĐẾM KÝ TỰ
+    // ==================================================
 
-        if (fullName.isEmpty()) {
-            edtFullName.setError("Vui lòng nhập họ và tên");
-            edtFullName.requestFocus();
-            return;
-        }
-        if (fullName.length() > 100) {
-            edtFullName.setError("Họ và tên không được vượt quá 100 ký tự");
-            edtFullName.requestFocus();
-            return;
-        }
-        if (!phone.isEmpty() && !phone.matches("^\\+?\\d{8,15}$")) {
-            edtPhone.setError("Số điện thoại phải gồm 8-15 chữ số");
-            edtPhone.requestFocus();
-            return;
-        }
-        if (bio.length() > 500) {
-            edtBio.setError("Giới thiệu không được vượt quá 500 ký tự");
-            edtBio.requestFocus();
-            return;
-        }
+    private void updateBioCount() {
+
+        int length = edtBio.getText().length();
+
+        tvBioCount.setText(
+                length + "/" + MAX_BIO_LENGTH
+        );
+    }
+
+    // ==================================================
+    // 5. KIỂM TRA PHIÊN ĐĂNG NHẬP
+    // ==================================================
+
+    private boolean canHandleResponse() {
+
+        return !isFinishing()
+                && !isDestroyed()
+                && sessionToken != null
+                && Objects.equals(
+                sessionToken,
+                SessionManager.getAccessToken(this)
+        );
+    }
+
+    // ==================================================
+    // 6. LẤY GIỚI THIỆU HIỆN TẠI
+    // ==================================================
+
+    private void loadProfile() {
+
+        profileLoaded = false;
 
         setSubmitting(true);
-        profileRepository.updateProfile(fullName, phone, bio,
+        tvSubmit.setText("Đang tải...");
+
+        profileRepository.getProfile(
                 new ProfileRepository.ApiCallback<Profile>() {
+
                     @Override
                     public void onSuccess(Profile profile) {
-                        if (isFinishing() || isDestroyed()) {
+
+                        if (!canHandleResponse()) {
                             return;
                         }
+
+                        String bio = profile.getBio();
+
+                        edtBio.setText(
+                                bio != null ? bio : ""
+                        );
+
+                        updateBioCount();
+
+                        profileLoaded = true;
+
                         setSubmitting(false);
-                        Toast.makeText(
-                                Frame26BioActivity.this,
-                                "Cập nhật thông tin thành công!",
-                                Toast.LENGTH_SHORT
-                        ).show();
-                        navigateToMyProfile();
                     }
 
                     @Override
-                    public void onError(ProfileRepository.ApiError error) {
+                    public void onError(
+                            ProfileRepository.ApiError error
+                    ) {
+
+                        if (!canHandleResponse()) {
+                            return;
+                        }
+
+                        profileLoaded = false;
+
                         setSubmitting(false);
-                        ProfileActivitySupport.handleError(Frame26BioActivity.this, error);
+
+                        ProfileActivitySupport.handleError(
+                                Frame26BioActivity.this,
+                                error
+                        );
                     }
-                });
+                }
+        );
     }
+
+    // ==================================================
+    // 7. CẬP NHẬT RIÊNG GIỚI THIỆU
+    // ==================================================
+
+    private void submitBio() {
+
+        if (isSubmitting || !profileLoaded) {
+            return;
+        }
+
+        if (!SessionManager.requireAuthenticated(this)) {
+            return;
+        }
+
+        if (!canHandleResponse()) {
+            return;
+        }
+
+        String bio = edtBio.getText()
+                .toString()
+                .trim();
+
+        if (bio.length() > MAX_BIO_LENGTH) {
+
+            edtBio.setError(
+                    "Giới thiệu không được vượt quá 500 ký tự"
+            );
+
+            edtBio.requestFocus();
+
+            return;
+        }
+
+        // Request chỉ chứa trường bio
+        UpdateBioRequest request = new UpdateBioRequest(bio);
+
+        setSubmitting(true);
+
+        updateBioCall = apiService.updateMyBio(request);
+
+        updateBioCall.enqueue(new Callback<Profile>() {
+
+            @Override
+            public void onResponse(
+                    Call<Profile> call,
+                    Response<Profile> response
+            ) {
+
+                if (call != updateBioCall
+                        || call.isCanceled()
+                        || !canHandleResponse()) {
+                    return;
+                }
+
+                updateBioCall = null;
+
+                setSubmitting(false);
+
+                if (response.isSuccessful()
+                        && response.body() != null) {
+
+                    showToast(
+                            "Cập nhật giới thiệu thành công!"
+                    );
+
+                    setResult(RESULT_OK);
+
+                    finish();
+
+                    return;
+                }
+
+                if (response.code() == 401) {
+
+                    SessionManager.redirectToLogin(
+                            Frame26BioActivity.this
+                    );
+
+                    return;
+                }
+
+                showToast(
+                        ApiErrorUtils.message(
+                                response,
+                                "Không thể cập nhật giới thiệu"
+                        )
+                );
+            }
+
+            @Override
+            public void onFailure(
+                    Call<Profile> call,
+                    Throwable error
+            ) {
+
+                if (call != updateBioCall
+                        || call.isCanceled()
+                        || !canHandleResponse()) {
+                    return;
+                }
+
+                updateBioCall = null;
+
+                setSubmitting(false);
+
+                showToast(
+                        "Không thể kết nối máy chủ. Vui lòng thử lại."
+                );
+            }
+        });
+    }
+
+    // ==================================================
+    // 8. TRẠNG THÁI CẬP NHẬT
+    // ==================================================
 
     private void setSubmitting(boolean submitting) {
-        if (btnSubmit != null) {
-            btnSubmit.setEnabled(!submitting);
-            btnSubmit.setAlpha(submitting ? 0.55f : 1f);
-        }
+
+        isSubmitting = submitting;
+
+        boolean canEdit = !submitting && profileLoaded;
+
+        btnSubmit.setEnabled(canEdit);
+
+        btnSubmit.setAlpha(
+                canEdit ? 1f : 0.55f
+        );
+
+        edtBio.setEnabled(canEdit);
+
+        tvSubmit.setText(
+                submitting ? "Đang cập nhật..." : "Cập nhật"
+        );
     }
 
-    private void navigateToMyProfile() {
-        Intent intent = new Intent(this, Frame25MyProfileActivity.class);
-        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-        startActivity(intent);
-        finish();
+    // ==================================================
+    // 9. HIỂN THỊ THÔNG BÁO
+    // ==================================================
+
+    private void showToast(String message) {
+
+        Toast.makeText(
+                this,
+                message,
+                Toast.LENGTH_SHORT
+        ).show();
+    }
+
+    // ==================================================
+    // 10. GIẢI PHÓNG REQUEST
+    // ==================================================
+
+    @Override
+    protected void onDestroy() {
+
+        if (updateBioCall != null) {
+
+            updateBioCall.cancel();
+
+            updateBioCall = null;
+        }
+
+        super.onDestroy();
     }
 }

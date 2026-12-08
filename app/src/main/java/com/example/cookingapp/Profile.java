@@ -18,6 +18,10 @@ public class Profile {
     @SerializedName("avatar_url")
     private String avatarUrl;
 
+    private boolean newsletter_opt_in;
+
+    public boolean isNewsletterOptIn() { return newsletter_opt_in; }
+
     public int getId() {
         return id;
     }

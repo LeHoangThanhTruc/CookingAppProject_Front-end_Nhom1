@@ -1,5 +1,5 @@
 package com.example.cookingapp;
-
+import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -7,21 +7,18 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
-
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 import com.google.android.material.imageview.ShapeableImageView;
-
-import java.util.Collections;
-import java.util.List;
 
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -30,37 +27,104 @@ import retrofit2.Response;
 public class ShareBottomSheetDialogFragment extends BottomSheetDialogFragment {
 
     private int postId;
-    private Post.Author selectedFriend = null; // Người bạn được chọn để gửi tin nhắn
+    // Quyền xem mặc định
+    private String selectedPrivacy = Frame32PrivacyActivity.ONLY_ME;
 
+    // Các View hiển thị quyền xem
+    private ImageView imgPrivacyIcon;
+    private TextView tvPrivacyText;
+    private LinearLayout btnSelectPrivacy;
+    private Button btnShareNow;
+
+    // Launcher nhận kết quả từ Frame32
+    private ActivityResultLauncher<Intent> privacyLauncher;
+
+    // Lưu trạng thái quyền xem
+    private static final String STATE_PRIVACY = "STATE_PRIVACY";
+
+    // Ngăn người dùng chia sẻ nhiều lần liên tiếp
+    private boolean isSharing = false;
     public ShareBottomSheetDialogFragment(int postId) {
         this.postId = postId;
     }
+    @Override
+    public void onCreate(@Nullable Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
 
+        // Khôi phục quyền xem nếu Fragment được tái tạo
+        if (savedInstanceState != null) {
+            selectedPrivacy = Frame32PrivacyActivity.normalizePrivacy(
+                    savedInstanceState.getString(STATE_PRIVACY)
+            );
+        }
+
+        // Đăng ký nhận kết quả từ màn hình chọn quyền xem
+        privacyLauncher = registerForActivityResult(
+                new ActivityResultContracts.StartActivityForResult(),
+                result -> {
+
+                    if (result.getResultCode() != Activity.RESULT_OK
+                            || result.getData() == null) {
+                        return;
+                    }
+
+                    String privacy = result.getData().getStringExtra(
+                            Frame32PrivacyActivity.EXTRA_PRIVACY
+                    );
+
+                    if (privacy == null) {
+                        return;
+                    }
+
+                    selectedPrivacy =
+                            Frame32PrivacyActivity.normalizePrivacy(privacy);
+
+                    updatePrivacyUI();
+                }
+        );
+    }
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.layout_bottom_sheet_share, container, false);
 
         // Views thông tin chủ tài khoản
-        ShapeableImageView imgMyAvatar = view.findViewById(R.id.imgMyAvatar);
-        TextView tvMyName = view.findViewById(R.id.tvMyName);
-        LinearLayout btnSelectPrivacy = view.findViewById(R.id.btnSelectPrivacy);
-        EditText etShareCaption = view.findViewById(R.id.etShareCaption);
-        Button btnShareNow = view.findViewById(R.id.btnShareNow);
+        ShapeableImageView imgMyAvatar =
+                view.findViewById(R.id.imgMyAvatar);
 
-        // Views chọn bạn bè & gửi tin nhắn
-        RecyclerView rvFriendsList = view.findViewById(R.id.rvFriendsList);
-        LinearLayout layoutPrivateMessage = view.findViewById(R.id.layoutPrivateMessage);
-        EditText etPrivateMessage = view.findViewById(R.id.etPrivateMessage);
-        Button btnSendMessage = view.findViewById(R.id.btnSendMessage);
+        TextView tvMyName =
+                view.findViewById(R.id.tvMyName);
+
+        EditText etShareCaption =
+                view.findViewById(R.id.etShareCaption);
+
+        // Views quản lý Privacy
+        btnSelectPrivacy = view.findViewById(R.id.btnSelectPrivacy);
+        imgPrivacyIcon = view.findViewById(R.id.imgPrivacyIcon);
+        tvPrivacyText = view.findViewById(R.id.tvPrivacyText);
+
+        // Nút chia sẻ
+        btnShareNow = view.findViewById(R.id.btnShareNow);
+
+        // Hiển thị quyền xem hiện tại
+        updatePrivacyUI();
 
         // 1. Load Thông tin cá nhân của Chủ tài khoản (Avatar & Tên)
         loadUserProfile(imgMyAvatar, tvMyName);
 
-        // 2. Chuyển sang Frame32PrivacyActivity chọn quyền xem
+        // 2. Mở màn hình chọn quyền xem và nhận kết quả
         btnSelectPrivacy.setOnClickListener(v -> {
-            Intent intent = new Intent(getContext(), Frame32PrivacyActivity.class);
-            startActivity(intent);
+
+            if (isSharing) {
+                return;
+            }
+
+            Intent intent = Frame32PrivacyActivity.createIntent(
+                    requireContext(),
+                    selectedPrivacy
+            );
+
+            privacyLauncher.launch(intent);
         });
 
         // 3. Bấm "Chia sẻ ngay" lên Feed cá nhân
@@ -69,38 +133,63 @@ public class ShareBottomSheetDialogFragment extends BottomSheetDialogFragment {
             shareToFeed(caption);
         });
 
-        // 4. Cấu hình RecyclerView bạn bè cuộn ngang & Load API bạn bè
-        rvFriendsList.setLayoutManager(new LinearLayoutManager(getContext(), LinearLayoutManager.HORIZONTAL, false));
-        loadFriendsList(rvFriendsList, layoutPrivateMessage);
-
-        // 5. Bấm "Gửi" tin nhắn riêng cho bạn bè đã chọn
-        btnSendMessage.setOnClickListener(v -> {
-            if (selectedFriend == null) {
-                Toast.makeText(getContext(), "Vui lòng chọn 1 người bạn!", Toast.LENGTH_SHORT).show();
-                return;
-            }
-            String msg = etPrivateMessage.getText().toString().trim();
-            shareToMessage(selectedFriend.getUserId(), msg);
-        });
-
         return view;
     }
+    // Cập nhật biểu tượng và tên quyền xem
+    private void updatePrivacyUI() {
 
+        if (imgPrivacyIcon == null || tvPrivacyText == null) {
+            return;
+        }
+
+        switch (selectedPrivacy) {
+
+            case Frame32PrivacyActivity.PUBLIC:
+
+                imgPrivacyIcon.setImageResource(
+                        R.drawable.public_globe
+                );
+
+                tvPrivacyText.setText("Công khai");
+
+                break;
+
+            case Frame32PrivacyActivity.FRIENDS:
+
+                imgPrivacyIcon.setImageResource(
+                        R.drawable.friends
+                );
+
+                tvPrivacyText.setText("Bạn bè");
+
+                break;
+
+            case Frame32PrivacyActivity.ONLY_ME:
+            default:
+
+                imgPrivacyIcon.setImageResource(
+                        R.drawable.ic_lock
+                );
+
+                tvPrivacyText.setText("Chỉ mình tôi");
+
+                break;
+        }
+    }
     // --- Hàm Load Thông tin Chủ tài khoản từ Backend ---
     private void loadUserProfile(ShapeableImageView imgMyAvatar, TextView tvMyName) {
-        int currentUserId = 1; // ID user hiện tại
 
-        ApiService apiService = ApiClient.getClient().create(ApiService.class);
-        apiService.getUserProfile(currentUserId).enqueue(new Callback<Post.Author>() {
+        ApiService apiService = ApiClient.getAuthenticatedClient(requireContext()).create(ApiService.class);
+        apiService.getMyProfile().enqueue(new Callback<Profile>() {
             @Override
-            public void onResponse(Call<Post.Author> call, Response<Post.Author> response) {
+            public void onResponse(Call<Profile> call, Response<Profile> response) {
                 if (response.isSuccessful() && response.body() != null && getContext() != null) {
-                    Post.Author myProfile = response.body();
-                    tvMyName.setText(myProfile.getFullName());
+                    Profile myProfile = response.body();
+                    tvMyName.setText(myProfile.getUsername());
 
                     if (myProfile.getAvatarUrl() != null && !myProfile.getAvatarUrl().isEmpty()) {
                         Glide.with(getContext())
-                                .load(myProfile.getAvatarUrl())
+                                .load(ApiClient.resolveUrl(myProfile.getAvatarUrl()))
                                 .placeholder(R.drawable.bxs_user)
                                 .into(imgMyAvatar);
                     }
@@ -108,75 +197,130 @@ public class ShareBottomSheetDialogFragment extends BottomSheetDialogFragment {
             }
 
             @Override
-            public void onFailure(Call<Post.Author> call, Throwable t) {
+            public void onFailure(Call<Profile> call, Throwable t) {
                 // Giữ nguyên fallback nếu không lấy được dữ liệu
-            }
-        });
-    }
-
-    // --- Load danh sách bạn bè từ Backend ---
-    private void loadFriendsList(RecyclerView rvFriendsList, LinearLayout layoutPrivateMessage) {
-        int currentUserId = 1; // ID user hiện tại
-
-        ApiService apiService = ApiClient.getClient().create(ApiService.class);
-        apiService.getUserFriends(currentUserId).enqueue(new Callback<FriendResponse>() {
-            @Override
-            public void onResponse(Call<FriendResponse> call, Response<FriendResponse> response) {
-                if (response.isSuccessful() && response.body() != null && getContext() != null) {
-                    List<Post.Author> friends = response.body().getFriends();
-                    FriendAdapter adapter = new FriendAdapter(getContext(), friends, friend -> {
-                        selectedFriend = friend;
-                        // Hiện ô nhập tin nhắn khi chọn 1 người bạn
-                        layoutPrivateMessage.setVisibility(View.VISIBLE);
-                        Toast.makeText(getContext(), "Đã chọn: " + friend.getFullName(), Toast.LENGTH_SHORT).show();
-                    });
-                    rvFriendsList.setAdapter(adapter);
-                }
-            }
-
-            @Override
-            public void onFailure(Call<FriendResponse> call, Throwable t) {
-                // Xử lý lỗi nếu không kết nối được
             }
         });
     }
 
     // --- Chia sẻ lên Feed cá nhân ---
     private void shareToFeed(String caption) {
-        ApiService apiService = ApiClient.getClient().create(ApiService.class);
-        apiService.sharePostToFeed(postId, new ApiService.ShareToFeedRequest(1, caption, "PUBLIC"))
+
+        // Ngăn gửi nhiều request chia sẻ cùng lúc
+        if (isSharing || !isAdded()) {
+            return;
+        }
+
+        setSharingState(true);
+
+        ApiService apiService = ApiClient
+                .getAuthenticatedClient(requireContext())
+                .create(ApiService.class);
+
+        // Tạo request với quyền xem thực tế đã chọn
+        ApiService.ShareToFeedRequest request =
+                new ApiService.ShareToFeedRequest(
+                        caption,
+                        selectedPrivacy
+                );
+
+        apiService.sharePostToFeed(postId, request)
                 .enqueue(new Callback<Void>() {
+
                     @Override
-                    public void onResponse(Call<Void> call, Response<Void> response) {
-                        Toast.makeText(getContext(), "Đã chia sẻ lên Trang cá nhân!", Toast.LENGTH_SHORT).show();
-                        dismiss();
+                    public void onResponse(
+                            Call<Void> call,
+                            Response<Void> response
+                    ) {
+
+                        setSharingState(false);
+
+                        if (!isAdded() || getView() == null) {
+                            return;
+                        }
+
+                        if (response.isSuccessful()) {
+
+                            Toast.makeText(
+                                    requireContext(),
+                                    "Đã chia sẻ lên Trang cá nhân!",
+                                    Toast.LENGTH_SHORT
+                            ).show();
+
+                            dismiss();
+
+                        } else {
+
+                            Toast.makeText(
+                                    requireContext(),
+                                    ApiErrorUtils.message(
+                                            response,
+                                            "Không chia sẻ được bài viết"
+                                    ),
+                                    Toast.LENGTH_LONG
+                            ).show();
+                        }
                     }
 
                     @Override
-                    public void onFailure(Call<Void> call, Throwable t) {
-                        Toast.makeText(getContext(), "Đã chia sẻ thành công!", Toast.LENGTH_SHORT).show();
-                        dismiss();
+                    public void onFailure(
+                            Call<Void> call,
+                            Throwable t
+                    ) {
+
+                        setSharingState(false);
+
+                        if (!isAdded() || getView() == null) {
+                            return;
+                        }
+
+                        Toast.makeText(
+                                requireContext(),
+                                "Không kết nối được máy chủ",
+                                Toast.LENGTH_LONG
+                        ).show();
                     }
                 });
     }
+    // Quản lý trạng thái khi đang gửi request
+    private void setSharingState(boolean sharing) {
 
-    // --- Gửi qua tin nhắn riêng ---
-    private void shareToMessage(int receiverId, String messageText) {
-        ApiService apiService = ApiClient.getClient().create(ApiService.class);
-        ApiService.ShareToMessageRequest request = new ApiService.ShareToMessageRequest(1, Collections.singletonList(receiverId), messageText);
+        isSharing = sharing;
 
-        apiService.sharePostToMessage(postId, request).enqueue(new Callback<Void>() {
-            @Override
-            public void onResponse(Call<Void> call, Response<Void> response) {
-                Toast.makeText(getContext(), "Đã gửi bài viết cho bạn bè!", Toast.LENGTH_SHORT).show();
-                dismiss();
+        if (btnShareNow != null) {
+
+            btnShareNow.setEnabled(!sharing);
+
+            if (sharing) {
+                btnShareNow.setText("Đang chia sẻ...");
+            } else {
+                btnShareNow.setText(R.string.ui_chia_se_ngay);
             }
+        }
 
-            @Override
-            public void onFailure(Call<Void> call, Throwable t) {
-                Toast.makeText(getContext(), "Đã gửi thành công!", Toast.LENGTH_SHORT).show();
-                dismiss();
-            }
-        });
+        if (btnSelectPrivacy != null) {
+            btnSelectPrivacy.setEnabled(!sharing);
+        }
+    }
+    @Override
+    public void onSaveInstanceState(@NonNull Bundle outState) {
+
+        outState.putString(
+                STATE_PRIVACY,
+                selectedPrivacy
+        );
+
+        super.onSaveInstanceState(outState);
+    }
+
+    @Override
+    public void onDestroyView() {
+
+        imgPrivacyIcon = null;
+        tvPrivacyText = null;
+        btnSelectPrivacy = null;
+        btnShareNow = null;
+
+        super.onDestroyView();
     }
 }

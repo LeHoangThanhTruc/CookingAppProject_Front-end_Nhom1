@@ -37,7 +37,7 @@ public class MainActivity extends Activity {
 
     private TextView item(FrameDefinition frame) {
         TextView view = new TextView(this);
-        view.setText(frame.number + ". " + frame.title + "  ›");
+        UiText.set(view, R.string.ui_1_s_2_s_3, frame.number, frame.title);
         view.setTextSize(16);
         view.setTextColor(getColor(R.color.panda_green_dark));
         view.setTypeface(Typeface.DEFAULT, Typeface.BOLD);

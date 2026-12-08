@@ -1,147 +1,49 @@
-<?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    tools:ignore="HardcodedText">
+<merge xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <!-- Lớp ảnh nền dưới cùng -->
-    <ImageView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:contentDescription="@null"
-        android:scaleType="centerCrop"
-        android:src="@drawable/background2" />
+    <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:contentDescription="@null" android:scaleType="centerCrop" android:src="@drawable/background2"/>
 
-    <ScrollView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:fillViewport="true">
+    <ScrollView android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="20dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
 
             <!-- HEADER SECTION -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="30dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="30dp" android:gravity="center_vertical" android:orientation="horizontal" android:baselineAligned="false">
 
                 <!-- Nút Quay lại (Back Button) -->
-                <ImageButton
-                    android:id="@+id/btnBack"
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:background="@android:color/transparent"
-                    android:contentDescription="Quay lại"
-                    android:src="@drawable/ic_arrow_back"
-                    app:tint="@color/panda_green_dark" />
+                <ImageButton android:id="@+id/btnBack" android:layout_width="40dp" android:layout_height="40dp" android:background="@android:color/transparent" android:contentDescription="@string/ui_quay_lai" android:src="@drawable/ic_arrow_back" app:tint="@color/panda_green_dark"/>
 
                 <!-- Tiêu đề màn hình -->
-                <TextView
-                    android:id="@+id/tvTitle"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="12dp"
-                    android:layout_weight="1"
-                    android:text="Nhập mã xác minh"
-                    android:textColor="@color/panda_green_dark"
-                    android:textSize="20sp"
-                    android:textStyle="bold" />
+                <TextView android:id="@+id/tvTitle" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:text="@string/ui_nhap_ma_xac_minh" android:textColor="@color/panda_green_dark" android:textSize="20sp" android:textStyle="bold"/>
 
             </LinearLayout>
 
             <!-- OTP DESCRIPTION -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="30dp"
-                android:gravity="center"
-                android:orientation="vertical">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="30dp" android:gravity="center" android:orientation="vertical">
 
-                <TextView
-                    android:id="@+id/tvOtpDesc"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Mã xác thực đã được gửi đến số Email"
-                    android:textColor="@color/panda_gray"
-                    android:textSize="13sp" />
+                <TextView android:id="@+id/tvOtpDesc" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ui_ma_xac_thuc_da_duoc_gui_den_so_email" android:textColor="@color/panda_gray" android:textSize="13sp"/>
 
-                <TextView
-                    android:id="@+id/tvEmailTarget"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:text="24521868@gm.uit.edu.vn"
-                    android:textColor="@color/panda_green_dark"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
+                <TextView android:id="@+id/tvEmailTarget" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/ui_24521868_gm_uit_edu_vn" android:textColor="@color/panda_green_dark" android:textSize="16sp" android:textStyle="bold"/>
             </LinearLayout>
 
             <!-- OTP DIGIT UNDERLINES / SLOTS -->
             <!-- Ô NHẬP MÃ OTP (thêm mới) -->
-            <EditText
-                android:id="@+id/edtOtp"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="24dp"
-                android:gravity="center"
-                android:importantForAutofill="no"
-                android:inputType="number"
-                android:letterSpacing="0.3"
-                android:maxLength="6"
-                android:textColor="@color/panda_green_dark"
-                android:textSize="22sp"
-                android:textStyle="bold" />
+            <EditText android:id="@+id/edtOtp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="24dp" android:gravity="center" android:importantForAutofill="no" android:inputType="number" android:letterSpacing="0.3" android:maxLength="6" android:textColor="@color/panda_green_dark" android:textSize="22sp" android:textStyle="bold" android:hint="@string/ui_ma_xac_minh_6_chu_so"/>
 
             <!-- NÚT TIẾP THEO -->
-            <LinearLayout
-                android:id="@+id/btnNextOtp"
-                android:layout_width="match_parent"
-                android:layout_height="52dp"
-                android:layout_marginBottom="12dp"
-                android:background="@drawable/bg_button_green"
-                android:clickable="true"
-                android:elevation="1dp"
-                android:focusable="true"
-                android:gravity="center"
-                android:orientation="horizontal">
+            <LinearLayout android:id="@+id/btnNextOtp" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginBottom="12dp" android:background="@drawable/bg_button_green" android:clickable="true" android:elevation="1dp" android:focusable="true" android:gravity="center" android:orientation="horizontal">
 
-                <TextView
-                    android:id="@+id/tvNextOtp"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Tiếp theo"
-                    android:textColor="@color/panda_card"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
+                <TextView android:id="@+id/tvNextOtp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ui_tiep_theo" android:textColor="@color/panda_card" android:textSize="16sp" android:textStyle="bold"/>
             </LinearLayout>
 
             <!-- RESEND TIMER TEXT -->
-            <TextView
-                android:id="@+id/tvResendTimer"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:layout_marginBottom="40dp"
-                android:text="Vui lòng chờ 55 giây để nhận lại mã xác thực"
-                android:textColor="@color/panda_gray"
-                android:textSize="13sp" />
+            <TextView android:id="@+id/tvResendTimer" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center" android:layout_marginBottom="40dp" android:text="@string/ui_vui_long_cho_55_giay_de_nhan_lai_ma_xac_thuc" android:textColor="@color/panda_gray" android:textSize="13sp"/>
 
             <!-- KHOẢNG TRỐNG ĐẨY NỘI DUNG LÊN TRÊN -->
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="0dp"
-                android:layout_weight="1" />
+            <View android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"/>
 
         </LinearLayout>
 
     </ScrollView>
 
-</FrameLayout>
+</merge>

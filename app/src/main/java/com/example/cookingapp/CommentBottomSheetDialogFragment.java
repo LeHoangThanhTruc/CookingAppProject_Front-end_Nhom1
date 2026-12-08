@@ -38,7 +38,7 @@ import okhttp3.RequestBody;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
-
+//Gửi và nhận dữ liệu bình luận
 public class CommentBottomSheetDialogFragment extends BottomSheetDialogFragment {
 
     private int postId;
@@ -186,7 +186,7 @@ public class CommentBottomSheetDialogFragment extends BottomSheetDialogFragment 
             RequestBody requestFile = RequestBody.create(MediaType.parse(mimeType), bytes);
             MultipartBody.Part body = MultipartBody.Part.createFormData("file", fileName, requestFile);
 
-            ApiService apiService = ApiClient.getClient().create(ApiService.class);
+            ApiService apiService = ApiClient.getAuthenticatedClient(requireContext()).create(ApiService.class);
             apiService.uploadMedia(body).enqueue(new Callback<UploadResponse>() {
                 @Override
                 public void onResponse(Call<UploadResponse> call, Response<UploadResponse> response) {
@@ -211,7 +211,7 @@ public class CommentBottomSheetDialogFragment extends BottomSheetDialogFragment 
     // 2. CẬP NHẬT HÀM GỬI BÌNH LUẬN (HỖ TRỢ CẢ TẠO MỚI VÀ EDIT)
     private void sendCommentToBackend(String content, String mediaUrl, String mediaType) {
         btnSendComment.setEnabled(false);
-        ApiService apiService = ApiClient.getClient().create(ApiService.class);
+        ApiService apiService = ApiClient.getAuthenticatedClient(requireContext()).create(ApiService.class);
 
         // NẾU ĐANG TRONG CHẾ ĐỘ CHỈNH SỬA (EDIT)
         if (isEditMode && editingCommentId != -1) {
@@ -304,10 +304,37 @@ public class CommentBottomSheetDialogFragment extends BottomSheetDialogFragment 
 
         checkSendButtonState();
     }
+    // Đồng bộ số lượt bình luận với giao diện bài viết
+    public void notifyCommentCountChanged(int newCommentCount) {
 
+        if (!isAdded() || newCommentCount < 0) {
+            return;
+        }
+
+        if (getActivity() instanceof OnCommentCountChangeListener) {
+
+            OnCommentCountChangeListener listener =
+                    (OnCommentCountChangeListener) getActivity();
+
+            if (isMediaComment) {
+
+                listener.onMediaCommentCountChanged(
+                        targetId,
+                        newCommentCount
+                );
+
+            } else {
+
+                listener.onCommentCountChanged(
+                        targetId,
+                        newCommentCount
+                );
+            }
+        }
+    }
     // 4. CHUYỂN HAM LOAD API THÀNH PUBLIC ĐỂ COMMENTADAPTER GỌI KHI XÓA SUCCESS
     public void loadCommentsFromApi() {
-        ApiService apiService = ApiClient.getClient().create(ApiService.class);
+        ApiService apiService = ApiClient.getAuthenticatedClient(requireContext()).create(ApiService.class);
         Call<CommentListResponse> call = isMediaComment ?
                 apiService.getMediaComments(targetId, 1) :
                 apiService.getComments(targetId, 1);
@@ -340,7 +367,7 @@ public class CommentBottomSheetDialogFragment extends BottomSheetDialogFragment 
         this.isEditMode = true;
 
         if (layoutReplyingState != null && tvReplyingTo != null) {
-            tvReplyingTo.setText("Đang chỉnh sửa bình luận");
+            tvReplyingTo.setText(R.string.ui_dang_chinh_sua_binh_luan);
             layoutReplyingState.setVisibility(View.VISIBLE);
         }
 
@@ -355,7 +382,7 @@ public class CommentBottomSheetDialogFragment extends BottomSheetDialogFragment 
         this.currentReplyParentId = parentCommentId;
         this.isEditMode = false;
 
-        tvReplyingTo.setText("Đang phản hồi " + authorName);
+        UiText.set(tvReplyingTo, R.string.ui_dang_phan_hoi_1_s, authorName);
         layoutReplyingState.setVisibility(View.VISIBLE);
 
         String tag = authorName + " ";

@@ -1,604 +1,76 @@
-<?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    tools:ignore="HardcodedText,Autofill">
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent">
 
     <!-- Lớp ảnh nền dưới cùng -->
-    <ImageView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:contentDescription="@null"
-        android:scaleType="centerCrop"
-        android:src="@drawable/background2" />
+    <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:contentDescription="@null" android:scaleType="centerCrop" android:src="@drawable/background2"/>
 
-    <ScrollView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:fillViewport="true">
+    <ScrollView android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="20dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
 
             <!-- HEADER SECTION -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16dp" android:gravity="center_vertical" android:orientation="horizontal" android:baselineAligned="false">
 
                 <!-- Nút Quay lại (Back Button) -->
-                <ImageButton
-                    android:id="@+id/btnBack"
-                    android:layout_width="44dp"
-                    android:layout_height="44dp"
-                    android:background="@drawable/bg_circle_white"
-                    android:contentDescription="Quay lại"
-                    android:elevation="2dp"
-                    android:src="@drawable/ic_arrow_back"
-                    app:tint="@color/panda_green_dark" />
+                <ImageButton android:id="@+id/btnBack" android:layout_width="44dp" android:layout_height="44dp" android:background="@drawable/bg_circle_white" android:contentDescription="@string/ui_quay_lai" android:elevation="2dp" android:src="@drawable/ic_arrow_back" app:tint="@color/panda_green_dark"/>
 
                 <!-- Khối Tiêu đề màn hình -->
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="14dp"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="14dp" android:layout_weight="1" android:orientation="vertical">
 
-                    <TextView
-                        android:id="@+id/tvTitle"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Món ăn đã lưu"
-                        android:textColor="@color/panda_green_dark"
-                        android:textSize="22sp"
-                        android:textStyle="bold" />
+                    <TextView android:id="@+id/tvTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ui_mon_an_da_luu" android:textColor="@color/panda_green_dark" android:textSize="22sp" android:textStyle="bold"/>
 
-                    <TextView
-                        android:id="@+id/tvSubtitle"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Danh sách các món ăn đã lưu"
-                        android:textColor="@color/panda_gray"
-                        android:textSize="13sp" />
+
                 </LinearLayout>
 
                 <!-- Nút Bookmark (Top Right Icon) -->
-                <ImageButton
-                    android:id="@+id/btnBookmarkHeader"
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:background="@drawable/bg_circle_white"
-                    android:contentDescription="Đã lưu"
-                    android:elevation="2dp"
-                    android:src="@drawable/ic_bookmark"
-                    app:tint="@color/panda_green" />
+                <ImageButton android:id="@+id/btnBookmarkHeader" android:layout_width="40dp" android:layout_height="40dp" android:background="@drawable/bg_circle_white" android:contentDescription="@string/ui_da_luu" android:elevation="2dp" android:src="@drawable/ic_bookmark" app:tint="@color/panda_green" android:visibility="gone"/>
 
             </LinearLayout>
 
             <!-- SEARCH BAR -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:layout_marginBottom="16dp"
-                android:background="@drawable/bg_input_field"
-                android:elevation="1dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:paddingHorizontal="16dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginBottom="16dp" android:background="@drawable/bg_input_field" android:elevation="1dp" android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="16dp">
 
-                <ImageView
-                    android:id="@+id/ivSearchIcon"
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
-                    android:contentDescription="Tìm kiếm"
-                    android:src="@drawable/ic_search"
-                    app:tint="@color/panda_green" />
+                <ImageView android:id="@+id/ivSearchIcon" android:layout_width="20dp" android:layout_height="20dp" android:contentDescription="@string/ui_tim_kiem" android:src="@drawable/ic_search" app:tint="@color/panda_green"/>
 
-                <EditText
-                    android:id="@+id/etSearchSaved"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_marginStart="10dp"
-                    android:background="@null"
-                    android:hint="Tìm trong danh sách đã lưu..."
-                    android:inputType="text"
-                    android:textColor="@color/panda_green_dark"
-                    android:textColorHint="@color/panda_gray"
-                    android:textSize="14sp" />
+                <EditText android:id="@+id/etSearchSaved" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginStart="10dp" android:background="@null" android:hint="@string/ui_tim_trong_danh_sach_da_luu" android:inputType="text" android:textColor="@color/panda_green_dark" android:textColorHint="@color/panda_gray" android:textSize="14sp" android:importantForAutofill="no"/>
             </LinearLayout>
 
             <!-- FILTER CHIPS ROW -->
-            <HorizontalScrollView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp"
-                android:scrollbars="none">
+            <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16dp" android:scrollbars="none">
 
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal">
+                <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal">
 
-                    <!-- Chip 1: Tất cả (Selected) -->
-                    <TextView
-                        android:id="@+id/chipAll"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginEnd="8dp"
-                        android:background="@drawable/bg_chip_selected"
-                        android:clickable="true"
-                        android:focusable="true"
-                        android:gravity="center"
-                        android:paddingHorizontal="18dp"
-                        android:paddingVertical="9dp"
-                        android:text="Tất cả"
-                        android:textColor="@android:color/white"
-                        android:textSize="13sp"
-                        android:textStyle="bold" />
+                    <TextView android:id="@+id/chipAll" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="8dp" android:background="@drawable/bg_button_green" android:clickable="true" android:focusable="true" android:paddingHorizontal="16dp" android:paddingVertical="9dp" android:text="Tất cả" android:textColor="#FFFFFF" android:textSize="13sp"/>
 
-                    <!-- Chip 2: Món chính -->
-                    <TextView
-                        android:id="@+id/chipMain"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginEnd="8dp"
-                        android:background="@drawable/bg_chip_normal"
-                        android:clickable="true"
-                        android:focusable="true"
-                        android:gravity="center"
-                        android:paddingHorizontal="18dp"
-                        android:paddingVertical="9dp"
-                        android:text="Món chính"
-                        android:textColor="@color/panda_green_dark"
-                        android:textSize="13sp"
-                        android:textStyle="bold" />
+                    <TextView android:id="@+id/chipVegetarian" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="8dp" android:background="@drawable/bg_pill_white" android:clickable="true" android:focusable="true" android:paddingHorizontal="16dp" android:paddingVertical="9dp" android:text="Món chay" android:textColor="#193B1C" android:textSize="13sp"/>
 
-                    <!-- Chip 3: Nhanh gọn -->
-                    <TextView
-                        android:id="@+id/chipQuick"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginEnd="8dp"
-                        android:background="@drawable/bg_chip_normal"
-                        android:clickable="true"
-                        android:focusable="true"
-                        android:gravity="center"
-                        android:paddingHorizontal="18dp"
-                        android:paddingVertical="9dp"
-                        android:text="Nhanh gọn"
-                        android:textColor="@color/panda_green_dark"
-                        android:textSize="13sp"
-                        android:textStyle="bold" />
+                    <TextView android:id="@+id/chipAppetizer" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="8dp" android:background="@drawable/bg_pill_white" android:clickable="true" android:focusable="true" android:paddingHorizontal="16dp" android:paddingVertical="9dp" android:text="Món khai vị" android:textColor="#193B1C" android:textSize="13sp"/>
 
-                    <!-- Chip 4: Tráng miệng -->
-                    <TextView
-                        android:id="@+id/chipDessert"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:background="@drawable/bg_chip_normal"
-                        android:clickable="true"
-                        android:focusable="true"
-                        android:gravity="center"
-                        android:paddingHorizontal="18dp"
-                        android:paddingVertical="9dp"
-                        android:text="Tráng miệng"
-                        android:textColor="@color/panda_green_dark"
-                        android:textSize="13sp"
-                        android:textStyle="bold" />
+                    <TextView android:id="@+id/chipMain" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="8dp" android:background="@drawable/bg_pill_white" android:clickable="true" android:focusable="true" android:paddingHorizontal="16dp" android:paddingVertical="9dp" android:text="Món chính" android:textColor="#193B1C" android:textSize="13sp"/>
+
+                    <TextView android:id="@+id/chipSoup" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="8dp" android:background="@drawable/bg_pill_white" android:clickable="true" android:focusable="true" android:paddingHorizontal="16dp" android:paddingVertical="9dp" android:text="Món canh" android:textColor="#193B1C" android:textSize="13sp"/>
+
+                    <TextView android:id="@+id/chipVegetable" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="8dp" android:background="@drawable/bg_pill_white" android:clickable="true" android:focusable="true" android:paddingHorizontal="16dp" android:paddingVertical="9dp" android:text="Món rau" android:textColor="#193B1C" android:textSize="13sp"/>
+
+                    <TextView android:id="@+id/chipStarch" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="8dp" android:background="@drawable/bg_pill_white" android:clickable="true" android:focusable="true" android:paddingHorizontal="16dp" android:paddingVertical="9dp" android:text="Món tinh bột" android:textColor="#193B1C" android:textSize="13sp"/>
+
+                    <TextView android:id="@+id/chipDessert" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="8dp" android:background="@drawable/bg_pill_white" android:clickable="true" android:focusable="true" android:paddingHorizontal="16dp" android:paddingVertical="9dp" android:text="Món tráng miệng" android:textColor="#193B1C" android:textSize="13sp"/>
+
+                    <TextView android:id="@+id/chipBeverage" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="8dp" android:background="@drawable/bg_pill_white" android:clickable="true" android:focusable="true" android:paddingHorizontal="16dp" android:paddingVertical="9dp" android:text="Đồ uống" android:textColor="#193B1C" android:textSize="13sp"/>
 
                 </LinearLayout>
             </HorizontalScrollView>
 
-            <!-- RECIPE ITEM 1: GỎI CUỐN TÔM THỊT -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
-                android:background="@drawable/bg_card"
-                android:elevation="2dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:padding="16dp">
-
-                <ImageView
-                    android:id="@+id/ivRecipe1"
-                    android:layout_width="72dp"
-                    android:layout_height="72dp"
-                    android:background="@drawable/bg_circle_cream"
-                    android:contentDescription="Món ăn"
-                    android:scaleType="centerCrop"
-                    android:src="@drawable/ic_gear" />
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="14dp"
-                    android:layout_marginEnd="8dp"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:id="@+id/tvRecipe1Category"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Món cuốn"
-                        android:textColor="@color/panda_green"
-                        android:textSize="12sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/tvRecipe1Title"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:text="Gỏi Cuốn Tôm Thịt"
-                        android:textColor="@color/panda_green_dark"
-                        android:textSize="16sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/tvRecipe1Details"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:text="15 phút • Dễ • 4 người"
-                        android:textColor="@color/panda_gray"
-                        android:textSize="12sp" />
-
-                    <!-- Rating row -->
-                    <LinearLayout
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
-
-                        <ImageView
-                            android:layout_width="14dp"
-                            android:layout_height="14dp"
-                            android:contentDescription="Star"
-                            android:src="@drawable/ic_star"
-                            app:tint="#F59E0B" />
-
-                        <TextView
-                            android:id="@+id/tvRecipe1Rating"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="4dp"
-                            android:text="4.8"
-                            android:textColor="@color/panda_green_dark"
-                            android:textSize="12sp"
-                            android:textStyle="bold" />
-                    </LinearLayout>
-                </LinearLayout>
-
-                <ImageButton
-                    android:id="@+id/btnBookmark1"
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:background="@drawable/bg_badge_published"
-                    android:contentDescription="Đã lưu"
-                    android:src="@drawable/ic_bookmark"
-                    app:tint="@color/panda_green" />
-            </LinearLayout>
-
-            <!-- RECIPE ITEM 2: CƠM GÀ XỐI MỠ -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
-                android:background="@drawable/bg_card"
-                android:elevation="2dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:padding="16dp">
-
-                <ImageView
-                    android:id="@+id/ivRecipe2"
-                    android:layout_width="72dp"
-                    android:layout_height="72dp"
-                    android:background="@drawable/bg_circle_cream"
-                    android:contentDescription="Món ăn"
-                    android:scaleType="centerCrop"
-                    android:src="@drawable/ic_gear" />
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="14dp"
-                    android:layout_marginEnd="8dp"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:id="@+id/tvRecipe2Category"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Món chính"
-                        android:textColor="@color/panda_green"
-                        android:textSize="12sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/tvRecipe2Title"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:text="Cơm Gà Xối Mỡ"
-                        android:textColor="@color/panda_green_dark"
-                        android:textSize="16sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/tvRecipe2Details"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:text="35 phút • Trung bình"
-                        android:textColor="@color/panda_gray"
-                        android:textSize="12sp" />
-
-                    <!-- Rating row -->
-                    <LinearLayout
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
-
-                        <ImageView
-                            android:layout_width="14dp"
-                            android:layout_height="14dp"
-                            android:contentDescription="Star"
-                            android:src="@drawable/ic_star"
-                            app:tint="#F59E0B" />
-
-                        <TextView
-                            android:id="@+id/tvRecipe2Rating"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="4dp"
-                            android:text="4.7"
-                            android:textColor="@color/panda_green_dark"
-                            android:textSize="12sp"
-                            android:textStyle="bold" />
-                    </LinearLayout>
-                </LinearLayout>
-
-                <ImageButton
-                    android:id="@+id/btnBookmark2"
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:background="@drawable/bg_badge_published"
-                    android:contentDescription="Đã lưu"
-                    android:src="@drawable/ic_bookmark"
-                    app:tint="@color/panda_green" />
-            </LinearLayout>
-
-            <!-- RECIPE ITEM 3: CHÈ KHÚC BẠCH -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
-                android:background="@drawable/bg_card"
-                android:elevation="2dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:padding="16dp">
-
-                <ImageView
-                    android:id="@+id/ivRecipe3"
-                    android:layout_width="72dp"
-                    android:layout_height="72dp"
-                    android:background="@drawable/bg_circle_cream"
-                    android:contentDescription="Món ăn"
-                    android:scaleType="centerCrop"
-                    android:src="@drawable/ic_gear" />
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="14dp"
-                    android:layout_marginEnd="8dp"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:id="@+id/tvRecipe3Category"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Tráng miệng"
-                        android:textColor="@color/panda_green"
-                        android:textSize="12sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/tvRecipe3Title"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:text="Chè Khúc Bạch"
-                        android:textColor="@color/panda_green_dark"
-                        android:textSize="16sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/tvRecipe3Details"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:text="25 phút • Dễ"
-                        android:textColor="@color/panda_gray"
-                        android:textSize="12sp" />
-
-                    <!-- Rating row -->
-                    <LinearLayout
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
-
-                        <ImageView
-                            android:layout_width="14dp"
-                            android:layout_height="14dp"
-                            android:contentDescription="Star"
-                            android:src="@drawable/ic_star"
-                            app:tint="#F59E0B" />
-
-                        <TextView
-                            android:id="@+id/tvRecipe3Rating"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="4dp"
-                            android:text="4.9"
-                            android:textColor="@color/panda_green_dark"
-                            android:textSize="12sp"
-                            android:textStyle="bold" />
-                    </LinearLayout>
-                </LinearLayout>
-
-                <ImageButton
-                    android:id="@+id/btnBookmark3"
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:background="@drawable/bg_badge_published"
-                    android:contentDescription="Đã lưu"
-                    android:src="@drawable/ic_bookmark"
-                    app:tint="@color/panda_green" />
-            </LinearLayout>
-
-            <!-- RECIPE ITEM 4: MÌ Ý SỐT BÒ BẰM -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp"
-                android:background="@drawable/bg_card"
-                android:elevation="2dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:padding="16dp">
-
-                <ImageView
-                    android:id="@+id/ivRecipe4"
-                    android:layout_width="72dp"
-                    android:layout_height="72dp"
-                    android:background="@drawable/bg_circle_cream"
-                    android:contentDescription="Món ăn"
-                    android:scaleType="centerCrop"
-                    android:src="@drawable/ic_gear" />
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="14dp"
-                    android:layout_marginEnd="8dp"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:id="@+id/tvRecipe4Category"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Món nhanh"
-                        android:textColor="@color/panda_green"
-                        android:textSize="12sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/tvRecipe4Title"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:text="Mì Ý Sốt Bò Bằm"
-                        android:textColor="@color/panda_green_dark"
-                        android:textSize="16sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/tvRecipe4Details"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:text="20 phút • Dễ"
-                        android:textColor="@color/panda_gray"
-                        android:textSize="12sp" />
-
-                    <!-- Rating row -->
-                    <LinearLayout
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
-
-                        <ImageView
-                            android:layout_width="14dp"
-                            android:layout_height="14dp"
-                            android:contentDescription="Star"
-                            android:src="@drawable/ic_star"
-                            app:tint="#F59E0B" />
-
-                        <TextView
-                            android:id="@+id/tvRecipe4Rating"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="4dp"
-                            android:text="4.6"
-                            android:textColor="@color/panda_green_dark"
-                            android:textSize="12sp"
-                            android:textStyle="bold" />
-                    </LinearLayout>
-                </LinearLayout>
-
-                <ImageButton
-                    android:id="@+id/btnBookmark4"
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:background="@drawable/bg_badge_published"
-                    android:contentDescription="Đã lưu"
-                    android:src="@drawable/ic_bookmark"
-                    app:tint="@color/panda_green" />
-            </LinearLayout>
+            <TextView android:id="@+id/recipeListStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="16dp" android:text="@string/ui_dang_tai_danh_sach_2" android:textColor="@color/panda_green_dark" android:accessibilityLiveRegion="polite"/>
+            <Button android:id="@+id/recipeListRetry" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ui_thu_lai" android:visibility="gone"/>
+            <Button android:id="@+id/recipeListExplore" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ui_kham_pha_cong_thuc" android:visibility="gone"/>
+            <LinearLayout android:id="@+id/recipeList" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>
 
             <!-- BOTTOM BUTTON: LÊN LỊCH NẤU ĂN -->
-            <LinearLayout
-                android:id="@+id/btnScheduleCooking"
-                android:layout_width="match_parent"
-                android:layout_height="52dp"
-                android:layout_marginBottom="16dp"
-                android:background="@drawable/bg_card"
-                android:clickable="true"
-                android:elevation="2dp"
-                android:focusable="true"
-                android:gravity="center"
-                android:orientation="horizontal">
+            <LinearLayout android:id="@+id/btnScheduleCooking" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginBottom="16dp" android:background="@drawable/bg_card" android:clickable="true" android:elevation="2dp" android:focusable="true" android:gravity="center" android:orientation="horizontal">
 
-                <ImageView
-                    android:id="@+id/ivPlusIcon"
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
-                    android:layout_marginEnd="6dp"
-                    android:contentDescription="Thêm"
-                    android:src="@drawable/ic_plus"
-                    app:tint="@color/panda_green" />
+                <ImageView android:id="@+id/ivPlusIcon" android:layout_width="20dp" android:layout_height="20dp" android:layout_marginEnd="6dp" android:contentDescription="@string/ui_them" android:src="@drawable/ic_plus" app:tint="@color/panda_green"/>
 
-                <TextView
-                    android:id="@+id/tvScheduleCooking"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Lên lịch nấu ăn"
-                    android:textColor="@color/panda_green"
-                    android:textSize="15sp"
-                    android:textStyle="bold" />
+                <TextView android:id="@+id/tvScheduleCooking" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ui_len_lich_nau_an" android:textColor="@color/panda_green" android:textSize="15sp" android:textStyle="bold"/>
             </LinearLayout>
 
         </LinearLayout>

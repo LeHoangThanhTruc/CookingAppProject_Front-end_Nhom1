@@ -2,16 +2,10 @@ package com.example.cookingapp;
 
 import android.app.Activity;
 import android.content.Context;
-import android.graphics.Color;
 import android.os.CountDownTimer;
-import android.text.Editable;
-import android.text.TextWatcher;
-import android.view.View;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
 import android.widget.TextView;
-
-import androidx.core.content.ContextCompat;
 
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -99,55 +93,14 @@ public final class PasswordResetHelper {
 
     // ---------------- Giao diện OTP ----------------
 
-    /** Tô màu 6 gạch chân theo số chữ số đã nhập trong ô edtOtp. */
+    /** Focus the retained email OTP input when the screen opens. */
     public static void bindOtpInput(Activity activity, EditText edtOtp) {
-        if (edtOtp == null) {
-            return;
-        }
-        final int[] slotIds = {
-                R.id.viewOtp1, R.id.viewOtp2, R.id.viewOtp3,
-                R.id.viewOtp4, R.id.viewOtp5, R.id.viewOtp6
-        };
-        final int active = ContextCompat.getColor(activity, R.color.panda_green);
-        final int inactive = Color.parseColor("#CBD5E1");
-
-        // Bấm vào 6 gạch chân (hoặc khi vừa mở màn hình) thì chuyển con trỏ vào ô nhập và bật bàn phím
-        final View.OnClickListener focusInput = v -> {
+        if (edtOtp == null) return;
+        edtOtp.postDelayed(() -> {
             edtOtp.requestFocus();
-            InputMethodManager imm =
-                    (InputMethodManager) activity.getSystemService(Context.INPUT_METHOD_SERVICE);
-            if (imm != null) {
-                imm.showSoftInput(edtOtp, InputMethodManager.SHOW_IMPLICIT);
-            }
-        };
-        for (int slotId : slotIds) {
-            View slot = activity.findViewById(slotId);
-            if (slot != null) {
-                slot.setOnClickListener(focusInput);
-            }
-        }
-        edtOtp.postDelayed(() -> focusInput.onClick(edtOtp), 300);
-
-        edtOtp.addTextChangedListener(new TextWatcher() {
-            @Override
-            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-            }
-
-            @Override
-            public void onTextChanged(CharSequence s, int start, int before, int count) {
-            }
-
-            @Override
-            public void afterTextChanged(Editable s) {
-                int highlighted = Math.max(s.length(), 1);
-                for (int i = 0; i < slotIds.length; i++) {
-                    View slot = activity.findViewById(slotIds[i]);
-                    if (slot != null) {
-                        slot.setBackgroundColor(i < highlighted ? active : inactive);
-                    }
-                }
-            }
-        });
+            InputMethodManager imm = (InputMethodManager) activity.getSystemService(Context.INPUT_METHOD_SERVICE);
+            if (imm != null) imm.showSoftInput(edtOtp, InputMethodManager.SHOW_IMPLICIT);
+        }, 300);
     }
 
     /**
@@ -165,12 +118,12 @@ public final class PasswordResetHelper {
             @Override
             public void onTick(long millisUntilFinished) {
                 long seconds = (millisUntilFinished + 999L) / 1000L;
-                label.setText("Vui lòng chờ " + seconds + " giây để nhận lại mã xác thực");
+                UiText.set(label, R.string.ui_vui_long_cho_1_s_giay_de_nhan_lai_ma_xac_thuc, seconds);
             }
 
             @Override
             public void onFinish() {
-                label.setText("Gửi lại mã xác thực");
+                label.setText(R.string.ui_gui_lai_ma_xac_thuc);
                 label.setClickable(true);
                 label.setOnClickListener(v -> onResend.run());
             }

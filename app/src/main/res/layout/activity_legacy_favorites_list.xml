@@ -1,0 +1,89 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent">
+
+    <!-- Lớp ảnh nền dưới cùng -->
+    <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:contentDescription="@null" android:scaleType="centerCrop" android:src="@drawable/background2"/>
+
+    <ScrollView android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+
+            <!-- HEADER SECTION -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16dp" android:gravity="center_vertical" android:orientation="horizontal" android:baselineAligned="false">
+
+                <!-- Nút Quay lại (Back Button) -->
+                <ImageButton android:id="@+id/btnBack" android:layout_width="44dp" android:layout_height="44dp" android:background="@drawable/bg_circle_white" android:contentDescription="@string/ui_quay_lai" android:elevation="2dp" android:src="@drawable/ic_arrow_back" app:tint="@color/panda_green_dark"/>
+
+                <!-- Khối Tiêu đề màn hình -->
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="14dp" android:layout_weight="1" android:orientation="vertical">
+
+                    <TextView android:id="@+id/tvHeaderCategory" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ui_yeu_thich" android:textColor="#8AA68A" android:textSize="12sp" android:textStyle="bold"/>
+
+                    <TextView android:id="@+id/tvTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ui_danh_sach_yeu_thich" android:textColor="@color/panda_green_dark" android:textSize="22sp" android:textStyle="bold"/>
+
+                    <TextView android:id="@+id/tvSubtitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ui_nhung_cong_thuc_ban_yeu_thich" android:textColor="@color/panda_gray" android:textSize="13sp"/>
+                </LinearLayout>
+
+                <!-- Nút Yêu thích (Top Right Heart Icon) -->
+                <ImageButton android:id="@+id/btnHeartHeader" android:layout_width="40dp" android:layout_height="40dp" android:background="@drawable/bg_circle_white" android:contentDescription="@string/ui_yeu_thich" android:elevation="2dp" android:src="@drawable/ic_heart" app:tint="@color/panda_green" android:visibility="gone"/>
+
+            </LinearLayout>
+
+            <!-- SEARCH BAR -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginBottom="16dp" android:background="@drawable/bg_input_field" android:elevation="1dp" android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="16dp">
+
+                <ImageView android:id="@+id/ivSearchIcon" android:layout_width="20dp" android:layout_height="20dp" android:contentDescription="@string/ui_tim_kiem" android:src="@drawable/ic_search" app:tint="@color/panda_green"/>
+
+                <EditText android:id="@+id/etSearchFavorite" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginStart="10dp" android:background="@null" android:hint="@string/ui_tim_trong_danh_sach_yeu_thich" android:inputType="text" android:textColor="@color/panda_green_dark" android:textColorHint="@color/panda_gray" android:textSize="14sp" android:importantForAutofill="no"/>
+            </LinearLayout>
+
+            <!-- FILTER CHIPS ROW -->
+            <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16dp" android:scrollbars="none">
+
+                <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal">
+
+                    <!-- Chip 1: Tất cả (Selected) -->
+                    <TextView android:id="@+id/chipAll" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="8dp" android:background="@drawable/bg_chip_selected" android:clickable="true" android:focusable="true" android:gravity="center" android:paddingHorizontal="18dp" android:paddingVertical="9dp" android:text="@string/ui_tat_ca" android:textColor="@android:color/white" android:textSize="13sp" android:textStyle="bold"/>
+
+                    <!-- Chip 2: Món chính -->
+                    <TextView android:id="@+id/chipMain" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="8dp" android:background="@drawable/bg_chip_normal" android:clickable="true" android:focusable="true" android:gravity="center" android:paddingHorizontal="18dp" android:paddingVertical="9dp" android:text="@string/ui_mon_chinh" android:textColor="@color/panda_green_dark" android:textSize="13sp" android:textStyle="bold"/>
+
+                    <!-- Chip 3: Nhanh gọn -->
+                    <TextView android:id="@+id/chipQuick" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="8dp" android:background="@drawable/bg_chip_normal" android:clickable="true" android:focusable="true" android:gravity="center" android:paddingHorizontal="18dp" android:paddingVertical="9dp" android:text="@string/ui_nhanh_gon" android:textColor="@color/panda_green_dark" android:textSize="13sp" android:textStyle="bold"/>
+
+                    <!-- Chip 4: Tráng miệng -->
+                    <TextView android:id="@+id/chipDessert" android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/bg_chip_normal" android:clickable="true" android:focusable="true" android:gravity="center" android:paddingHorizontal="18dp" android:paddingVertical="9dp" android:text="@string/ui_trang_mieng" android:textColor="@color/panda_green_dark" android:textSize="13sp" android:textStyle="bold"/>
+
+                </LinearLayout>
+            </HorizontalScrollView>
+
+            <!-- SUMMARY BANNER CARD -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16dp" android:background="@drawable/bg_card" android:elevation="2dp" android:gravity="center_vertical" android:orientation="horizontal" android:padding="16dp" android:baselineAligned="false">
+
+                <ImageView android:id="@+id/ivSummaryIcon" android:layout_width="44dp" android:layout_height="44dp" android:background="@drawable/bg_circle_cream" android:contentDescription="@string/ui_yeu_thich" android:padding="10dp" android:src="@drawable/ic_heart" app:tint="@color/panda_green"/>
+
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="14dp" android:layout_weight="1" android:orientation="vertical">
+
+                    <TextView android:id="@+id/tvSummaryTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ui_dang_tai_danh_sach" android:textColor="@color/panda_green_dark" android:textSize="15sp" android:textStyle="bold"/>
+
+                    <TextView android:id="@+id/tvSummaryDesc" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="" android:textColor="@color/panda_gray" android:textSize="12sp"/>
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView android:id="@+id/recipeListStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="16dp" android:text="@string/ui_dang_tai_danh_sach_2" android:textColor="@color/panda_green_dark" android:accessibilityLiveRegion="polite"/>
+            <Button android:id="@+id/recipeListRetry" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ui_thu_lai" android:visibility="gone"/>
+            <Button android:id="@+id/recipeListExplore" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ui_kham_pha_cong_thuc" android:visibility="gone"/>
+            <LinearLayout android:id="@+id/recipeList" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>
+
+            <!-- BOTTOM BUTTON: KHÁM PHÁ THÊM CÔNG THỨC -->
+            <LinearLayout android:id="@+id/btnExploreMore" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginBottom="16dp" android:background="@drawable/bg_card" android:clickable="true" android:elevation="2dp" android:focusable="true" android:gravity="center" android:orientation="horizontal">
+
+                <ImageView android:id="@+id/ivPlusIcon" android:layout_width="20dp" android:layout_height="20dp" android:layout_marginEnd="6dp" android:contentDescription="@string/ui_them" android:src="@drawable/ic_plus" app:tint="@color/panda_green"/>
+
+                <TextView android:id="@+id/tvExploreMore" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ui_kham_pha_them_cong_thuc" android:textColor="@color/panda_green" android:textSize="15sp" android:textStyle="bold"/>
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</FrameLayout>

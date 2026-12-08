@@ -41,7 +41,8 @@ public class Post implements Serializable {
 
     @SerializedName("is_liked")
     private boolean isLiked;
-
+    @SerializedName("is_saved")
+    private boolean isSaved;
     @SerializedName("original_post")
     private Post originalPost;
 
@@ -81,6 +82,13 @@ public class Post implements Serializable {
 
     public boolean isLiked() { return isLiked; }
     public void setLiked(boolean liked) { isLiked = liked; }
+    public boolean isSaved() {
+        return isSaved;
+    }
+
+    public void setSaved(boolean saved) {
+        isSaved = saved;
+    }
 
     public Post getOriginalPost() { return originalPost; }
     public void setOriginalPost(Post originalPost) { this.originalPost = originalPost; }
@@ -93,11 +101,15 @@ public class Post implements Serializable {
         @SerializedName("full_name")
         private String fullName;
 
+        @SerializedName("username")
+        private String username;
+
         @SerializedName("avatar_url")
         private String avatarUrl;
 
         public int getUserId() { return userId; }
         public String getFullName() { return fullName; }
+        public String getUsername() { return username; }
         public String getAvatarUrl() { return avatarUrl; }
     }
 
@@ -166,7 +178,8 @@ public class Post implements Serializable {
 
         @SerializedName("ingredients")
         private List<Ingredient> ingredients;
-
+        @SerializedName("ingredient_media")
+        private List<Media> ingredientMedia;
         @SerializedName("steps")
         private List<Step> steps;
 
@@ -194,7 +207,13 @@ public class Post implements Serializable {
 
         public List<Ingredient> getIngredients() { return ingredients; }
         public void setIngredients(List<Ingredient> ingredients) { this.ingredients = ingredients; }
+        public List<Media> getIngredientMedia() {
+            return ingredientMedia;
+        }
 
+        public void setIngredientMedia(List<Media> ingredientMedia) {
+            this.ingredientMedia = ingredientMedia;
+        }
         public List<Step> getSteps() { return steps; }
         public void setSteps(List<Step> steps) { this.steps = steps; }
     }
@@ -233,7 +252,8 @@ public class Post implements Serializable {
 
         @SerializedName("media_type")
         private String mediaType;
-
+        @SerializedName("media_list")
+        private List<Media> mediaList;
         public int getStepNumber() { return stepNumber; }
         public void setStepNumber(int stepNumber) { this.stepNumber = stepNumber; }
 
@@ -245,5 +265,12 @@ public class Post implements Serializable {
 
         public String getMediaType() { return mediaType; }
         public void setMediaType(String mediaType) { this.mediaType = mediaType; }
+        public List<Media> getMediaList() {
+            return mediaList;
+        }
+
+        public void setMediaList(List<Media> mediaList) {
+            this.mediaList = mediaList;
+        }
     }
 }

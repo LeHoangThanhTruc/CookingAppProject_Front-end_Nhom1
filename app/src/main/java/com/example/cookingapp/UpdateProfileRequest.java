@@ -11,9 +11,20 @@ public class UpdateProfileRequest {
 
     private final String bio;
 
+    private final String username;
+
     public UpdateProfileRequest(String fullName, String phoneNumber, String bio) {
+        this(fullName, phoneNumber, bio, null);
+    }
+
+    private UpdateProfileRequest(String fullName, String phoneNumber, String bio, String username) {
         this.fullName = fullName;
         this.phoneNumber = phoneNumber;
         this.bio = bio;
+        this.username = username;
+    }
+
+    public static UpdateProfileRequest withUsername(String username) {
+        return new UpdateProfileRequest(null, null, null, username);
     }
 }

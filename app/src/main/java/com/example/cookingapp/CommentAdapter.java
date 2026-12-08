@@ -3,6 +3,7 @@ package com.example.cookingapp;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -26,7 +27,7 @@ import java.util.Locale;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
-
+//Chuyển dữ liệu thành giao diện bình luận
 public class CommentAdapter extends RecyclerView.Adapter<CommentAdapter.CommentViewHolder> {
 
     private final Context context;
@@ -51,12 +52,17 @@ public class CommentAdapter extends RecyclerView.Adapter<CommentAdapter.CommentV
         Comment cmt = commentList.get(position);
 
         if (cmt.getAuthor() != null) {
-            holder.tvCmtAuthor.setText(cmt.getAuthor().getFullName());
+            holder.tvCmtAuthor.setText(cmt.getAuthor().getUsername());
             if (cmt.getAuthor().getAvatarUrl() != null) {
                 Glide.with(context).load(cmt.getAuthor().getAvatarUrl()).into(holder.imgCmtAvatar);
             }
         }
-
+        // Mở Trang cá nhân người bình luận
+        bindAuthorClick(
+                cmt.getAuthor(),
+                holder.imgCmtAvatar,
+                holder.tvCmtAuthor
+        );
         // Nội dung text
         if (cmt.getContent() != null && !cmt.getContent().isEmpty()) {
             holder.tvCmtContent.setVisibility(View.VISIBLE);
@@ -73,7 +79,9 @@ public class CommentAdapter extends RecyclerView.Adapter<CommentAdapter.CommentV
         // Hiển thị Media đính kèm (ảnh/GIF)
         if (cmt.getMediaUrl() != null && !cmt.getMediaUrl().isEmpty()) {
             holder.imgCmtMedia.setVisibility(View.VISIBLE);
-            Glide.with(context).load(cmt.getMediaUrl()).into(holder.imgCmtMedia);
+            Glide.with(context)
+                    .load(ApiClient.resolveUrl(cmt.getMediaUrl()))
+                    .into(holder.imgCmtMedia);
         } else {
             holder.imgCmtMedia.setVisibility(View.GONE);
         }
@@ -103,7 +111,7 @@ public class CommentAdapter extends RecyclerView.Adapter<CommentAdapter.CommentV
         // Bấm nút "Trả lời"
         holder.btnReply.setOnClickListener(v -> {
             if (fragment != null && cmt.getAuthor() != null) {
-                fragment.startReplyMode(cmt.getCommentId(), cmt.getAuthor().getFullName());
+                fragment.startReplyMode(cmt.getCommentId(), cmt.getAuthor().getUsername());
             }
         });
 
@@ -111,7 +119,7 @@ public class CommentAdapter extends RecyclerView.Adapter<CommentAdapter.CommentV
         List<Comment> replies = cmt.getReplies();
         if (replies != null && !replies.isEmpty()) {
             holder.btnToggleReplies.setVisibility(View.VISIBLE);
-            holder.btnToggleReplies.setText("Xem " + replies.size() + " câu trả lời");
+            UiText.set(holder.btnToggleReplies, R.string.ui_xem_1_s_cau_tra_loi, replies.size());
             holder.btnToggleReplies.setCompoundDrawablesWithIntrinsicBounds(R.drawable.ic_chevron_down, 0, 0, 0);
 
             holder.btnToggleReplies.setOnClickListener(v -> {
@@ -122,7 +130,7 @@ public class CommentAdapter extends RecyclerView.Adapter<CommentAdapter.CommentV
                     for (Comment reply : replies) {
                         View replyView = LayoutInflater.from(context).inflate(R.layout.item_comment, holder.layoutSubReplies, false);
 
-                        // 🟢 1B. SỰ KIỆN NHẤN GIỮ BÌNH LUẬN CON ĐỂ MỞ MENU OPTIONS
+                        // SỰ KIỆN NHẤN GIỮ BÌNH LUẬN CON ĐỂ MỞ MENU OPTIONS
                         replyView.setOnLongClickListener(subV -> {
                             showCommentOptionsMenu(reply);
                             return true;
@@ -142,9 +150,17 @@ public class CommentAdapter extends RecyclerView.Adapter<CommentAdapter.CommentV
                         TextView tvSubDislikeCount = replyView.findViewById(R.id.tvDislikeCount);
 
                         if (reply.getAuthor() != null) {
-                            tvAuthor.setText(reply.getAuthor().getFullName());
+                            tvAuthor.setText(reply.getAuthor().getUsername());
                             Glide.with(context).load(reply.getAuthor().getAvatarUrl()).into(imgAvatar);
                         }
+
+                        // Mở Trang cá nhân người phản hồi
+                        bindAuthorClick(
+                                reply.getAuthor(),
+                                imgAvatar,
+                                tvAuthor
+                        );
+
                         tvContent.setText(reply.getContent());
 
                         if (reply.getCreatedAt() != null && tvTimeAgo != null) {
@@ -153,7 +169,9 @@ public class CommentAdapter extends RecyclerView.Adapter<CommentAdapter.CommentV
 
                         if (reply.getMediaUrl() != null && !reply.getMediaUrl().isEmpty()) {
                             imgMedia.setVisibility(View.VISIBLE);
-                            Glide.with(context).load(reply.getMediaUrl()).into(imgMedia);
+                            Glide.with(context)
+                                    .load(ApiClient.resolveUrl(reply.getMediaUrl()))
+                                    .into(imgMedia);
                         }
 
                         // LIKE/DISLIKE CHO COMMENT CON
@@ -172,18 +190,18 @@ public class CommentAdapter extends RecyclerView.Adapter<CommentAdapter.CommentV
 
                         btnSubReply.setOnClickListener(subV -> {
                             if (fragment != null && reply.getAuthor() != null) {
-                                fragment.startReplyMode(cmt.getCommentId(), reply.getAuthor().getFullName());
+                                fragment.startReplyMode(cmt.getCommentId(), reply.getAuthor().getUsername());
                             }
                         });
 
                         holder.layoutSubReplies.addView(replyView);
                     }
 
-                    holder.btnToggleReplies.setText("Ẩn câu trả lời");
+                    holder.btnToggleReplies.setText(R.string.ui_an_cau_tra_loi);
                     holder.btnToggleReplies.setCompoundDrawablesWithIntrinsicBounds(R.drawable.ic_chevron_up, 0, 0, 0);
                 } else {
                     holder.layoutSubReplies.setVisibility(View.GONE);
-                    holder.btnToggleReplies.setText("Xem " + replies.size() + " câu trả lời");
+                    UiText.set(holder.btnToggleReplies, R.string.ui_xem_1_s_cau_tra_loi, replies.size());
                     holder.btnToggleReplies.setCompoundDrawablesWithIntrinsicBounds(R.drawable.ic_chevron_down, 0, 0, 0);
                 }
             });
@@ -197,17 +215,42 @@ public class CommentAdapter extends RecyclerView.Adapter<CommentAdapter.CommentV
     public int getItemCount() {
         return commentList != null ? commentList.size() : 0;
     }
+    // Kiểm tra bình luận có thuộc tài khoản đang đăng nhập không
+    private boolean isOwnComment(Comment comment) {
 
+        int currentUserId =
+                SessionManager.getCurrentUserId(context);
+
+        return currentUserId > 0
+                && comment != null
+                && comment.getAuthor() != null
+                && comment.getAuthor().getUserId() == currentUserId;
+    }
     // 2. BỔ SUNG HÀM HIỂN THỊ DIALOG MENU TƯƠNG TÁC BÌNH LUẬN
     private void showCommentOptionsMenu(Comment comment) {
         BottomSheetDialog dialog = new BottomSheetDialog(context);
-        View view = LayoutInflater.from(context).inflate(R.layout.dialog_comment_options, null);
+        View view = LayoutInflater.from(context).inflate(R.layout.dialog_comment_options, new android.widget.FrameLayout(context), false);
         dialog.setContentView(view);
         dialog.setCanceledOnTouchOutside(true); // Cho phép chạm ra ngoài vùng trắng hoặc trượt xuống để tắt tab
 
         TextView btnCopy = view.findViewById(R.id.btnCopyComment);
         TextView btnEdit = view.findViewById(R.id.btnEditComment);
         TextView btnDelete = view.findViewById(R.id.btnDeleteComment);
+        // Phân quyền hiển thị menu bình luận
+        boolean ownComment = isOwnComment(comment);
+
+        // Sao chép: tất cả người dùng
+        btnCopy.setVisibility(View.VISIBLE);
+
+        // Chỉnh sửa: chỉ chủ bình luận
+        btnEdit.setVisibility(
+                ownComment ? View.VISIBLE : View.GONE
+        );
+
+        // Xóa: chỉ chủ bình luận
+        btnDelete.setVisibility(
+                ownComment ? View.VISIBLE : View.GONE
+        );
 
         // 1. CHỨC NĂNG SAO CHÉP
         btnCopy.setOnClickListener(v -> {
@@ -222,30 +265,58 @@ public class CommentAdapter extends RecyclerView.Adapter<CommentAdapter.CommentV
 
         // 2. CHỨC NĂNG CHỈNH SỬA
         btnEdit.setOnClickListener(v -> {
+
+            if (!isOwnComment(comment)) {
+                dialog.dismiss();
+                return;
+            }
+
             dialog.dismiss();
+
             if (fragment != null) {
-                fragment.startEditMode(comment.getCommentId(), comment.getContent());
+                fragment.startEditMode(
+                        comment.getCommentId(),
+                        comment.getContent()
+                );
             }
         });
 
         // 3. CHỨC NĂNG XÓA
         btnDelete.setOnClickListener(v -> {
+
+            if (!isOwnComment(comment)) {
+                dialog.dismiss();
+                return;
+            }
+
+            int currentUserId =
+                    SessionManager.getCurrentUserId(context);
+
             dialog.dismiss();
-            ApiService apiService = ApiClient.getClient().create(ApiService.class);
-            apiService.deleteComment(comment.getCommentId(), 1).enqueue(new Callback<CommentResponse>() {
+
+            ApiService apiService =
+                    ApiClient.getAuthenticatedClient(context)
+                            .create(ApiService.class);
+
+            apiService.deleteComment(
+                    comment.getCommentId(),
+                    currentUserId
+            ).enqueue(new Callback<CommentResponse>() {
                 @Override
                 public void onResponse(Call<CommentResponse> call, Response<CommentResponse> response) {
                     if (response.isSuccessful() && response.body() != null) {
                         Toast.makeText(context, "Đã xóa bình luận", Toast.LENGTH_SHORT).show();
 
-                        // 1. Tải lại danh sách bình luận bên dưới
-                        if (fragment != null) {
-                            fragment.loadCommentsFromApi();
-                        }
+                        // Lấy số lượt bình luận mới nhất từ Backend
+                        int newCommentCount = response.body().getCommentCount();
 
-                        // 2. Cập nhật lại số đếm trên Header bài viết ngay lập tức!
-                        if (context instanceof PostDetailActivity) {
-                            ((PostDetailActivity) context).fetchPostDetailFromDatabase();
+                        if (fragment != null && fragment.isAdded()) {
+
+                            // Cập nhật ngay số lượt bình luận trên bài viết
+                            fragment.notifyCommentCountChanged(newCommentCount);
+
+                            // Tải lại danh sách bình luận sau khi xóa
+                            fragment.loadCommentsFromApi();
                         }
                     }
                 }
@@ -258,7 +329,42 @@ public class CommentAdapter extends RecyclerView.Adapter<CommentAdapter.CommentV
         });
         dialog.show();
     }
+    // ==========================================
+// MỞ TRANG CÁ NHÂN NGƯỜI BÌNH LUẬN
+// ==========================================
 
+    private void bindAuthorClick(
+            Post.Author author,
+            View avatar,
+            View authorName
+    ) {
+        View.OnClickListener listener = null;
+
+        if (author != null && author.getUserId() > 0) {
+
+            int userId = author.getUserId();
+
+            listener = v -> {
+                Intent intent =
+                        Frame25MyProfileActivity.createIntent(
+                                context,
+                                userId
+                        );
+
+                context.startActivity(intent);
+            };
+        }
+
+        if (avatar != null) {
+            avatar.setOnClickListener(listener);
+            avatar.setClickable(listener != null);
+        }
+
+        if (authorName != null) {
+            authorName.setOnClickListener(listener);
+            authorName.setClickable(listener != null);
+        }
+    }
     // HÀM TÍNH THỜI GIAN
     public static String getTimeAgo(String dateStr) {
         if (dateStr == null) return "Vừa xong";
@@ -308,7 +414,7 @@ public class CommentAdapter extends RecyclerView.Adapter<CommentAdapter.CommentV
         cmt.setDislikeCount(Math.max(0, newDislikes));
         updateReactionUI(btnLike, btnDislike, tvLikes, tvDislikes, targetReaction, cmt.getLikeCount(), cmt.getDislikeCount());
 
-        ApiService apiService = ApiClient.getClient().create(ApiService.class);
+        ApiService apiService = ApiClient.getAuthenticatedClient(context).create(ApiService.class);
         int currentUserId = 1;
 
         apiService.reactComment(cmt.getCommentId(), new ReactionRequest(currentUserId, targetReaction))

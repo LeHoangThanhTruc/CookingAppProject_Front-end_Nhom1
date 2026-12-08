@@ -1,0 +1,8 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:orientation="vertical">
+    <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+        <TextView android:layout_width="32dp" android:layout_height="32dp" android:background="@drawable/bg_circle_avatar" android:gravity="center" android:text="" android:textColor="#2D7A32" android:textSize="12sp" android:textStyle="bold" android:id="@+id/recipeReviewInitial"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:text="" android:textColor="#193B1C" android:textSize="14sp" android:textStyle="bold" android:id="@+id/recipeReviewAuthor"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:drawablePadding="2dp" android:text="" android:textColor="#193B1C" android:textSize="12sp" app:drawableStartCompat="@drawable/star" android:id="@+id/recipeReviewRating"/>
+    </LinearLayout>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:lineSpacingExtra="2dp" android:text="" android:textColor="#4A704D" android:textSize="13sp" android:id="@+id/recipeReviewText"/>
+</LinearLayout>

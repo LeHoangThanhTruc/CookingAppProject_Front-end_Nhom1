@@ -1,69 +1,20 @@
 package com.example.cookingapp;
 
-import android.app.Activity;
-import android.content.Intent;
-import android.os.Bundle;
-import android.widget.CheckBox;
-import android.widget.EditText;
-import android.widget.ImageButton;
-import android.widget.LinearLayout;
-import android.widget.Toast;
-
-public class Frame19ChangePhoneNumber extends Activity {
-
-    // Khai báo các thành phần tương tác trên giao diện
-    private ImageButton btnBack;
-    private EditText etNewPhone;
-    private CheckBox cbLogoutOtherDevices;
-    private LinearLayout btnNext;
-
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_change_phone_number);
-
-        // Ánh xạ các View từ XML
-        initViews();
-
-        // Đăng ký sự kiện Click
-        setupEvents();
+public class Frame19ChangePhoneNumber extends ProfileFieldEditorActivity {
+    @Override protected int layout() { return R.layout.activity_change_phone_number; }
+    @Override protected int inputId() { return R.id.etNewPhone; }
+    @Override protected int saveId() { return R.id.btnNext; }
+    @Override protected String value(Profile profile) { return profile.getPhoneNumber(); }
+    @Override protected String normalize(String text) { return text.replaceAll("[\\s.()\\-]", "").trim(); }
+    @Override protected String validationError(String text) {
+        return text.matches("^\\+?[0-9]{8,15}$") ? null : "Số điện thoại phải gồm 8–15 chữ số, có thể bắt đầu bằng +";
     }
-
-    /**
-     * Ánh xạ View thông qua findViewById
-     */
-    private void initViews() {
-        btnBack = findViewById(R.id.btnBack);
-        etNewPhone = findViewById(R.id.etNewPhone);
-        cbLogoutOtherDevices = findViewById(R.id.cbLogoutOtherDevices);
-        btnNext = findViewById(R.id.btnNext);
+    @Override protected UpdateProfileRequest update(String text) { return new UpdateProfileRequest(null, text, null); }
+    private String identity(String text) {
+        if (text.startsWith("+84")) return "0" + text.substring(3);
+        if (text.startsWith("84") && text.length() == 11) return "0" + text.substring(2);
+        return text;
     }
-
-    /**
-     * Đăng ký sự kiện Click cho từng mục
-     */
-    private void setupEvents() {
-        // 1. Nút Back - quay về màn hình trước
-        if (btnBack != null) {
-            btnBack.setOnClickListener(v -> finish());
-        }
-
-        // 2. Nút Tiếp theo
-        if (btnNext != null) {
-            btnNext.setOnClickListener(v -> {
-                String phone = etNewPhone != null ? etNewPhone.getText().toString().trim() : "";
-                boolean logoutOthers = cbLogoutOtherDevices != null && cbLogoutOtherDevices.isChecked();
-
-                if (phone.isEmpty()) {
-                    Toast.makeText(this, "Vui lòng nhập số điện thoại mới!", Toast.LENGTH_SHORT).show();
-                } else if (phone.length() < 9) {
-                    Toast.makeText(this, "Số điện thoại không hợp lệ!", Toast.LENGTH_SHORT).show();
-                } else {
-                    Toast.makeText(this, "Mã xác thực đã được gửi đến: " + phone + (logoutOthers ? " (Đã chọn đăng xuất thiết bị khác)" : ""), Toast.LENGTH_LONG).show();
-                    startActivity(new Intent(this, Frame20SelectAMethod.class));
-                }
-            });
-        }
-        findViewById(R.id.layoutLogoutDevices).setOnClickListener(v -> cbLogoutOtherDevices.setChecked(!cbLogoutOtherDevices.isChecked()));
-    }
+    @Override protected boolean equivalent(String first, String second) { return identity(first).equals(identity(second)); }
+    @Override protected String successMessage() { return "Đã cập nhật số điện thoại liên hệ"; }
 }

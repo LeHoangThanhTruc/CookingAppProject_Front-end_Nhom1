@@ -1,0 +1,30 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16dp" android:background="@drawable/bg_card" android:elevation="2dp" android:orientation="vertical" android:padding="18dp">
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:baselineAligned="false">
+
+                    <ImageView android:id="@+id/ivRecipe1" android:layout_width="60dp" android:layout_height="60dp" android:background="@drawable/bg_circle_cream" android:contentDescription="@string/ui_mon_an" android:scaleType="centerCrop" android:src="@drawable/ic_gear" />
+
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:orientation="vertical">
+
+                        <TextView android:id="@+id/tvRecipe1Title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ui_pho_bo_ha_noi" android:textColor="@color/panda_green_dark" android:textSize="15sp" android:textStyle="bold" />
+
+                        
+                        <TextView android:id="@+id/tvRecipe1Date" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="@string/ui_danh_gia_ngay_12_03_2025" android:textColor="@color/panda_gray" android:textSize="11sp" />
+                    </LinearLayout>
+
+                    <TextView android:id="@+id/tvStatus1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/bg_badge_published" android:paddingHorizontal="10dp" android:paddingVertical="4dp" android:text="@string/ui_da_dang" android:textColor="@color/panda_green" android:textSize="12sp" android:textStyle="bold" />
+                </LinearLayout>
+
+                <TextView android:id="@+id/tvRecipe1Comment" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:layout_marginBottom="12dp" android:text="@string/ui_mon_an_rat_dam_da_nuoc_dung_trong_va_thit_bo_mem_cong_t" android:textColor="@color/panda_green_dark" android:textSize="13sp" />
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:baselineAligned="false">
+
+                    <TextView android:id="@+id/btnViewReview1" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:clickable="true" android:focusable="true" android:text="@string/ui_xem_lai_danh_gia" android:textColor="@color/panda_green" android:textSize="13sp" android:textStyle="bold" />
+
+                    <TextView android:id="@+id/btnEditReview1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/bg_button_light" android:clickable="true" android:focusable="true" android:paddingHorizontal="18dp" android:paddingVertical="6dp" android:text="@string/ui_sua" android:textColor="@color/panda_green_dark" android:textSize="13sp" android:textStyle="bold" />
+                </LinearLayout>
+
+            </LinearLayout>
+
+            
+            

@@ -79,7 +79,7 @@ public abstract class BaseFrameActivity extends Activity {
         time.setGravity(Gravity.CENTER_VERTICAL);
         status.addView(time);
         TextView indicators = text("▮▮  ≋  ▰", 12, R.color.panda_green_dark, Typeface.BOLD);
-        indicators.setGravity(Gravity.CENTER_VERTICAL | Gravity.RIGHT);
+        indicators.setGravity(Gravity.CENTER_VERTICAL | Gravity.END);
         status.addView(indicators, new LinearLayout.LayoutParams(dp(72), dp(36)));
         content.addView(status);
     }

@@ -1,0 +1,8 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:background="@drawable/bg_badge_published" android:gravity="center_vertical" android:orientation="horizontal" android:padding="14dp" android:id="@+id/scheduleMealHeader" android:baselineAligned="false">
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="" android:textColor="@color/panda_green_dark" android:textSize="13sp" android:textStyle="bold" android:id="@+id/scheduleMealTitle"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="8dp" android:background="@drawable/bg_circle_white" android:paddingHorizontal="10dp" android:paddingVertical="3dp" android:text="" android:textColor="@color/panda_gray" android:textSize="11sp" android:textStyle="bold" android:id="@+id/scheduleMealCount"/>
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:id="@+id/scheduleMealItems"/>
+    <TextView android:id="@+id/scheduleMealChoose" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:background="@drawable/bg_card" android:clickable="true" android:focusable="true" android:gravity="center" android:padding="12dp" android:text="@string/ui_chon_mon_da_luu_2" android:textColor="@color/panda_green" android:textSize="13sp" android:textStyle="bold"/>
+</LinearLayout>

@@ -1,107 +1,19 @@
 package com.example.cookingapp;
-
-import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
-import android.widget.ImageButton;
-import android.widget.TextView;
-import android.widget.Toast;
-
-public class Frame11Dadanhgia extends Activity {
-
-    private ImageButton btnBack;
-    private ImageButton btnProfileHeader;
-
-    private TextView chipAll, chip5Star, chip4Star, chip3Star, chip2Star, chip1Star;
-    private TextView btnViewReview1, btnEditReview1;
-    private TextView btnViewReview2, btnEditReview2;
-    private TextView btnViewReview3, btnEditReview3;
-    private TextView btnSortOrder;
-
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_dadanhgia);
-
-        // Ánh xạ các View từ XML
-        initViews();
-
-        // Đăng ký sự kiện Click
-        setupEvents();
-    }
-
-    private void initViews() {
-        btnBack = findViewById(R.id.btnBack);
-        btnProfileHeader = findViewById(R.id.btnProfileHeader);
-
-        chipAll = findViewById(R.id.chipAll);
-        chip5Star = findViewById(R.id.chip5Star);
-        chip4Star = findViewById(R.id.chip4Star);
-        chip3Star = findViewById(R.id.chip3Star);
-        chip2Star = findViewById(R.id.chip2Star);
-        chip1Star = findViewById(R.id.chip1Star);
-
-        btnViewReview1 = findViewById(R.id.btnViewReview1);
-        btnEditReview1 = findViewById(R.id.btnEditReview1);
-        btnViewReview2 = findViewById(R.id.btnViewReview2);
-        btnEditReview2 = findViewById(R.id.btnEditReview2);
-        btnViewReview3 = findViewById(R.id.btnViewReview3);
-        btnEditReview3 = findViewById(R.id.btnEditReview3);
-        btnSortOrder = findViewById(R.id.btnSortOrder);
-    }
-
-    private void setupEvents() {
-        // Nút Back -> Quay về giao diện activity_myactivity.xml (Frame10Myactivity)
-        if (btnBack != null) {
-            btnBack.setOnClickListener(v -> {
-                Intent intent = new Intent(Frame11Dadanhgia.this, Frame10Myactivity.class);
-                startActivity(intent);
-                finish();
-            });
-        }
-
-        // Nút Profile
-        if (btnProfileHeader != null) {
-            btnProfileHeader.setOnClickListener(v -> startActivity(new Intent(this, Frame25MyProfileActivity.class)));
-        }
-
-        // Filter Chips
-        if (chipAll != null) chipAll.setOnClickListener(v -> Toast.makeText(this, "Lọc: Tất cả", Toast.LENGTH_SHORT).show());
-        if (chip5Star != null) chip5Star.setOnClickListener(v -> Toast.makeText(this, "Lọc: 5 sao", Toast.LENGTH_SHORT).show());
-        if (chip4Star != null) chip4Star.setOnClickListener(v -> Toast.makeText(this, "Lọc: 4 sao", Toast.LENGTH_SHORT).show());
-        if (chip3Star != null) chip3Star.setOnClickListener(v -> Toast.makeText(this, "Lọc: 3 sao", Toast.LENGTH_SHORT).show());
-        if (chip2Star != null) chip2Star.setOnClickListener(v -> Toast.makeText(this, "Lọc: 2 sao", Toast.LENGTH_SHORT).show());
-        if (chip1Star != null) chip1Star.setOnClickListener(v -> Toast.makeText(this, "Lọc: 1 sao", Toast.LENGTH_SHORT).show());
-        if (btnSortOrder != null) {
-            btnSortOrder.setOnClickListener(v -> {
-                boolean newest = !btnSortOrder.isSelected();
-                btnSortOrder.setSelected(newest);
-                btnSortOrder.setText(newest ? "Mới nhất trước" : "Cũ nhất trước");
-            });
-        }
-
-        // Review Item 1 (Phở Bò Hà Nội)
-        if (btnViewReview1 != null) {
-            btnViewReview1.setOnClickListener(v -> startActivity(new Intent(this, RecipeDetailActivity.class)));
-        }
-        if (btnEditReview1 != null) {
-            btnEditReview1.setOnClickListener(v -> startActivity(new Intent(this, ReviewActivity.class)));
-        }
-
-        // Review Item 2 (Sườn Nướng Mật Ong)
-        if (btnViewReview2 != null) {
-            btnViewReview2.setOnClickListener(v -> startActivity(new Intent(this, RecipeDetailActivity.class)));
-        }
-        if (btnEditReview2 != null) {
-            btnEditReview2.setOnClickListener(v -> startActivity(new Intent(this, ReviewActivity.class)));
-        }
-
-        // Review Item 3 (Bún Bò Huế)
-        if (btnViewReview3 != null) {
-            btnViewReview3.setOnClickListener(v -> startActivity(new Intent(this, RecipeDetailActivity.class)));
-        }
-        if (btnEditReview3 != null) {
-            btnEditReview3.setOnClickListener(v -> startActivity(new Intent(this, ReviewActivity.class)));
-        }
-    }
+import android.view.*;
+import android.widget.*;
+import androidx.appcompat.app.AppCompatActivity;
+import retrofit2.*;
+import java.util.*;
+public class Frame11Dadanhgia extends AppCompatActivity {
+ private ApiService api; private Call<List<CatalogPlan.Review>> call; private List<CatalogPlan.Review> reviews=new ArrayList<>();private int filter;private boolean newest=true;private String token;
+ private final int[] chips={R.id.chipAll,R.id.chip1Star,R.id.chip2Star,R.id.chip3Star,R.id.chip4Star,R.id.chip5Star};
+ @Override protected void onCreate(Bundle b){super.onCreate(b);setContentView(R.layout.activity_dadanhgia);if(!SessionManager.requireAuthenticated(this))return;token=SessionManager.getAccessToken(this);api=ApiClient.getAuthenticatedClient(this).create(ApiService.class);findViewById(R.id.btnBack).setOnClickListener(v->finish());findViewById(R.id.btnProfileHeader).setOnClickListener(v->startActivity(Frame25MyProfileActivity.createIntent(this)));for(int i=0;i<chips.length;i++){final int n=i;findViewById(chips[i]).setOnClickListener(v->{filter=n;render();});}findViewById(R.id.btnSortOrder).setOnClickListener(v->{newest=!newest;render();});}
+ @Override protected void onResume(){super.onResume();if(api!=null)load();}
+ private boolean alive(){return !isFinishing()&&!isDestroyed()&&Objects.equals(token,SessionManager.getAccessToken(this));}
+ private void load(){if(!alive())return;if(call!=null)call.cancel();reviews.clear();render();((TextView)findViewById(R.id.tvSummaryDesc)).setText("Đang tải...");call=api.getCatalogMyReviews();call.enqueue(new Callback<List<CatalogPlan.Review>>(){public void onResponse(Call<List<CatalogPlan.Review>> c,Response<List<CatalogPlan.Review>> r){if(!alive()||c!=call||c.isCanceled())return;if(r.isSuccessful()&&r.body()!=null){reviews=r.body();render();}else error();}public void onFailure(Call<List<CatalogPlan.Review>> c,Throwable t){if(alive()&&c==call&&!c.isCanceled())error();}});}
+ private void error(){TextView t=findViewById(R.id.tvSummaryDesc);t.setText("Không tải được. Chạm để thử lại");t.setOnClickListener(v->load());}
+ private void render(){LinearLayout list=findViewById(R.id.catalogReviewedList);list.removeAllViews();((TextView)findViewById(R.id.tvSummaryTitle)).setText(reviews.size()+" công thức đã đánh giá");((TextView)findViewById(R.id.btnSortOrder)).setText(newest?"Gần đây nhất ▾":"Cũ nhất ▾");for(int i=0;i<chips.length;i++){TextView t=findViewById(chips[i]);t.setBackgroundResource(i==filter?R.drawable.bg_chip_selected:R.drawable.bg_chip_normal);t.setTextColor(getColor(i==filter?android.R.color.white:R.color.panda_green_dark));}List<CatalogPlan.Review> ordered=new ArrayList<>(reviews);if(!newest)Collections.reverse(ordered);int count=0;for(CatalogPlan.Review r:ordered){if(filter!=0&&r.rating!=filter)continue;count++;View row=getLayoutInflater().inflate(R.layout.item_catalog_reviewed,list,false);CatalogMediaRenderer.bindCover(row.findViewById(R.id.ivRecipe1),r.cover_image_url);((TextView)row.findViewById(R.id.tvRecipe1Title)).setText(r.title);((TextView)row.findViewById(R.id.tvRecipe1Date)).setText(r.rating+" ★ • "+(r.updated_at==null?"":r.updated_at));((TextView)row.findViewById(R.id.tvRecipe1Comment)).setText(r.content==null?"":r.content);row.findViewById(R.id.btnViewReview1).setOnClickListener(v->startActivity(CatalogRecipeDetailActivity.createIntent(this,r.recipe_id).putExtra("OPEN_REVIEWS",true)));row.findViewById(R.id.btnEditReview1).setOnClickListener(v->startActivity(CatalogReviewActivity.intent(this,r.recipe_id)));list.addView(row);}((TextView)findViewById(R.id.tvSummaryDesc)).setText(count==0?"Chưa có đánh giá phù hợp":count+" đánh giá phù hợp");}
+ @Override protected void onDestroy(){if(call!=null)call.cancel();super.onDestroy();}
 }

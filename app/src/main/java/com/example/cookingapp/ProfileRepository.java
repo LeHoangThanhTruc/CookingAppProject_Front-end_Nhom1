@@ -66,13 +66,18 @@ public final class ProfileRepository {
         );
     }
 
+    public void updateProfile(UpdateProfileRequest request, ApiCallback<Profile> callback) {
+        enqueue(apiService.updateMyProfile(request), callback);
+    }
+
     public void uploadAvatar(Uri uri, ApiCallback<Profile> callback) {
+        String token = SessionManager.getAccessToken(appContext);
         fileExecutor.execute(() -> {
             try {
                 MultipartBody.Part part = buildAvatarPart(uri);
-                mainHandler.post(() -> enqueue(apiService.uploadMyAvatar(part), callback));
+                mainHandler.post(() -> { if (sameSession(token)) enqueue(apiService.uploadMyAvatar(part), callback); });
             } catch (IOException | IllegalArgumentException error) {
-                mainHandler.post(() -> callback.onError(new ApiError(0, error.getMessage())));
+                mainHandler.post(() -> { if (sameSession(token)) callback.onError(new ApiError(0, error.getMessage())); });
             }
         });
     }
@@ -139,10 +144,12 @@ public final class ProfileRepository {
         return "avatar";
     }
 
-    private static <T> void enqueue(Call<T> call, ApiCallback<T> callback) {
+    private <T> void enqueue(Call<T> call, ApiCallback<T> callback) {
+        String token = SessionManager.getAccessToken(appContext);
         call.enqueue(new Callback<T>() {
             @Override
             public void onResponse(Call<T> ignored, Response<T> response) {
+                if (!sameSession(token)) return;
                 if (response.isSuccessful() && response.body() != null) {
                     callback.onSuccess(response.body());
                     return;
@@ -152,12 +159,17 @@ public final class ProfileRepository {
 
             @Override
             public void onFailure(Call<T> ignored, Throwable error) {
+                if (!sameSession(token)) return;
                 callback.onError(new ApiError(
                         0,
                         "Không thể kết nối máy chủ. Vui lòng kiểm tra mạng và thử lại."
                 ));
             }
         });
+    }
+
+    private boolean sameSession(String token) {
+        return token != null && java.util.Objects.equals(token, SessionManager.getAccessToken(appContext));
     }
 
     public interface ApiCallback<T> {
@@ -185,11 +197,7 @@ public final class ProfileRepository {
                 return new ApiError(response.code(), fallback);
             }
             try {
-                JSONObject json = new JSONObject(response.errorBody().string());
-                Object detail = json.opt("detail");
-                if (detail instanceof String) {
-                    fallback = (String) detail;
-                }
+                fallback = ApiErrorUtils.message(response, fallback);
             } catch (Exception ignored) {
                 // Dùng thông báo dự phòng nếu phản hồi lỗi không phải JSON chuẩn.
             }
