@@ -752,4 +752,12 @@ public interface ApiService {
     Call<CreateRecipeResponse> createPersonalRecipe(
             @Body CreateRecipeRequest request
     );
+    // ==========================================
+    // PANDA AI
+    // ==========================================
+
+    @POST("api/ai/chat")
+    Call<AiModels.ChatResponse> chatWithPanda(
+            @Body AiModels.ChatRequest request
+    );
 }

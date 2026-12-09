@@ -520,23 +520,10 @@ public class CreateRegularPostActivity
                     tvName.setText(fullName);
                 }
 
-                String avatarUrl = profile.getAvatarUrl();
-
-                if (avatarUrl != null
-                        && !avatarUrl.isEmpty()) {
-
-                    Glide.with(
-                                    CreateRegularPostActivity.this
-                            )
-                            .load(
-                                    ApiClient.resolveUrl(
-                                            avatarUrl
-                                    )
-                            )
-                            .placeholder(R.drawable.bxs_user)
-                            .error(R.drawable.bxs_user)
-                            .into(imgAvatar);
-                }
+                ProfileImageLoader.load(
+                        imgAvatar,
+                        profile.getAvatarUrl()
+                );
             }
 
             @Override

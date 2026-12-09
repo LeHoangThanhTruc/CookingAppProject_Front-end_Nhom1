@@ -558,10 +558,14 @@ public class PostDetailActivity extends AppCompatActivity implements OnCommentCo
         if (post.getAuthor() != null) {
             UiText.set(tvTitle, R.string.ui_bai_viet_cua_1_s, post.getAuthor().getUsername());
             tvHeaderAuthor.setText(post.getAuthor().getUsername());
-            if (post.getAuthor().getAvatarUrl() != null) {
-                Glide.with(this).load(ApiClient.resolveUrl(post.getAuthor().getAvatarUrl())).into(imgHeaderAvatar);
-            }
         }
+
+        ProfileImageLoader.load(
+                imgHeaderAvatar,
+                post.getAuthor() != null
+                        ? post.getAuthor().getAvatarUrl()
+                        : null
+        );
 
         if (post.getCreatedAt() != null) {
             tvHeaderTimeAgo.setText(PostAdapter.getTimeAgo(post.getCreatedAt()));

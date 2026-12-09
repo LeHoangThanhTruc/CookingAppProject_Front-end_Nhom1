@@ -8,6 +8,7 @@
 
     <!-- Cấu hình ứng dụng -->
     <application
+        android:name=".PandaApplication"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -159,6 +160,13 @@
         <activity android:name=".CatalogReviewActivity" android:exported="false" android:theme="@style/Theme.GameCookingTutorial.ContentBackground" android:windowSoftInputMode="adjustResize" />
     <activity android:name=".CatalogScheduleActivity" android:exported="false" />
     <activity android:name=".LegacySavedPickerActivity" android:exported="false" />
+
+        <activity
+            android:name=".AiAssistantActivity"
+            android:exported="false"
+            android:theme="@style/Theme.GameCookingTutorial.ContentBackground"
+            android:windowSoftInputMode="adjustResize" />
+
     </application>
 
 </manifest>

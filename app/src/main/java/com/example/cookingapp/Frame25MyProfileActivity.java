@@ -253,7 +253,7 @@ public class Frame25MyProfileActivity extends AppCompatActivity implements OnCom
         name.setText(R.string.ui_dang_tai_ho_so);
         username.setText("");
         bio.setText("");
-        avatar.setImageResource(R.drawable.ic_person);
+        ProfileImageLoader.load(avatar, null);
         postList.clear();
 
         if (postAdapter != null) {

@@ -187,12 +187,10 @@ public class ShareBottomSheetDialogFragment extends BottomSheetDialogFragment {
                     Profile myProfile = response.body();
                     tvMyName.setText(myProfile.getUsername());
 
-                    if (myProfile.getAvatarUrl() != null && !myProfile.getAvatarUrl().isEmpty()) {
-                        Glide.with(getContext())
-                                .load(ApiClient.resolveUrl(myProfile.getAvatarUrl()))
-                                .placeholder(R.drawable.bxs_user)
-                                .into(imgMyAvatar);
-                    }
+                    ProfileImageLoader.load(
+                            imgMyAvatar,
+                            myProfile.getAvatarUrl()
+                    );
                 }
             }
 

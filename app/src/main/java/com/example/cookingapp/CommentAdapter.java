@@ -51,12 +51,20 @@ public class CommentAdapter extends RecyclerView.Adapter<CommentAdapter.CommentV
     public void onBindViewHolder(@NonNull CommentViewHolder holder, int position) {
         Comment cmt = commentList.get(position);
 
-        if (cmt.getAuthor() != null) {
-            holder.tvCmtAuthor.setText(cmt.getAuthor().getUsername());
-            if (cmt.getAuthor().getAvatarUrl() != null) {
-                Glide.with(context).load(cmt.getAuthor().getAvatarUrl()).into(holder.imgCmtAvatar);
-            }
-        }
+        // Hiển thị tên người bình luận
+        holder.tvCmtAuthor.setText(
+                cmt.getAuthor() != null
+                        ? cmt.getAuthor().getUsername()
+                        : ""
+        );
+
+        // Hiển thị avatar người bình luận
+        ProfileImageLoader.load(
+                holder.imgCmtAvatar,
+                cmt.getAuthor() != null
+                        ? cmt.getAuthor().getAvatarUrl()
+                        : null
+        );
         // Mở Trang cá nhân người bình luận
         bindAuthorClick(
                 cmt.getAuthor(),
@@ -149,10 +157,20 @@ public class CommentAdapter extends RecyclerView.Adapter<CommentAdapter.CommentV
                         TextView tvSubLikeCount = replyView.findViewById(R.id.tvLikeCount);
                         TextView tvSubDislikeCount = replyView.findViewById(R.id.tvDislikeCount);
 
-                        if (reply.getAuthor() != null) {
-                            tvAuthor.setText(reply.getAuthor().getUsername());
-                            Glide.with(context).load(reply.getAuthor().getAvatarUrl()).into(imgAvatar);
-                        }
+                        // Hiển thị tên người trả lời
+                        tvAuthor.setText(
+                                reply.getAuthor() != null
+                                        ? reply.getAuthor().getUsername()
+                                        : ""
+                        );
+
+                        // Hiển thị avatar người trả lời
+                        ProfileImageLoader.load(
+                                imgAvatar,
+                                reply.getAuthor() != null
+                                        ? reply.getAuthor().getAvatarUrl()
+                                        : null
+                        );
 
                         // Mở Trang cá nhân người phản hồi
                         bindAuthorClick(

@@ -79,4 +79,5 @@ dependencies {
     implementation(libs.credentials)
     implementation(libs.credentials.play.services.auth)
     implementation(libs.googleid)
+    implementation("io.noties.markwon:core:4.6.2")
 }
